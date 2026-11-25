@@ -1,4 +1,4 @@
-import { memo, useEffect, useLayoutEffect, useRef, useState, type FocusEvent, type MouseEvent, type PointerEvent, type ReactNode, type RefObject } from 'react'
+import { memo, useEffect, useLayoutEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode, type RefObject, type SyntheticEvent } from 'react'
 import { measureElement, useVirtualizer, useWindowVirtualizer, type Rect, type VirtualItem, type Virtualizer } from '@tanstack/react-virtual'
 import {
   Box, Button, Card, Checkbox, IconButton, List, ListItemButton, ListItemText, Skeleton, SvgIcon, Table, TableBody,
@@ -416,6 +416,7 @@ export function DataTableBody<Row>({
   return (
     <TableContainer
       ref={containerRef}
+      className={`KyroTable-root ${cards ? 'KyroTable-cards' : list ? 'KyroTable-list' : 'KyroTable-table'}`}
       data-scroll-root={pageScroll ? undefined : ""}
       sx={(theme) => (pageScroll
         ? { ...(sideways ? { overflowX: 'auto', overflowY: 'hidden' } : { overflow: 'visible' }), scrollMarginTop: stickyTop }
@@ -745,7 +746,8 @@ interface DataRowProps<Row> {
 
 const DataRow = memo(function DataRow<Row>({ row, id, index, measure, child, selected, look }: DataRowProps<Row>) {
   const { list, cards, checkboxes, selectable, colSpan, holding, clickable, intent, columns, rowClass, renderListItem, events } = look
-  const classes = [child ? 'KyroTable-groupChildRow' : '', rowClass ? rowClass(row) : ''].filter(Boolean).join(' ')
+  const marked = selectable && selected
+  const classes = ['KyroTable-row', marked && 'Kyro-selected', child && 'KyroTable-groupChildRow', rowClass?.(row)].filter(Boolean).join(' ')
   return (
     <TableRow
       data-row=""
@@ -757,15 +759,15 @@ const DataRow = memo(function DataRow<Row>({ row, id, index, measure, child, sel
         onPointerCancel: events.holdEnd,
         onContextMenu: (event: MouseEvent<HTMLTableRowElement>) => event.preventDefault(),
       })}
-      hover
-      selected={selectable && selected}
-      className={classes || undefined}
+      hover={!cards}
+      selected={marked}
+      className={classes}
       style={{
         cursor: clickable ? 'pointer' : undefined,
         ...(holding && { WebkitTouchCallout: 'none', userSelect: 'none' }),
         ...(cards && { background: 'transparent' }),
       }}
-      onClick={() => events.click(row, id)}
+      onClick={cards ? undefined : () => events.click(row, id)}
       tabIndex={intent ? 0 : undefined}
       onPointerEnter={intent ? () => events.intentStart(row) : undefined}
       onPointerLeave={intent ? events.intentEnd : undefined}
@@ -779,9 +781,9 @@ const DataRow = memo(function DataRow<Row>({ row, id, index, measure, child, sel
       {list ? (
         cards ? (
           <TableCell colSpan={colSpan} sx={{ border: 'none', px: 0, py: 'xs' }}>
-            <Card sx={{ p: 'md', ...(selected && { bgcolor: 'action.selected' }) }}>
+            <ListCard selected={marked} onOpen={clickable ? () => events.click(row, id) : undefined}>
               {renderListItem!(row)}
-            </Card>
+            </ListCard>
           </TableCell>
         ) : (
           <TableCell colSpan={colSpan}>{renderListItem!(row)}</TableCell>
@@ -794,6 +796,67 @@ const DataRow = memo(function DataRow<Row>({ row, id, index, measure, child, sel
     </TableRow>
   )
 }) as <Row>(props: DataRowProps<Row>) => ReactNode
+
+const CONTROLS =
+  'button, a[href], input, select, textarea, label, summary, [contenteditable="true"], [role="button"], [role="link"], [role="menuitem"], [role="menuitemradio"], [role="checkbox"], [role="switch"], [role="tab"], [role="option"]'
+
+const insideControl = (event: SyntheticEvent) => {
+  const target = event.target
+  if (!(target instanceof Element) || !event.currentTarget.contains(target)) return true
+  const control = target.closest(CONTROLS)
+  return control !== null && control !== event.currentTarget && event.currentTarget.contains(control)
+}
+
+function ListCard({ selected, onOpen, children }: { selected: boolean; onOpen?: () => void; children: ReactNode }) {
+  const [pressed, setPressed] = useState(false)
+  const [focusVisible, setFocusVisible] = useState(false)
+  const classes = ['KyroTable-card', selected && 'Kyro-selected', pressed && 'Kyro-pressed', focusVisible && 'Kyro-focusVisible']
+  const press = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.button !== 0 || event.target !== event.currentTarget && insideControl(event)) return
+    setPressed(true)
+    const release = () => {
+      setPressed(false)
+      window.removeEventListener('pointerup', release)
+      window.removeEventListener('pointercancel', release)
+    }
+    window.addEventListener('pointerup', release)
+    window.addEventListener('pointercancel', release)
+  }
+  return (
+    <Card
+      className={classes.filter(Boolean).join(' ')}
+      sx={(theme) => ({
+        p: 'md',
+        '&.Kyro-selected': { bgcolor: 'action.selected', boxShadow: `inset 0 0 0 2px ${theme.vars.palette.primary.main}` },
+        '&.Kyro-pressed': { bgcolor: 'grey.100' },
+        '&.Kyro-focusVisible': { outline: `2px solid ${theme.vars.palette.primary.main}`, outlineOffset: '2px' },
+      })}
+      {...(onOpen && {
+        role: undefined,
+        onClick: (event: MouseEvent<HTMLDivElement>) => {
+          if (event.target === event.currentTarget || !insideControl(event)) onOpen()
+        },
+        onPointerDownCapture: press,
+        onFocus: (event: FocusEvent<HTMLDivElement>) => {
+          if (event.target === event.currentTarget) setFocusVisible(event.currentTarget.matches(':focus-visible'))
+        },
+        onBlur: (event: FocusEvent<HTMLDivElement>) => {
+          if (event.target === event.currentTarget) setFocusVisible(false)
+        },
+      })}
+    >
+      {onOpen ? (
+        <Box
+          sx={{ display: 'contents' }}
+          onPointerDown={(event: PointerEvent<HTMLDivElement>) => insideControl(event) && event.stopPropagation()}
+          onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => event.stopPropagation()}
+        >
+          {children}
+        </Box>
+      ) : children}
+    </Card>
+  )
+}
 
 type SkeletonShape = 'table' | 'list' | 'cards'
 
@@ -809,7 +872,7 @@ function SkeletonRows({ count, selectable, shape, colSpan }: { count: number; se
     <TableRow key={`skeleton-${index}`} className="KyroTable-skeletonRow">
       {shape === 'cards' ? (
         <TableCell colSpan={colSpan} sx={{ border: 'none', px: 0, py: 'xs' }}>
-          <Card sx={{ p: 'md' }}>{lines}</Card>
+          <Card className="KyroTable-card" sx={{ p: 'md' }}>{lines}</Card>
         </TableCell>
       ) : shape === 'list' ? (
         <TableCell colSpan={colSpan}>{lines}</TableCell>

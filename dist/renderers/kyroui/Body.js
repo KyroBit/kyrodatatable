@@ -299,7 +299,7 @@ const rectOf = scroller => scroller instanceof Window ? {
 const marginOf = (node, scroller) => node.getBoundingClientRect().top + offsetOf(scroller) - (scroller instanceof Window ? 0 : scroller.getBoundingClientRect().top + scroller.clientTop);
 /** The table itself: sortable headers, rows, and — for grouped items — an expandable header row. Reads `api.visibleItems`, so grouped and flat modes share one render path instead of two. */
 export function DataTableBody(t0) {
-  const $ = _c(122);
+  const $ = _c(123);
   const {
     onRowClick,
     onRowIntent,
@@ -836,10 +836,11 @@ export function DataTableBody(t0) {
     render: renderItem
   };
   const T0 = TableContainer;
-  const t27 = pageScroll ? undefined : "";
-  let t28;
+  const t27 = `KyroTable-root ${cards ? "KyroTable-cards" : list ? "KyroTable-list" : "KyroTable-table"}`;
+  const t28 = pageScroll ? undefined : "";
+  let t29;
   if ($[68] !== pageScroll || $[69] !== sideways || $[70] !== stickyTop) {
-    t28 = theme => pageScroll ? {
+    t29 = theme => pageScroll ? {
       ...(sideways ? {
         overflowX: "auto",
         overflowY: "hidden"
@@ -856,64 +857,64 @@ export function DataTableBody(t0) {
     $[68] = pageScroll;
     $[69] = sideways;
     $[70] = stickyTop;
-    $[71] = t28;
+    $[71] = t29;
   } else {
-    t28 = $[71];
+    t29 = $[71];
   }
   const T1 = Table;
-  const t29 = "small";
-  let t30;
+  const t30 = "small";
+  let t31;
   if ($[72] !== fixedWidths || $[73] !== sideways) {
-    t30 = fixedWidths && !sideways && {
+    t31 = fixedWidths && !sideways && {
       tableLayout: "fixed"
     };
     $[72] = fixedWidths;
     $[73] = sideways;
-    $[74] = t30;
+    $[74] = t31;
   } else {
-    t30 = $[74];
+    t31 = $[74];
   }
-  let t31;
+  let t32;
   if ($[75] !== sideways) {
-    t31 = sideways && {
+    t32 = sideways && {
       width: "max-content",
       minWidth: "100%"
     };
     $[75] = sideways;
-    $[76] = t31;
+    $[76] = t32;
   } else {
-    t31 = $[76];
+    t32 = $[76];
   }
-  let t32;
+  let t33;
   if ($[77] !== sideways || $[78] !== stickyTop) {
-    t32 = stickyTop && !sideways && {
+    t33 = stickyTop && !sideways && {
       "& thead th": {
         top: stickyTop
       }
     };
     $[77] = sideways;
     $[78] = stickyTop;
-    $[79] = t32;
+    $[79] = t33;
   } else {
-    t32 = $[79];
-  }
-  let t33;
-  if ($[80] !== t30 || $[81] !== t31 || $[82] !== t32) {
-    t33 = {
-      ...t30,
-      ...t31,
-      ...t32
-    };
-    $[80] = t30;
-    $[81] = t31;
-    $[82] = t32;
-    $[83] = t33;
-  } else {
-    t33 = $[83];
+    t33 = $[79];
   }
   let t34;
+  if ($[80] !== t31 || $[81] !== t32 || $[82] !== t33) {
+    t34 = {
+      ...t31,
+      ...t32,
+      ...t33
+    };
+    $[80] = t31;
+    $[81] = t32;
+    $[82] = t33;
+    $[83] = t34;
+  } else {
+    t34 = $[83];
+  }
+  let t35;
   if ($[84] !== api.visibleColumns || $[85] !== checkboxes || $[86] !== hasExplicitWidths || $[87] !== list || $[88] !== lockedWidths || $[89] !== sideways) {
-    t34 = list || sideways ? null : hasExplicitWidths ? /*#__PURE__*/_jsxs("colgroup", {
+    t35 = list || sideways ? null : hasExplicitWidths ? /*#__PURE__*/_jsxs("colgroup", {
       children: [checkboxes && /*#__PURE__*/_jsx("col", {}), api.visibleColumns.map(_temp8)]
     }) : lockedWidths ? /*#__PURE__*/_jsxs("colgroup", {
       children: [checkboxes && /*#__PURE__*/_jsx("col", {}), lockedWidths.map(_temp9)]
@@ -924,11 +925,11 @@ export function DataTableBody(t0) {
     $[87] = list;
     $[88] = lockedWidths;
     $[89] = sideways;
-    $[90] = t34;
+    $[90] = t35;
   } else {
-    t34 = $[90];
+    t35 = $[90];
   }
-  const t35 = drilledGroup?.type === "group" && /*#__PURE__*/_jsx(TableHead, {
+  const t36 = drilledGroup?.type === "group" && /*#__PURE__*/_jsx(TableHead, {
     children: /*#__PURE__*/_jsx(TableRow, {
       children: /*#__PURE__*/_jsx(TableCell, {
         variant: "head",
@@ -979,9 +980,9 @@ export function DataTableBody(t0) {
       })
     })
   });
-  let t36;
+  let t37;
   if ($[91] !== api || $[92] !== checkboxes || $[93] !== list) {
-    t36 = !list && /*#__PURE__*/_jsx(TableHead, {
+    t37 = !list && /*#__PURE__*/_jsx(TableHead, {
       children: /*#__PURE__*/_jsxs(TableRow, {
         children: [checkboxes && /*#__PURE__*/_jsx(TableCell, {
           variant: "head",
@@ -1031,12 +1032,12 @@ export function DataTableBody(t0) {
     $[91] = api;
     $[92] = checkboxes;
     $[93] = list;
-    $[94] = t36;
+    $[94] = t37;
   } else {
-    t36 = $[94];
+    t37 = $[94];
   }
   const T2 = TableBody;
-  const t37 = navigating ? /*#__PURE__*/_jsx(TableRow, {
+  const t38 = navigating ? /*#__PURE__*/_jsx(TableRow, {
     children: /*#__PURE__*/_jsx(TableCell, {
       colSpan: colSpan,
       sx: {
@@ -1088,9 +1089,9 @@ export function DataTableBody(t0) {
     scroller: scroller,
     ...rowsProps
   })) : items.map((_, index_1) => renderItem(index_1));
-  let t38;
+  let t39;
   if ($[95] !== api.error || $[96] !== checkboxes || $[97] !== colSpan || $[98] !== estimate || $[99] !== infiniteScroll || $[100] !== items || $[101] !== more || $[102] !== scroller || $[103] !== skeletonShape) {
-    t38 = infiniteScroll && more.has && scroller && /*#__PURE__*/_jsx(ScrollEnd, {
+    t39 = infiniteScroll && more.has && scroller && /*#__PURE__*/_jsx(ScrollEnd, {
       scroller: scroller,
       colSpan: colSpan,
       load: more.load,
@@ -1112,58 +1113,60 @@ export function DataTableBody(t0) {
     $[101] = more;
     $[102] = scroller;
     $[103] = skeletonShape;
-    $[104] = t38;
+    $[104] = t39;
   } else {
-    t38 = $[104];
-  }
-  let t39;
-  if ($[105] !== T2 || $[106] !== t37 || $[107] !== t38) {
-    t39 = /*#__PURE__*/_jsxs(T2, {
-      children: [t37, t38]
-    });
-    $[105] = T2;
-    $[106] = t37;
-    $[107] = t38;
-    $[108] = t39;
-  } else {
-    t39 = $[108];
+    t39 = $[104];
   }
   let t40;
-  if ($[109] !== T1 || $[110] !== stickyHeader || $[111] !== t33 || $[112] !== t34 || $[113] !== t35 || $[114] !== t36 || $[115] !== t39) {
-    t40 = /*#__PURE__*/_jsxs(T1, {
-      size: t29,
+  if ($[105] !== T2 || $[106] !== t38 || $[107] !== t39) {
+    t40 = /*#__PURE__*/_jsxs(T2, {
+      children: [t38, t39]
+    });
+    $[105] = T2;
+    $[106] = t38;
+    $[107] = t39;
+    $[108] = t40;
+  } else {
+    t40 = $[108];
+  }
+  let t41;
+  if ($[109] !== T1 || $[110] !== stickyHeader || $[111] !== t34 || $[112] !== t35 || $[113] !== t36 || $[114] !== t37 || $[115] !== t40) {
+    t41 = /*#__PURE__*/_jsxs(T1, {
+      size: t30,
       stickyHeader: stickyHeader,
-      sx: t33,
-      children: [t34, t35, t36, t39]
+      sx: t34,
+      children: [t35, t36, t37, t40]
     });
     $[109] = T1;
     $[110] = stickyHeader;
-    $[111] = t33;
-    $[112] = t34;
-    $[113] = t35;
-    $[114] = t36;
-    $[115] = t39;
-    $[116] = t40;
+    $[111] = t34;
+    $[112] = t35;
+    $[113] = t36;
+    $[114] = t37;
+    $[115] = t40;
+    $[116] = t41;
   } else {
-    t40 = $[116];
+    t41 = $[116];
   }
-  let t41;
-  if ($[117] !== T0 || $[118] !== t27 || $[119] !== t28 || $[120] !== t40) {
-    t41 = /*#__PURE__*/_jsx(T0, {
+  let t42;
+  if ($[117] !== T0 || $[118] !== t27 || $[119] !== t28 || $[120] !== t29 || $[121] !== t41) {
+    t42 = /*#__PURE__*/_jsx(T0, {
       ref: containerRef,
-      "data-scroll-root": t27,
-      sx: t28,
-      children: t40
+      className: t27,
+      "data-scroll-root": t28,
+      sx: t29,
+      children: t41
     });
     $[117] = T0;
     $[118] = t27;
     $[119] = t28;
-    $[120] = t40;
+    $[120] = t29;
     $[121] = t41;
+    $[122] = t42;
   } else {
-    t41 = $[121];
+    t42 = $[122];
   }
-  return t41;
+  return t42;
 }
 function _temp0(e_0) {
   return e_0.stopPropagation();
@@ -1380,7 +1383,7 @@ const rowEvents = () => {
   };
 };
 const DataRow = /*#__PURE__*/memo(function DataRow(t0) {
-  const $ = _c(59);
+  const $ = _c(65);
   const {
     row,
     id,
@@ -1404,126 +1407,129 @@ const DataRow = /*#__PURE__*/memo(function DataRow(t0) {
     renderListItem,
     events
   } = look;
-  const t1 = child ? "KyroTable-groupChildRow" : "";
-  let t2;
+  const marked = selectable && selected;
+  const t1 = marked && "Kyro-selected";
+  const t2 = child && "KyroTable-groupChildRow";
+  let t3;
   if ($[0] !== row || $[1] !== rowClass) {
-    t2 = rowClass ? rowClass(row) : "";
+    t3 = rowClass?.(row);
     $[0] = row;
     $[1] = rowClass;
-    $[2] = t2;
+    $[2] = t3;
   } else {
-    t2 = $[2];
+    t3 = $[2];
   }
-  let t3;
-  if ($[3] !== t1 || $[4] !== t2) {
-    t3 = [t1, t2].filter(Boolean);
+  let t4;
+  if ($[3] !== t1 || $[4] !== t2 || $[5] !== t3) {
+    t4 = ["KyroTable-row", t1, t2, t3].filter(Boolean);
     $[3] = t1;
     $[4] = t2;
     $[5] = t3;
+    $[6] = t4;
   } else {
-    t3 = $[5];
+    t4 = $[6];
   }
-  const classes = t3.join(" ");
-  let t4;
-  if ($[6] !== index || $[7] !== measure) {
-    t4 = measure && {
+  const classes = t4.join(" ");
+  let t5;
+  if ($[7] !== index || $[8] !== measure) {
+    t5 = measure && {
       "data-index": index,
       ref: measure
     };
-    $[6] = index;
-    $[7] = measure;
-    $[8] = t4;
+    $[7] = index;
+    $[8] = measure;
+    $[9] = t5;
   } else {
-    t4 = $[8];
+    t5 = $[9];
   }
-  let t5;
-  if ($[9] !== events || $[10] !== holding || $[11] !== id) {
-    t5 = holding && {
+  let t6;
+  if ($[10] !== events || $[11] !== holding || $[12] !== id) {
+    t6 = holding && {
       onPointerDown: event => events.holdStart(event, id),
       onPointerMove: events.holdMove,
       onPointerUp: events.holdEnd,
       onPointerCancel: events.holdEnd,
       onContextMenu: _temp1
     };
-    $[9] = events;
-    $[10] = holding;
-    $[11] = id;
-    $[12] = t5;
+    $[10] = events;
+    $[11] = holding;
+    $[12] = id;
+    $[13] = t6;
   } else {
-    t5 = $[12];
+    t6 = $[13];
   }
-  const t6 = selectable && selected;
-  const t7 = classes || undefined;
+  const t7 = !cards;
   const t8 = clickable ? "pointer" : undefined;
   let t9;
-  if ($[13] !== holding) {
+  if ($[14] !== holding) {
     t9 = holding && {
       WebkitTouchCallout: "none",
       userSelect: "none"
     };
-    $[13] = holding;
-    $[14] = t9;
+    $[14] = holding;
+    $[15] = t9;
   } else {
-    t9 = $[14];
+    t9 = $[15];
   }
   let t10;
-  if ($[15] !== cards) {
+  if ($[16] !== cards) {
     t10 = cards && {
       background: "transparent"
     };
-    $[15] = cards;
-    $[16] = t10;
+    $[16] = cards;
+    $[17] = t10;
   } else {
-    t10 = $[16];
+    t10 = $[17];
   }
   let t11;
-  if ($[17] !== t10 || $[18] !== t8 || $[19] !== t9) {
+  if ($[18] !== t10 || $[19] !== t8 || $[20] !== t9) {
     t11 = {
       cursor: t8,
       ...t9,
       ...t10
     };
-    $[17] = t10;
-    $[18] = t8;
-    $[19] = t9;
-    $[20] = t11;
+    $[18] = t10;
+    $[19] = t8;
+    $[20] = t9;
+    $[21] = t11;
   } else {
-    t11 = $[20];
+    t11 = $[21];
   }
   let t12;
-  if ($[21] !== events || $[22] !== id || $[23] !== row) {
-    t12 = () => events.click(row, id);
-    $[21] = events;
-    $[22] = id;
-    $[23] = row;
-    $[24] = t12;
+  if ($[22] !== cards || $[23] !== events || $[24] !== id || $[25] !== row) {
+    t12 = cards ? undefined : () => events.click(row, id);
+    $[22] = cards;
+    $[23] = events;
+    $[24] = id;
+    $[25] = row;
+    $[26] = t12;
   } else {
-    t12 = $[24];
+    t12 = $[26];
   }
   const t13 = intent ? 0 : undefined;
   let t14;
-  if ($[25] !== events || $[26] !== intent || $[27] !== row) {
+  if ($[27] !== events || $[28] !== intent || $[29] !== row) {
     t14 = intent ? () => events.intentStart(row) : undefined;
-    $[25] = events;
-    $[26] = intent;
-    $[27] = row;
-    $[28] = t14;
+    $[27] = events;
+    $[28] = intent;
+    $[29] = row;
+    $[30] = t14;
   } else {
-    t14 = $[28];
+    t14 = $[30];
   }
   const t15 = intent ? events.intentEnd : undefined;
   let t16;
-  if ($[29] !== events || $[30] !== intent || $[31] !== row) {
+  if ($[31] !== events || $[32] !== intent || $[33] !== row) {
     t16 = intent ? event_1 => event_1.target === event_1.currentTarget && events.intentNow(row) : undefined;
-    $[29] = events;
-    $[30] = intent;
-    $[31] = row;
-    $[32] = t16;
+    $[31] = events;
+    $[32] = intent;
+    $[33] = row;
+    $[34] = t16;
   } else {
-    t16 = $[32];
+    t16 = $[34];
   }
   let t17;
-  if ($[33] !== checkboxes || $[34] !== events || $[35] !== id || $[36] !== selected) {
+  if ($[35] !== checkboxes || $[36] !== events || $[37] !== id || $[38] !== selected) {
     t17 = checkboxes && /*#__PURE__*/_jsx(TableCell, {
       padding: "checkbox",
       onClick: _temp10,
@@ -1533,16 +1539,16 @@ const DataRow = /*#__PURE__*/memo(function DataRow(t0) {
         "aria-label": "Select row"
       })
     });
-    $[33] = checkboxes;
-    $[34] = events;
-    $[35] = id;
-    $[36] = selected;
-    $[37] = t17;
+    $[35] = checkboxes;
+    $[36] = events;
+    $[37] = id;
+    $[38] = selected;
+    $[39] = t17;
   } else {
-    t17 = $[37];
+    t17 = $[39];
   }
   let t18;
-  if ($[38] !== cards || $[39] !== colSpan || $[40] !== columns || $[41] !== list || $[42] !== renderListItem || $[43] !== row || $[44] !== selected) {
+  if ($[40] !== cards || $[41] !== clickable || $[42] !== colSpan || $[43] !== columns || $[44] !== events || $[45] !== id || $[46] !== list || $[47] !== marked || $[48] !== renderListItem || $[49] !== row) {
     t18 = list ? cards ? /*#__PURE__*/_jsx(TableCell, {
       colSpan: colSpan,
       sx: {
@@ -1550,13 +1556,9 @@ const DataRow = /*#__PURE__*/memo(function DataRow(t0) {
         px: 0,
         py: "xs"
       },
-      children: /*#__PURE__*/_jsx(Card, {
-        sx: {
-          p: "md",
-          ...(selected && {
-            bgcolor: "action.selected"
-          })
-        },
+      children: /*#__PURE__*/_jsx(ListCard, {
+        selected: marked,
+        onOpen: clickable ? () => events.click(row, id) : undefined,
         children: renderListItem(row)
       })
     }) : /*#__PURE__*/_jsx(TableCell, {
@@ -1566,26 +1568,29 @@ const DataRow = /*#__PURE__*/memo(function DataRow(t0) {
       align: col.align,
       children: col.render ? col.render(row) : row[col.field]
     }, col.field));
-    $[38] = cards;
-    $[39] = colSpan;
-    $[40] = columns;
-    $[41] = list;
-    $[42] = renderListItem;
-    $[43] = row;
-    $[44] = selected;
-    $[45] = t18;
+    $[40] = cards;
+    $[41] = clickable;
+    $[42] = colSpan;
+    $[43] = columns;
+    $[44] = events;
+    $[45] = id;
+    $[46] = list;
+    $[47] = marked;
+    $[48] = renderListItem;
+    $[49] = row;
+    $[50] = t18;
   } else {
-    t18 = $[45];
+    t18 = $[50];
   }
   let t19;
-  if ($[46] !== t11 || $[47] !== t12 || $[48] !== t13 || $[49] !== t14 || $[50] !== t15 || $[51] !== t16 || $[52] !== t17 || $[53] !== t18 || $[54] !== t4 || $[55] !== t5 || $[56] !== t6 || $[57] !== t7) {
+  if ($[51] !== classes || $[52] !== marked || $[53] !== t11 || $[54] !== t12 || $[55] !== t13 || $[56] !== t14 || $[57] !== t15 || $[58] !== t16 || $[59] !== t17 || $[60] !== t18 || $[61] !== t5 || $[62] !== t6 || $[63] !== t7) {
     t19 = /*#__PURE__*/_jsxs(TableRow, {
       "data-row": "",
-      ...t4,
       ...t5,
-      hover: true,
-      selected: t6,
-      className: t7,
+      ...t6,
+      hover: t7,
+      selected: marked,
+      className: classes,
       style: t11,
       onClick: t12,
       tabIndex: t13,
@@ -1594,24 +1599,165 @@ const DataRow = /*#__PURE__*/memo(function DataRow(t0) {
       onFocus: t16,
       children: [t17, t18]
     });
-    $[46] = t11;
-    $[47] = t12;
-    $[48] = t13;
-    $[49] = t14;
-    $[50] = t15;
-    $[51] = t16;
-    $[52] = t17;
-    $[53] = t18;
-    $[54] = t4;
-    $[55] = t5;
-    $[56] = t6;
-    $[57] = t7;
-    $[58] = t19;
+    $[51] = classes;
+    $[52] = marked;
+    $[53] = t11;
+    $[54] = t12;
+    $[55] = t13;
+    $[56] = t14;
+    $[57] = t15;
+    $[58] = t16;
+    $[59] = t17;
+    $[60] = t18;
+    $[61] = t5;
+    $[62] = t6;
+    $[63] = t7;
+    $[64] = t19;
   } else {
-    t19 = $[58];
+    t19 = $[64];
   }
   return t19;
 });
+const CONTROLS = 'button, a[href], input, select, textarea, label, summary, [contenteditable="true"], [role="button"], [role="link"], [role="menuitem"], [role="menuitemradio"], [role="checkbox"], [role="switch"], [role="tab"], [role="option"]';
+const insideControl = event => {
+  const target = event.target;
+  if (!(target instanceof Element) || !event.currentTarget.contains(target)) return true;
+  const control = target.closest(CONTROLS);
+  return control !== null && control !== event.currentTarget && event.currentTarget.contains(control);
+};
+function ListCard(t0) {
+  const $ = _c(16);
+  const {
+    selected,
+    onOpen,
+    children
+  } = t0;
+  const [pressed, setPressed] = useState(false);
+  const [focusVisible, setFocusVisible] = useState(false);
+  const t1 = selected && "Kyro-selected";
+  const t2 = pressed && "Kyro-pressed";
+  const t3 = focusVisible && "Kyro-focusVisible";
+  let t4;
+  if ($[0] !== t1 || $[1] !== t2 || $[2] !== t3) {
+    t4 = ["KyroTable-card", t1, t2, t3];
+    $[0] = t1;
+    $[1] = t2;
+    $[2] = t3;
+    $[3] = t4;
+  } else {
+    t4 = $[3];
+  }
+  const classes = t4;
+  let t5;
+  if ($[4] === Symbol.for("react.memo_cache_sentinel")) {
+    t5 = event => {
+      if (event.button !== 0 || event.target !== event.currentTarget && insideControl(event)) {
+        return;
+      }
+      setPressed(true);
+      const release = () => {
+        setPressed(false);
+        window.removeEventListener("pointerup", release);
+        window.removeEventListener("pointercancel", release);
+      };
+      window.addEventListener("pointerup", release);
+      window.addEventListener("pointercancel", release);
+    };
+    $[4] = t5;
+  } else {
+    t5 = $[4];
+  }
+  const press = t5;
+  let t6;
+  if ($[5] !== classes) {
+    t6 = classes.filter(Boolean);
+    $[5] = classes;
+    $[6] = t6;
+  } else {
+    t6 = $[6];
+  }
+  const t7 = t6.join(" ");
+  let t8;
+  if ($[7] !== onOpen) {
+    t8 = onOpen && {
+      role: undefined,
+      onClick: event_0 => {
+        if (event_0.target === event_0.currentTarget || !insideControl(event_0)) {
+          onOpen();
+        }
+      },
+      onPointerDownCapture: press,
+      onFocus: event_1 => {
+        if (event_1.target === event_1.currentTarget) {
+          setFocusVisible(event_1.currentTarget.matches(":focus-visible"));
+        }
+      },
+      onBlur: event_2 => {
+        if (event_2.target === event_2.currentTarget) {
+          setFocusVisible(false);
+        }
+      }
+    };
+    $[7] = onOpen;
+    $[8] = t8;
+  } else {
+    t8 = $[8];
+  }
+  let t9;
+  if ($[9] !== children || $[10] !== onOpen) {
+    t9 = onOpen ? /*#__PURE__*/_jsx(Box, {
+      sx: {
+        display: "contents"
+      },
+      onPointerDown: _temp12,
+      onKeyDown: _temp13,
+      children: children
+    }) : children;
+    $[9] = children;
+    $[10] = onOpen;
+    $[11] = t9;
+  } else {
+    t9 = $[11];
+  }
+  let t10;
+  if ($[12] !== t7 || $[13] !== t8 || $[14] !== t9) {
+    t10 = /*#__PURE__*/_jsx(Card, {
+      className: t7,
+      sx: _temp11,
+      ...t8,
+      children: t9
+    });
+    $[12] = t7;
+    $[13] = t8;
+    $[14] = t9;
+    $[15] = t10;
+  } else {
+    t10 = $[15];
+  }
+  return t10;
+}
+function _temp13(event_4) {
+  return event_4.stopPropagation();
+}
+function _temp12(event_3) {
+  return insideControl(event_3) && event_3.stopPropagation();
+}
+function _temp11(theme) {
+  return {
+    p: "md",
+    "&.Kyro-selected": {
+      bgcolor: "action.selected",
+      boxShadow: `inset 0 0 0 2px ${theme.vars.palette.primary.main}`
+    },
+    "&.Kyro-pressed": {
+      bgcolor: "grey.100"
+    },
+    "&.Kyro-focusVisible": {
+      outline: `2px solid ${theme.vars.palette.primary.main}`,
+      outlineOffset: "2px"
+    }
+  };
+}
 function SkeletonRows(t0) {
   const $ = _c(14);
   const {
@@ -1679,6 +1825,7 @@ function SkeletonRows(t0) {
             py: "xs"
           },
           children: /*#__PURE__*/_jsx(Card, {
+            className: "KyroTable-card",
             sx: {
               p: "md"
             },
@@ -1690,7 +1837,7 @@ function SkeletonRows(t0) {
         }) : /*#__PURE__*/_jsxs(_Fragment, {
           children: [selectable && /*#__PURE__*/_jsx(TableCell, {
             padding: "checkbox"
-          }), api.visibleColumns.map(_temp11)]
+          }), api.visibleColumns.map(_temp14)]
         })
       }, `skeleton-${index}`);
       $[9] = api;
@@ -1715,7 +1862,7 @@ function SkeletonRows(t0) {
   }
   return t4;
 }
-function _temp11(col) {
+function _temp14(col) {
   return /*#__PURE__*/_jsx(TableCell, {
     align: col.align,
     children: /*#__PURE__*/_jsx(Skeleton, {

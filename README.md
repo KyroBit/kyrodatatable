@@ -82,6 +82,42 @@ Inside an app shell, the page's content area plays that role: a flex column that
 
 The checkbox column is the theme's checkbox cell in every layout, skeleton rows included, and other columns never take its room: KyroUI's `TableCell padding="checkbox"`, sized by `size.control.lg` (48px), and MUI's own `paddingCheckbox` cell in the MUI renderer. Restyle it through the theme's `TableCell` overrides, not in the table.
 
+## KyroUI renderer: styling classes
+
+These classes are public and stay stable across releases, so you can style a layout or a state from the theme or a wrapper's `sx` without relying on the internal markup.
+
+| Class | Where it is | When it applies |
+| --- | --- | --- |
+| `KyroTable-root` | The scroll container around the rows | Always |
+| `KyroTable-table` | The same element | Rows render as a table |
+| `KyroTable-list` | The same element | Rows render as a plain list (`renderListItem`) |
+| `KyroTable-cards` | The same element | Rows render as cards (`listVariant="cards"`) |
+| `KyroTable-row` | Every data row, in all three layouts | Always |
+| `KyroTable-card` | The card inside each row in card mode, loading placeholders included | Card mode |
+| `Kyro-selected` | The row, and the card in card mode | The row is selected |
+| `Kyro-pressed` | The card | A pointer is down on the card itself, not on a control inside it |
+| `Kyro-focusVisible` | The card | The card has keyboard focus |
+
+Scope table-only styling to `.KyroTable-table` so it never reaches cards:
+
+```tsx
+<Box
+  sx={{
+    '& .KyroTable-table .KyroTable-row:hover': { bgcolor: 'grey.50' },
+    '& .KyroTable-card.Kyro-selected': { bgcolor: 'primary.light' },
+  }}
+>
+  <DataTable api={table} listVariant="cards" renderListItem={renderCard} onRowClick={open} />
+</Box>
+```
+
+In card mode, a selected card shows a 2px ring in the primary colour over the selected tint. A card behaves like a clickable card once `onRowClick` is set, or while select mode is on:
+
+- It takes keyboard focus and shows a focus ring.
+- Enter or Space opens the row, or toggles it in select mode.
+- A press scales it with the KyroUI press spring, and the row opens on the tap itself, with no delay.
+- Buttons, links, inputs, switches and menus inside the card keep their own taps and keys. Pressing one doesn't press the card or open the row, and neither does choosing an item in a menu opened from the card.
+
 ## Documentation
 
 Full documentation lives in [`docs/`](./docs) (VitePress — `bun run docs:dev`): a quick start that builds a real table end to end, guides for server-side grouping, Favorites, the built-in MUI renderer, writing your own renderer, and a complete API reference.
