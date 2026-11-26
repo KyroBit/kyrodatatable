@@ -6,14 +6,14 @@ import {
 import type {
   DataTableApi, PresetsApi, ExportFormat, ExportRequest, FilterColumnDef, FilterRenderers, FilterValues, ResourceAction,
 } from '@kyrobit/datatable'
-import { countFilterValues, filterValuesEqual } from '@kyrobit/datatable'
+import { countFilterValues, filterValuesEqual, useGroupPanel } from '@kyrobit/datatable'
 import { DataTableRoot, type DrillTrail, type SelectMode, type Trail } from './context.js'
 import { DataTableSearchField } from './SearchField.js'
 import { DataTableBody } from './Body.js'
 import { DataTablePagination } from './Pagination.js'
 import { ManageViewsDialog } from './FilterMenu.js'
 import { DataTableFilterButton } from './FilterButton.js'
-import { DataTableGroupMenu, DataTableGroupPanel } from './GroupMenu.js'
+import { DataTableGroupMenu, DataTableGroupPopover } from './GroupMenu.js'
 import { DataTableSettingsDialog } from './SettingsDialog.js'
 import { ConfirmDialog } from './ConfirmDialog.js'
 import { ActionsIcon, CloseIcon, ExportIcon, GroupIcon, ImportIcon, SettingIcon } from './icons.js'
@@ -104,7 +104,7 @@ export function DataTable<Row, Field extends string = string>({
   const [pendingAction, setPendingAction] = useState<ResourceAction<Field> | null>(null)
   const [toolbar, setToolbar] = useState<HTMLElement | null>(null)
   const [compact, setCompact] = useState(false)
-  const [groupAnchor, setGroupAnchor] = useState<HTMLElement | null>(null)
+  const groupPanel = useGroupPanel(api)
   const selectMode: SelectMode = useState(false)
   const [selectModeOn, setSelectModeOn] = selectMode
   const drill: DrillTrail = useState<Trail>({ key: '', ids: [] })
@@ -263,13 +263,13 @@ export function DataTable<Row, Field extends string = string>({
           <Stack ref={setToolbar} direction="row" spacing="sm" sx={{ alignItems: 'center' }}>
             <Box sx={{ flex: 1, minWidth: 0 }}>{search}</Box>
             {groupable && (
-              <Badge badgeContent={api.groupBy.length} color="primary">
+              <Badge badgeContent={groupPanel.activeCount} color="primary">
                 <IconButton
                   variant="outlined"
                   aria-label="Group"
                   aria-haspopup="dialog"
-                  aria-expanded={Boolean(groupAnchor)}
-                  onClick={(event) => setGroupAnchor(event.currentTarget)}
+                  aria-expanded={groupPanel.isOpen}
+                  onClick={(event) => groupPanel.open(event.currentTarget)}
                 >
                   <GroupIcon />
                 </IconButton>
@@ -347,7 +347,7 @@ export function DataTable<Row, Field extends string = string>({
         </>
       )}
 
-      {groupable && <DataTableGroupPanel anchor={groupAnchor} onClose={() => setGroupAnchor(null)} />}
+      {groupable && <DataTableGroupPopover panel={groupPanel} />}
 
       {pendingAction && (
         <ConfirmDialog

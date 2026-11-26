@@ -96,6 +96,7 @@ What `useDataTable()` returns. Every renderer — built-in or your own — works
 | `rows`, `total`, `loading`, `error` | `Row[]`, `number`, `boolean`, `unknown` | Flat-mode result of the current page. |
 | `search`, `setSearch` | `string`, `(v: string) => void` | Setting resets to page 1. |
 | `filters`, `setFilters` | `Filters \| undefined`, `(f: Filters) => void` | Setting resets to page 1 and refetches/refilters, same as `setSearch`. |
+| `countRows` | `(filters: Filters) => Promise<number>` | How many rows these filters would match with the current search, without applying them. With a `cacheKey`, applying the same filters afterwards renders the counted page at once. |
 | `filterLabel`, `rememberFilterLabels` | `(field: string, value: string) => string \| undefined`, `(field: string, options: FilterOption[]) => void` | The label of a selected option, kept from when it was picked or loaded. Survives the filter menu closing and the options reloading, so chips can show "Tom Reid" for a stored id. The built-in select fields remember labels themselves; call `rememberFilterLabels` from a custom filter renderer. |
 | `sort`, `toggleSort` | `SortState<Field> \| null`, `(field: Field) => void` | `toggleSort` cycles asc → desc → unsorted on repeated calls for the *same* field; picking a new field jumps straight to asc. |
 | `setSort` | `(sort: SortState<Field> \| null) => void` | Sets sort directly — for a menu that lets someone pick field and direction independently, rather than relying on `toggleSort`'s cycling. |
@@ -122,6 +123,42 @@ type VisibleItem<Row, Field> =
 ## `useFilterLabels(api, filterColumns, filters)`
 
 Returns `(column, value) => string`: the label for a selected value, falling back to a static option's label and then the value itself. For a `select` column with an async `options` source, values with no known label are resolved once by calling the source with an empty query. The built-in select fields and `DataTableFilterChips` use it; use it in your own filter bar.
+
+## `useFilterPanel(api, onApply?)` and `useGroupPanel(api)`
+
+Headless state for a filter or group-by trigger, so the trigger can be any button anywhere and the panel can be presented however the app wants. Neither renders anything.
+
+| Member | Filter panel | Group panel |
+|---|---|---|
+| `activeCount` | Applied filter values, for a badge | Applied group levels |
+| `isOpen`, `anchor` | Whether the panel is open, and the element it was opened from (`null` for a sheet) | same |
+| `open(anchor?)`, `close()` | Opening copies the applied state into the draft | same |
+| `draft`, `setDraft` | `FilterValues` being edited | `Field[]` being edited |
+| `apply()` | Applies the draft and closes; `apply(presetId)` also names the saved view it came from | Applies the draft and closes |
+| `clear()` | Removes every applied filter and closes | Ungroups and closes |
+| `resultCount`, `counting` | Rows the draft matches, counted 250ms after the last change through `api.countRows`; the previous count stays while the next is counted, and it is `undefined` if counting failed | — |
+
+`onApply` replaces `api.setFilters` when applying, for an app that tracks which saved view is active.
+
+```tsx
+const filter = useFilterPanel(table)
+
+<Badge badgeContent={filter.activeCount}>
+  <IconButton aria-label="Filters" onClick={(event) => filter.open(event.currentTarget)}><TuneIcon /></IconButton>
+</Badge>
+```
+
+The KyroUI renderer draws the panels in two presentations; pick one per screen:
+
+```tsx
+import { DataTableFilterPopover, DataTableFilterSheet, DataTableGroupPopover, DataTableGroupSheet } from '@kyrobit/datatable/kyroui'
+
+{phone
+  ? <DataTableFilterSheet panel={filter} filterColumns={filterColumns} />
+  : <DataTableFilterPopover panel={filter} filterColumns={filterColumns} presets={presets} />}
+```
+
+The sheet has a title, "Clear all", the same fields as the popover and a full-width button that reads "Show 12 results". `DataTableFilterButton`, `DataTableFilterMenu`, `DataTableGroupMenu` and `DataTableGroupPanel` keep their props and behaviour.
 
 ## `ColumnDef<Row, Field>`
 

@@ -27,7 +27,7 @@ const enqueue = (queue, request) => {
   return next;
 };
 export function useDataTable(config) {
-  const $ = _c(259);
+  const $ = _c(264);
   const {
     columns,
     getRowId,
@@ -466,8 +466,27 @@ export function useDataTable(config) {
   }
   const listKey = t33;
   let t34;
-  if ($[69] !== cacheKey || $[70] !== fetchPage || $[71] !== grouped || $[72] !== listParams) {
-    t34 = () => {
+  if ($[69] !== cacheKey || $[70] !== fetchRecords || $[71] !== listParams) {
+    t34 = next_1 => {
+      const params_2 = {
+        ...listParams,
+        page: 1,
+        filters: next_1
+      };
+      const pending = cacheKey === undefined ? fetchRecords(params_2) : load(entryKey(cacheKey, params_2), () => fetchRecords(params_2));
+      return pending.then(_temp9);
+    };
+    $[69] = cacheKey;
+    $[70] = fetchRecords;
+    $[71] = listParams;
+    $[72] = t34;
+  } else {
+    t34 = $[72];
+  }
+  const countRows = t34;
+  let t35;
+  if ($[73] !== cacheKey || $[74] !== fetchPage || $[75] !== grouped || $[76] !== listParams) {
+    t35 = () => {
       if (grouped) {
         return;
       }
@@ -486,12 +505,12 @@ export function useDataTable(config) {
       setLoadingMore(false);
       setError(null);
       requestedMore.current = null;
-      const pending = cacheKey === undefined ? fetchPage(listParams) : load(entryKey(cacheKey, listParams), () => fetchPage(listParams));
-      if (!pending) {
+      const pending_0 = cacheKey === undefined ? fetchPage(listParams) : load(entryKey(cacheKey, listParams), () => fetchPage(listParams));
+      if (!pending_0) {
         return;
       }
       generation.current = generation.current + 1;
-      queue.current = pending.catch(_temp9);
+      queue.current = pending_0.catch(_temp0);
       const refreshFrom = page_0 => {
         if (cancelled || cacheKey === undefined || page_0 > (restored?.lastPage ?? 0)) {
           return;
@@ -508,7 +527,7 @@ export function useDataTable(config) {
           return refreshFrom(page_0 + 1);
         });
       };
-      pending.then(first => {
+      pending_0.then(first => {
         if (cancelled) {
           return;
         }
@@ -531,38 +550,38 @@ export function useDataTable(config) {
         cancelled = true;
       };
     };
-    $[69] = cacheKey;
-    $[70] = fetchPage;
-    $[71] = grouped;
-    $[72] = listParams;
-    $[73] = t34;
+    $[73] = cacheKey;
+    $[74] = fetchPage;
+    $[75] = grouped;
+    $[76] = listParams;
+    $[77] = t35;
   } else {
-    t34 = $[73];
+    t35 = $[77];
   }
-  let t35;
-  if ($[74] !== cacheKey || $[75] !== dataKey || $[76] !== debouncedSearch || $[77] !== fetchTick || $[78] !== filters || $[79] !== grouped || $[80] !== pagination.page || $[81] !== pagination.pageSize || $[82] !== sort) {
-    t35 = [grouped, pagination.page, pagination.pageSize, debouncedSearch, sort, filters, dataKey, fetchTick, cacheKey];
-    $[74] = cacheKey;
-    $[75] = dataKey;
-    $[76] = debouncedSearch;
-    $[77] = fetchTick;
-    $[78] = filters;
-    $[79] = grouped;
-    $[80] = pagination.page;
-    $[81] = pagination.pageSize;
-    $[82] = sort;
-    $[83] = t35;
-  } else {
-    t35 = $[83];
-  }
-  useEffect(t34, t35);
   let t36;
-  if ($[84] !== debouncedSearch || $[85] !== fetchGroupPage || $[86] !== filters || $[87] !== groupBy[0] || $[88] !== groupBy.length || $[89] !== groupPageSize || $[90] !== pagination.page || $[91] !== sort) {
-    t36 = () => {
+  if ($[78] !== cacheKey || $[79] !== dataKey || $[80] !== debouncedSearch || $[81] !== fetchTick || $[82] !== filters || $[83] !== grouped || $[84] !== pagination.page || $[85] !== pagination.pageSize || $[86] !== sort) {
+    t36 = [grouped, pagination.page, pagination.pageSize, debouncedSearch, sort, filters, dataKey, fetchTick, cacheKey];
+    $[78] = cacheKey;
+    $[79] = dataKey;
+    $[80] = debouncedSearch;
+    $[81] = fetchTick;
+    $[82] = filters;
+    $[83] = grouped;
+    $[84] = pagination.page;
+    $[85] = pagination.pageSize;
+    $[86] = sort;
+    $[87] = t36;
+  } else {
+    t36 = $[87];
+  }
+  useEffect(t35, t36);
+  let t37;
+  if ($[88] !== debouncedSearch || $[89] !== fetchGroupPage || $[90] !== filters || $[91] !== groupBy[0] || $[92] !== groupBy.length || $[93] !== groupPageSize || $[94] !== pagination.page || $[95] !== sort) {
+    t37 = () => {
       if (groupBy.length === 0) {
         return;
       }
-      const params_2 = {
+      const params_3 = {
         page: pagination.page,
         pageSize: groupPageSize,
         search: debouncedSearch,
@@ -571,23 +590,23 @@ export function useDataTable(config) {
         groupBy: groupBy[0],
         groupPath: []
       };
-      const pending_0 = fetchGroupPage(params_2);
+      const pending_1 = fetchGroupPage(params_3);
       generation.current = generation.current + 1;
       setLoadingMore(false);
-      if (!pending_0) {
+      if (!pending_1) {
         return;
       }
       let cancelled_0 = false;
       setGroupsLoading(true);
-      pending_0.then(result => {
+      pending_1.then(result_0 => {
         if (cancelled_0) {
           return;
         }
         startTransition(() => {
-          setGroups(result.groups);
-          setGroupsTotal(result.total);
-          setTotal(result.records);
-          setGroupsPage(params_2.page);
+          setGroups(result_0.groups);
+          setGroupsTotal(result_0.total);
+          setTotal(result_0.records);
+          setGroupsPage(params_3.page);
           setExpanded({});
           setGroupState({});
         });
@@ -604,62 +623,62 @@ export function useDataTable(config) {
         cancelled_0 = true;
       };
     };
-    $[84] = debouncedSearch;
-    $[85] = fetchGroupPage;
-    $[86] = filters;
-    $[87] = groupBy[0];
-    $[88] = groupBy.length;
-    $[89] = groupPageSize;
-    $[90] = pagination.page;
-    $[91] = sort;
-    $[92] = t36;
+    $[88] = debouncedSearch;
+    $[89] = fetchGroupPage;
+    $[90] = filters;
+    $[91] = groupBy[0];
+    $[92] = groupBy.length;
+    $[93] = groupPageSize;
+    $[94] = pagination.page;
+    $[95] = sort;
+    $[96] = t37;
   } else {
-    t36 = $[92];
+    t37 = $[96];
   }
-  let t37;
-  if ($[93] !== dataKey || $[94] !== debouncedSearch || $[95] !== fetchTick || $[96] !== filters || $[97] !== groupBy || $[98] !== groupPageSize || $[99] !== pagination.page || $[100] !== sort) {
-    t37 = [groupBy, pagination.page, groupPageSize, debouncedSearch, sort, filters, dataKey, fetchTick];
-    $[93] = dataKey;
-    $[94] = debouncedSearch;
-    $[95] = fetchTick;
-    $[96] = filters;
-    $[97] = groupBy;
-    $[98] = groupPageSize;
-    $[99] = pagination.page;
-    $[100] = sort;
-    $[101] = t37;
-  } else {
-    t37 = $[101];
-  }
-  useEffect(t36, t37);
-  const hasMore = grouped ? (pagination.page - 1) * groupPageSize + groups.length < groupsTotal : (pagination.page - 1) * pagination.pageSize + rows.length < total;
   let t38;
-  if ($[102] !== fetchGroups || $[103] !== groupBy[0] || $[104] !== groupPageSize || $[105] !== groupsLoading || $[106] !== groupsPage || $[107] !== hasMore || $[108] !== listParams || $[109] !== loadingMore) {
-    t38 = () => {
+  if ($[97] !== dataKey || $[98] !== debouncedSearch || $[99] !== fetchTick || $[100] !== filters || $[101] !== groupBy || $[102] !== groupPageSize || $[103] !== pagination.page || $[104] !== sort) {
+    t38 = [groupBy, pagination.page, groupPageSize, debouncedSearch, sort, filters, dataKey, fetchTick];
+    $[97] = dataKey;
+    $[98] = debouncedSearch;
+    $[99] = fetchTick;
+    $[100] = filters;
+    $[101] = groupBy;
+    $[102] = groupPageSize;
+    $[103] = pagination.page;
+    $[104] = sort;
+    $[105] = t38;
+  } else {
+    t38 = $[105];
+  }
+  useEffect(t37, t38);
+  const hasMore = grouped ? (pagination.page - 1) * groupPageSize + groups.length < groupsTotal : (pagination.page - 1) * pagination.pageSize + rows.length < total;
+  let t39;
+  if ($[106] !== fetchGroups || $[107] !== groupBy[0] || $[108] !== groupPageSize || $[109] !== groupsLoading || $[110] !== groupsPage || $[111] !== hasMore || $[112] !== listParams || $[113] !== loadingMore) {
+    t39 = () => {
       if (!hasMore || groupsLoading || loadingMore) {
         return;
       }
       const page_1 = groupsPage + 1;
-      const pending_1 = fetchGroups?.({
+      const pending_2 = fetchGroups?.({
         ...listParams,
         page: page_1,
         pageSize: groupPageSize,
         groupBy: groupBy[0],
         groupPath: []
       });
-      if (!pending_1) {
+      if (!pending_2) {
         return;
       }
       const started = generation.current;
       setLoadingMore(true);
-      pending_1.then(result_0 => {
+      pending_2.then(result_1 => {
         if (generation.current !== started) {
           return;
         }
         startTransition(() => {
-          setGroups(prev_0 => [...prev_0, ...result_0.groups]);
-          setGroupsTotal(result_0.total);
-          setTotal(result_0.records);
+          setGroups(prev_0 => [...prev_0, ...result_1.groups]);
+          setGroupsTotal(result_1.total);
+          setTotal(result_1.records);
           setGroupsPage(page_1);
           setLoadingMore(false);
         });
@@ -673,35 +692,35 @@ export function useDataTable(config) {
         });
       });
     };
-    $[102] = fetchGroups;
-    $[103] = groupBy[0];
-    $[104] = groupPageSize;
-    $[105] = groupsLoading;
-    $[106] = groupsPage;
-    $[107] = hasMore;
-    $[108] = listParams;
-    $[109] = loadingMore;
-    $[110] = t38;
+    $[106] = fetchGroups;
+    $[107] = groupBy[0];
+    $[108] = groupPageSize;
+    $[109] = groupsLoading;
+    $[110] = groupsPage;
+    $[111] = hasMore;
+    $[112] = listParams;
+    $[113] = loadingMore;
+    $[114] = t39;
   } else {
-    t38 = $[110];
+    t39 = $[114];
   }
-  const loadMoreGroups = t38;
-  let t39;
-  if ($[111] !== cacheKey || $[112] !== fetchRecords || $[113] !== hasMore || $[114] !== listKey || $[115] !== listParams || $[116] !== loadedPage || $[117] !== loading) {
-    t39 = () => {
+  const loadMoreGroups = t39;
+  let t40;
+  if ($[115] !== cacheKey || $[116] !== fetchRecords || $[117] !== hasMore || $[118] !== listKey || $[119] !== listParams || $[120] !== loadedPage || $[121] !== loading) {
+    t40 = () => {
       const page_2 = loadedPage + 1;
-      const params_3 = {
+      const params_4 = {
         ...listParams,
         page: page_2
       };
-      const key = entryKey(cacheKey ?? "", params_3);
+      const key = entryKey(cacheKey ?? "", params_4);
       if (!fetchRecords || !hasMore || loading || requestedMore.current === key) {
         return;
       }
       requestedMore.current = key;
       const started_0 = generation.current;
       setLoadingMore(true);
-      enqueue(queue, () => cacheKey === undefined ? fetchRecords(params_3) : load(key, () => fetchRecords(params_3))).then(result_1 => {
+      enqueue(queue, () => cacheKey === undefined ? fetchRecords(params_4) : load(key, () => fetchRecords(params_4))).then(result_2 => {
         if (generation.current !== started_0) {
           return;
         }
@@ -709,8 +728,8 @@ export function useDataTable(config) {
           rememberLastPage(listKey, page_2);
         }
         startTransition(() => {
-          setRows(prev_1 => [...prev_1, ...result_1.rows]);
-          setTotal(result_1.total);
+          setRows(prev_1 => [...prev_1, ...result_2.rows]);
+          setTotal(result_2.total);
           setLoadedPage(page_2);
           setLoadingMore(false);
         });
@@ -725,23 +744,23 @@ export function useDataTable(config) {
         });
       });
     };
-    $[111] = cacheKey;
-    $[112] = fetchRecords;
-    $[113] = hasMore;
-    $[114] = listKey;
-    $[115] = listParams;
-    $[116] = loadedPage;
-    $[117] = loading;
-    $[118] = t39;
+    $[115] = cacheKey;
+    $[116] = fetchRecords;
+    $[117] = hasMore;
+    $[118] = listKey;
+    $[119] = listParams;
+    $[120] = loadedPage;
+    $[121] = loading;
+    $[122] = t40;
   } else {
-    t39 = $[118];
+    t40 = $[122];
   }
-  const loadFlatPage = t39;
+  const loadFlatPage = t40;
   const loadMore = grouped ? loadMoreGroups : loadFlatPage;
   let nodes;
   let rowGroups;
   let visibleItems;
-  if ($[119] !== expanded || $[120] !== getRowId || $[121] !== groupBy || $[122] !== groupState || $[123] !== grouped || $[124] !== groups || $[125] !== rows) {
+  if ($[123] !== expanded || $[124] !== getRowId || $[125] !== groupBy || $[126] !== groupState || $[127] !== grouped || $[128] !== groups || $[129] !== rows) {
     visibleItems = [];
     nodes = new Map();
     rowGroups = new Map();
@@ -794,24 +813,24 @@ export function useDataTable(config) {
         });
       }
     }
-    $[119] = expanded;
-    $[120] = getRowId;
-    $[121] = groupBy;
-    $[122] = groupState;
-    $[123] = grouped;
-    $[124] = groups;
-    $[125] = rows;
-    $[126] = nodes;
-    $[127] = rowGroups;
-    $[128] = visibleItems;
+    $[123] = expanded;
+    $[124] = getRowId;
+    $[125] = groupBy;
+    $[126] = groupState;
+    $[127] = grouped;
+    $[128] = groups;
+    $[129] = rows;
+    $[130] = nodes;
+    $[131] = rowGroups;
+    $[132] = visibleItems;
   } else {
-    nodes = $[126];
-    rowGroups = $[127];
-    visibleItems = $[128];
+    nodes = $[130];
+    rowGroups = $[131];
+    visibleItems = $[132];
   }
-  let t40;
-  if ($[129] !== pagination) {
-    t40 = (id_1, patch) => setGroupState(prev_2 => ({
+  let t41;
+  if ($[133] !== pagination) {
+    t41 = (id_1, patch) => setGroupState(prev_2 => ({
       ...prev_2,
       [id_1]: {
         ...(prev_2[id_1] ?? {
@@ -827,21 +846,21 @@ export function useDataTable(config) {
         ...patch
       }
     }));
-    $[129] = pagination;
-    $[130] = t40;
+    $[133] = pagination;
+    $[134] = t41;
   } else {
-    t40 = $[130];
+    t41 = $[134];
   }
-  const updateGroup = t40;
-  let t41;
-  if ($[131] !== debouncedSearch || $[132] !== fetchGroups || $[133] !== fetchRecords || $[134] !== filters || $[135] !== groupBy || $[136] !== groupPageSize || $[137] !== nodes || $[138] !== pagination || $[139] !== sort) {
-    t41 = (id_2, page_3) => {
+  const updateGroup = t41;
+  let t42;
+  if ($[135] !== debouncedSearch || $[136] !== fetchGroups || $[137] !== fetchRecords || $[138] !== filters || $[139] !== groupBy || $[140] !== groupPageSize || $[141] !== nodes || $[142] !== pagination || $[143] !== sort) {
+    t42 = (id_2, page_3) => {
       const node = nodes.get(id_2);
       if (!node) {
         return;
       }
       const pageSize_0 = node.leaf ? pagination.pageSize : groupPageSize;
-      const params_4 = {
+      const params_5 = {
         page: page_3,
         pageSize: pageSize_0,
         search: debouncedSearch,
@@ -849,32 +868,32 @@ export function useDataTable(config) {
         filters: filters,
         groupPath: node.path
       };
-      const pending_2 = node.leaf ? fetchRecords?.(params_4).then(_temp0) : fetchGroups?.({
-        ...params_4,
+      const pending_3 = node.leaf ? fetchRecords?.(params_5).then(_temp1) : fetchGroups?.({
+        ...params_5,
         groupBy: groupBy[node.path.length]
-      }).then(_temp1);
-      return pending_2 && {
-        pending: pending_2,
+      }).then(_temp10);
+      return pending_3 && {
+        pending: pending_3,
         pageSize: pageSize_0
       };
     };
-    $[131] = debouncedSearch;
-    $[132] = fetchGroups;
-    $[133] = fetchRecords;
-    $[134] = filters;
-    $[135] = groupBy;
-    $[136] = groupPageSize;
-    $[137] = nodes;
-    $[138] = pagination;
-    $[139] = sort;
-    $[140] = t41;
+    $[135] = debouncedSearch;
+    $[136] = fetchGroups;
+    $[137] = fetchRecords;
+    $[138] = filters;
+    $[139] = groupBy;
+    $[140] = groupPageSize;
+    $[141] = nodes;
+    $[142] = pagination;
+    $[143] = sort;
+    $[144] = t42;
   } else {
-    t41 = $[140];
+    t42 = $[144];
   }
-  const requestChildren = t41;
-  let t42;
-  if ($[141] !== requestChildren || $[142] !== updateGroup) {
-    t42 = (id_3, page_4) => {
+  const requestChildren = t42;
+  let t43;
+  if ($[145] !== requestChildren || $[146] !== updateGroup) {
+    t43 = (id_3, page_4) => {
       const request = requestChildren(id_3, page_4);
       if (!request) {
         return;
@@ -896,28 +915,28 @@ export function useDataTable(config) {
         });
       });
     };
-    $[141] = requestChildren;
-    $[142] = updateGroup;
-    $[143] = t42;
+    $[145] = requestChildren;
+    $[146] = updateGroup;
+    $[147] = t43;
   } else {
-    t42 = $[143];
+    t43 = $[147];
   }
-  const fetchChildren = t42;
-  let t43;
-  if ($[144] !== groupState) {
-    t43 = id_4 => {
+  const fetchChildren = t43;
+  let t44;
+  if ($[148] !== groupState) {
+    t44 = id_4 => {
       const state = groupState[id_4];
       return state !== undefined && state.pagination.page * state.pagination.pageSize < state.total;
     };
-    $[144] = groupState;
-    $[145] = t43;
+    $[148] = groupState;
+    $[149] = t44;
   } else {
-    t43 = $[145];
+    t44 = $[149];
   }
-  const groupHasMore = t43;
-  let t44;
-  if ($[146] !== groupHasMore || $[147] !== groupState || $[148] !== requestChildren || $[149] !== updateGroup) {
-    t44 = id_5 => {
+  const groupHasMore = t44;
+  let t45;
+  if ($[150] !== groupHasMore || $[151] !== groupState || $[152] !== requestChildren || $[153] !== updateGroup) {
+    t45 = id_5 => {
       const state_0 = groupState[id_5];
       if (!state_0 || state_0.loading || !groupHasMore(id_5)) {
         return;
@@ -953,18 +972,18 @@ export function useDataTable(config) {
         });
       });
     };
-    $[146] = groupHasMore;
-    $[147] = groupState;
-    $[148] = requestChildren;
-    $[149] = updateGroup;
-    $[150] = t44;
+    $[150] = groupHasMore;
+    $[151] = groupState;
+    $[152] = requestChildren;
+    $[153] = updateGroup;
+    $[154] = t45;
   } else {
-    t44 = $[150];
+    t45 = $[154];
   }
-  const loadMoreInGroup = t44;
-  let t45;
-  if ($[151] !== expanded || $[152] !== fetchChildren || $[153] !== groupState) {
-    t45 = id_6 => {
+  const loadMoreInGroup = t45;
+  let t46;
+  if ($[155] !== expanded || $[156] !== fetchChildren || $[157] !== groupState) {
+    t46 = id_6 => {
       setExpanded(prev_4 => ({
         ...prev_4,
         [id_6]: !prev_4[id_6]
@@ -973,128 +992,128 @@ export function useDataTable(config) {
         fetchChildren(id_6, 1);
       }
     };
-    $[151] = expanded;
-    $[152] = fetchChildren;
-    $[153] = groupState;
-    $[154] = t45;
-  } else {
-    t45 = $[154];
-  }
-  const toggleGroup = t45;
-  let t46;
-  if ($[155] !== expanded) {
-    t46 = id_7 => Boolean(expanded[id_7]);
     $[155] = expanded;
-    $[156] = t46;
-  } else {
-    t46 = $[156];
-  }
-  const isGroupExpanded = t46;
-  let t47;
-  if ($[157] !== groupState) {
-    t47 = id_8 => groupState[id_8]?.rows ?? [];
+    $[156] = fetchChildren;
     $[157] = groupState;
-    $[158] = t47;
+    $[158] = t46;
   } else {
-    t47 = $[158];
+    t46 = $[158];
   }
-  const groupRowsFor = t47;
+  const toggleGroup = t46;
+  let t47;
+  if ($[159] !== expanded) {
+    t47 = id_7 => Boolean(expanded[id_7]);
+    $[159] = expanded;
+    $[160] = t47;
+  } else {
+    t47 = $[160];
+  }
+  const isGroupExpanded = t47;
   let t48;
-  if ($[159] !== groupState) {
-    t48 = id_9 => groupState[id_9]?.total ?? 0;
-    $[159] = groupState;
-    $[160] = t48;
-  } else {
-    t48 = $[160];
-  }
-  const groupTotalFor = t48;
-  let t49;
   if ($[161] !== groupState) {
-    t49 = id_10 => groupState[id_10]?.loading ?? false;
+    t48 = id_8 => groupState[id_8]?.rows ?? [];
     $[161] = groupState;
-    $[162] = t49;
+    $[162] = t48;
   } else {
-    t49 = $[162];
+    t48 = $[162];
   }
-  const groupLoadingFor = t49;
+  const groupRowsFor = t48;
+  let t49;
+  if ($[163] !== groupState) {
+    t49 = id_9 => groupState[id_9]?.total ?? 0;
+    $[163] = groupState;
+    $[164] = t49;
+  } else {
+    t49 = $[164];
+  }
+  const groupTotalFor = t49;
   let t50;
-  if ($[163] !== groupState || $[164] !== pagination) {
-    t50 = id_11 => groupState[id_11]?.pagination ?? {
+  if ($[165] !== groupState) {
+    t50 = id_10 => groupState[id_10]?.loading ?? false;
+    $[165] = groupState;
+    $[166] = t50;
+  } else {
+    t50 = $[166];
+  }
+  const groupLoadingFor = t50;
+  let t51;
+  if ($[167] !== groupState || $[168] !== pagination) {
+    t51 = id_11 => groupState[id_11]?.pagination ?? {
       page: 1,
       pageSize: pagination.pageSize
     };
-    $[163] = groupState;
-    $[164] = pagination;
-    $[165] = t50;
+    $[167] = groupState;
+    $[168] = pagination;
+    $[169] = t51;
   } else {
-    t50 = $[165];
+    t51 = $[169];
   }
-  const groupPaginationFor = t50;
-  const pathOf = _temp11;
+  const groupPaginationFor = t51;
+  const pathOf = _temp12;
   let groupAllSelected;
   let groupSomeSelected;
   let rowPath;
   let selection;
-  let t51;
-  if ($[166] !== groupBy || $[167] !== groupState || $[168] !== grouped || $[169] !== groups || $[170] !== picked.all || $[171] !== picked.groups || $[172] !== picked.rows || $[173] !== rowGroups || $[174] !== total) {
+  let t52;
+  if ($[170] !== groupBy || $[171] !== groupState || $[172] !== grouped || $[173] !== groups || $[174] !== picked.all || $[175] !== picked.groups || $[176] !== picked.rows || $[177] !== rowGroups || $[178] !== total) {
     selection = {
       all: picked.all,
-      groups: Object.entries(picked.groups).map(t52 => {
-        const [id_13, selected] = t52;
+      groups: Object.entries(picked.groups).map(t53 => {
+        const [id_13, selected] = t53;
         return {
           path: pathOf(id_13),
           selected
         };
       }),
-      rows: Object.entries(picked.rows).map(_temp12)
+      rows: Object.entries(picked.rows).map(_temp13)
     };
-    let t53;
-    if ($[180] !== rowGroups) {
-      t53 = id_15 => {
+    let t54;
+    if ($[184] !== rowGroups) {
+      t54 = id_15 => {
         const group_0 = rowGroups.get(id_15);
         return group_0 === undefined ? [] : pathOf(group_0);
       };
-      $[180] = rowGroups;
-      $[181] = t53;
+      $[184] = rowGroups;
+      $[185] = t54;
     } else {
-      t53 = $[181];
+      t54 = $[185];
     }
-    rowPath = t53;
-    let t54;
-    if ($[182] !== picked.groups || $[183] !== picked.rows) {
-      t54 = (id_16, selected_0) => Object.entries(picked.groups).some(t55 => {
-        const [key_1, value_0] = t55;
+    rowPath = t54;
+    let t55;
+    if ($[186] !== picked.groups || $[187] !== picked.rows) {
+      t55 = (id_16, selected_0) => Object.entries(picked.groups).some(t56 => {
+        const [key_1, value_0] = t56;
         return key_1 !== id_16 && contains(id_16, key_1) && value_0 === selected_0;
       }) || Object.values(picked.rows).some(row_2 => row_2.group !== null && contains(id_16, row_2.group) && row_2.selected === selected_0);
-      $[182] = picked.groups;
-      $[183] = picked.rows;
-      $[184] = t54;
+      $[186] = picked.groups;
+      $[187] = picked.rows;
+      $[188] = t55;
     } else {
-      t54 = $[184];
+      t55 = $[188];
     }
-    const decidedBeneath = t54;
+    const decidedBeneath = t55;
     groupAllSelected = id_17 => isPathSelected(selection, pathOf(id_17)) && !decidedBeneath(id_17, false);
     groupSomeSelected = id_18 => isPathSelected(selection, pathOf(id_18)) || decidedBeneath(id_18, true);
-    let t55;
-    if ($[185] !== picked.rows) {
-      t55 = Object.values(picked.rows);
-      $[185] = picked.rows;
-      $[186] = t55;
-    } else {
-      t55 = $[186];
-    }
     let t56;
-    if ($[187] !== picked.all || $[188] !== t55) {
-      t56 = t55.filter(row_3 => row_3.selected !== picked.all);
-      $[187] = picked.all;
-      $[188] = t55;
-      $[189] = t56;
+    if ($[189] !== picked.rows) {
+      t56 = Object.values(picked.rows);
+      $[189] = picked.rows;
+      $[190] = t56;
     } else {
-      t56 = $[189];
+      t56 = $[190];
     }
-    const exceptions = t56.length;
+    let t57;
+    if ($[191] !== picked.all || $[192] !== t56) {
+      t57 = t56.filter(row_3 => row_3.selected !== picked.all);
+      $[191] = picked.all;
+      $[192] = t56;
+      $[193] = t57;
+    } else {
+      t57 = $[193];
+    }
+    const exceptions = t57.length;
     const countIn = (list_2, parent_0, records) => {
-      const unloaded = records - list_2.reduce(_temp13, 0);
+      const unloaded = records - list_2.reduce(_temp14, 0);
       return list_2.reduce((sum_0, group_2) => {
         const path_0 = [...parent_0, {
           field: groupBy[parent_0.length],
@@ -1113,43 +1132,32 @@ export function useDataTable(config) {
         return sum_0 + (on ? group_2.count - flipped : flipped);
       }, isPathSelected(selection, parent_0) ? unloaded : 0);
     };
-    t51 = grouped ? countIn(groups, [], total) : picked.all ? total - exceptions : exceptions;
-    $[166] = groupBy;
-    $[167] = groupState;
-    $[168] = grouped;
-    $[169] = groups;
-    $[170] = picked.all;
-    $[171] = picked.groups;
-    $[172] = picked.rows;
-    $[173] = rowGroups;
-    $[174] = total;
-    $[175] = groupAllSelected;
-    $[176] = groupSomeSelected;
-    $[177] = rowPath;
-    $[178] = selection;
-    $[179] = t51;
+    t52 = grouped ? countIn(groups, [], total) : picked.all ? total - exceptions : exceptions;
+    $[170] = groupBy;
+    $[171] = groupState;
+    $[172] = grouped;
+    $[173] = groups;
+    $[174] = picked.all;
+    $[175] = picked.groups;
+    $[176] = picked.rows;
+    $[177] = rowGroups;
+    $[178] = total;
+    $[179] = groupAllSelected;
+    $[180] = groupSomeSelected;
+    $[181] = rowPath;
+    $[182] = selection;
+    $[183] = t52;
   } else {
-    groupAllSelected = $[175];
-    groupSomeSelected = $[176];
-    rowPath = $[177];
-    selection = $[178];
-    t51 = $[179];
+    groupAllSelected = $[179];
+    groupSomeSelected = $[180];
+    rowPath = $[181];
+    selection = $[182];
+    t52 = $[183];
   }
-  const selectedCount = t51;
-  let t52;
-  if ($[190] !== picked.all || $[191] !== picked.groups || $[192] !== picked.rows) {
-    t52 = picked.all && !Object.values(picked.groups).includes(false) && !Object.values(picked.rows).some(_temp14);
-    $[190] = picked.all;
-    $[191] = picked.groups;
-    $[192] = picked.rows;
-    $[193] = t52;
-  } else {
-    t52 = $[193];
-  }
-  const allSelected = t52;
+  const selectedCount = t52;
   let t53;
   if ($[194] !== picked.all || $[195] !== picked.groups || $[196] !== picked.rows) {
-    t53 = picked.all || Object.values(picked.groups).includes(true) || Object.values(picked.rows).some(_temp15);
+    t53 = picked.all && !Object.values(picked.groups).includes(false) && !Object.values(picked.rows).some(_temp15);
     $[194] = picked.all;
     $[195] = picked.groups;
     $[196] = picked.rows;
@@ -1157,32 +1165,43 @@ export function useDataTable(config) {
   } else {
     t53 = $[197];
   }
-  const someSelected = t53;
+  const allSelected = t53;
   let t54;
-  if ($[198] !== rowPath || $[199] !== selection) {
-    t54 = id_20 => isRowSelected(selection, id_20, rowPath(id_20));
-    $[198] = rowPath;
-    $[199] = selection;
-    $[200] = t54;
+  if ($[198] !== picked.all || $[199] !== picked.groups || $[200] !== picked.rows) {
+    t54 = picked.all || Object.values(picked.groups).includes(true) || Object.values(picked.rows).some(_temp16);
+    $[198] = picked.all;
+    $[199] = picked.groups;
+    $[200] = picked.rows;
+    $[201] = t54;
   } else {
-    t54 = $[200];
+    t54 = $[201];
   }
-  const isSelected = t54;
+  const someSelected = t54;
   let t55;
-  if ($[201] !== isSelected || $[202] !== rowGroups || $[203] !== rowPath || $[204] !== selection) {
-    t55 = id_21 => {
+  if ($[202] !== rowPath || $[203] !== selection) {
+    t55 = id_20 => isRowSelected(selection, id_20, rowPath(id_20));
+    $[202] = rowPath;
+    $[203] = selection;
+    $[204] = t55;
+  } else {
+    t55 = $[204];
+  }
+  const isSelected = t55;
+  let t56;
+  if ($[205] !== isSelected || $[206] !== rowGroups || $[207] !== rowPath || $[208] !== selection) {
+    t56 = id_21 => {
       const group_3 = rowGroups.get(id_21) ?? null;
-      const next_1 = !isSelected(id_21);
+      const next_2 = !isSelected(id_21);
       const inherited = isPathSelected(selection, rowPath(id_21));
       setPicked(prev_5 => {
         const rows_0 = {
           ...prev_5.rows
         };
-        if (next_1 === inherited) {
+        if (next_2 === inherited) {
           delete rows_0[id_21];
         } else {
           rows_0[id_21] = {
-            selected: next_1,
+            selected: next_2,
             group: group_3
           };
         }
@@ -1192,32 +1211,32 @@ export function useDataTable(config) {
         };
       });
     };
-    $[201] = isSelected;
-    $[202] = rowGroups;
-    $[203] = rowPath;
-    $[204] = selection;
-    $[205] = t55;
+    $[205] = isSelected;
+    $[206] = rowGroups;
+    $[207] = rowPath;
+    $[208] = selection;
+    $[209] = t56;
   } else {
-    t55 = $[205];
+    t56 = $[209];
   }
-  const toggleSelected = t55;
-  let t56;
-  if ($[206] !== groupAllSelected || $[207] !== selection) {
-    t56 = id_22 => {
+  const toggleSelected = t56;
+  let t57;
+  if ($[210] !== groupAllSelected || $[211] !== selection) {
+    t57 = id_22 => {
       const path_1 = pathOf(id_22);
-      const next_2 = !groupAllSelected(id_22);
+      const next_3 = !groupAllSelected(id_22);
       const inherited_0 = isPathSelected(selection, path_1.slice(0, -1));
       setPicked(prev_6 => {
-        const groups_0 = Object.fromEntries(Object.entries(prev_6.groups).filter(t57 => {
-          const [key_2] = t57;
+        const groups_0 = Object.fromEntries(Object.entries(prev_6.groups).filter(t58 => {
+          const [key_2] = t58;
           return !contains(id_22, key_2);
         }));
-        const rows_1 = Object.fromEntries(Object.entries(prev_6.rows).filter(t58 => {
-          const [, row_7] = t58;
+        const rows_1 = Object.fromEntries(Object.entries(prev_6.rows).filter(t59 => {
+          const [, row_7] = t59;
           return row_7.group === null || !contains(id_22, row_7.group);
         }));
-        if (next_2 !== inherited_0) {
-          groups_0[id_22] = next_2;
+        if (next_3 !== inherited_0) {
+          groups_0[id_22] = next_3;
         }
         return {
           ...prev_6,
@@ -1226,57 +1245,57 @@ export function useDataTable(config) {
         };
       });
     };
-    $[206] = groupAllSelected;
-    $[207] = selection;
-    $[208] = t56;
+    $[210] = groupAllSelected;
+    $[211] = selection;
+    $[212] = t57;
   } else {
-    t56 = $[208];
+    t57 = $[212];
   }
-  const toggleSelectGroup = t56;
-  let t57;
-  if ($[209] === Symbol.for("react.memo_cache_sentinel")) {
-    t57 = next_3 => setPicked({
-      all: next_3.all,
-      groups: Object.fromEntries(next_3.groups.map(_temp16)),
-      rows: Object.fromEntries(next_3.rows.map(_temp17))
-    });
-    $[209] = t57;
-  } else {
-    t57 = $[209];
-  }
-  const setSelection = t57;
+  const toggleSelectGroup = t57;
   let t58;
-  if ($[210] === Symbol.for("react.memo_cache_sentinel")) {
-    t58 = value_1 => {
-      setSearch(value_1);
-      setPagination(_temp18);
-    };
-    $[210] = t58;
+  if ($[213] === Symbol.for("react.memo_cache_sentinel")) {
+    t58 = next_4 => setPicked({
+      all: next_4.all,
+      groups: Object.fromEntries(next_4.groups.map(_temp17)),
+      rows: Object.fromEntries(next_4.rows.map(_temp18))
+    });
+    $[213] = t58;
   } else {
-    t58 = $[210];
+    t58 = $[213];
   }
+  const setSelection = t58;
   let t59;
-  if ($[211] === Symbol.for("react.memo_cache_sentinel")) {
-    t59 = () => setPicked(nothingPicked);
-    $[211] = t59;
+  if ($[214] === Symbol.for("react.memo_cache_sentinel")) {
+    t59 = value_1 => {
+      setSearch(value_1);
+      setPagination(_temp19);
+    };
+    $[214] = t59;
   } else {
-    t59 = $[211];
+    t59 = $[214];
   }
   let t60;
-  if ($[212] !== allSelected) {
-    t60 = () => setPicked({
+  if ($[215] === Symbol.for("react.memo_cache_sentinel")) {
+    t60 = () => setPicked(nothingPicked);
+    $[215] = t60;
+  } else {
+    t60 = $[215];
+  }
+  let t61;
+  if ($[216] !== allSelected) {
+    t61 = () => setPicked({
       all: !allSelected,
       groups: {},
       rows: {}
     });
-    $[212] = allSelected;
-    $[213] = t60;
+    $[216] = allSelected;
+    $[217] = t61;
   } else {
-    t60 = $[213];
+    t61 = $[217];
   }
-  let t61;
-  if ($[214] !== allSelected || $[215] !== cacheKey || $[216] !== columns || $[217] !== error || $[218] !== fetchChildren || $[219] !== filterLabel || $[220] !== filters || $[221] !== getRowId || $[222] !== groupAllSelected || $[223] !== groupBy || $[224] !== groupByColumns || $[225] !== groupHasMore || $[226] !== groupLoadingFor || $[227] !== groupPageSize || $[228] !== groupPaginationFor || $[229] !== groupRowsFor || $[230] !== groupSomeSelected || $[231] !== groupTotalFor || $[232] !== groups || $[233] !== groupsLoading || $[234] !== groupsTotal || $[235] !== hasMore || $[236] !== hiddenColumns || $[237] !== isGroupExpanded || $[238] !== isSelected || $[239] !== listKey || $[240] !== loadMore || $[241] !== loadMoreInGroup || $[242] !== loading || $[243] !== loadingMore || $[244] !== pagination || $[245] !== rows || $[246] !== search || $[247] !== selectedCount || $[248] !== selection || $[249] !== someSelected || $[250] !== sort || $[251] !== t60 || $[252] !== toggleGroup || $[253] !== toggleSelectGroup || $[254] !== toggleSelected || $[255] !== total || $[256] !== visibleColumns || $[257] !== visibleItems) {
-    t61 = {
+  let t62;
+  if ($[218] !== allSelected || $[219] !== cacheKey || $[220] !== columns || $[221] !== countRows || $[222] !== error || $[223] !== fetchChildren || $[224] !== filterLabel || $[225] !== filters || $[226] !== getRowId || $[227] !== groupAllSelected || $[228] !== groupBy || $[229] !== groupByColumns || $[230] !== groupHasMore || $[231] !== groupLoadingFor || $[232] !== groupPageSize || $[233] !== groupPaginationFor || $[234] !== groupRowsFor || $[235] !== groupSomeSelected || $[236] !== groupTotalFor || $[237] !== groups || $[238] !== groupsLoading || $[239] !== groupsTotal || $[240] !== hasMore || $[241] !== hiddenColumns || $[242] !== isGroupExpanded || $[243] !== isSelected || $[244] !== listKey || $[245] !== loadMore || $[246] !== loadMoreInGroup || $[247] !== loading || $[248] !== loadingMore || $[249] !== pagination || $[250] !== rows || $[251] !== search || $[252] !== selectedCount || $[253] !== selection || $[254] !== someSelected || $[255] !== sort || $[256] !== t61 || $[257] !== toggleGroup || $[258] !== toggleSelectGroup || $[259] !== toggleSelected || $[260] !== total || $[261] !== visibleColumns || $[262] !== visibleItems) {
+    t62 = {
       columns,
       getRowId,
       groupByColumns,
@@ -1285,9 +1304,10 @@ export function useDataTable(config) {
       hiddenColumns,
       setColumnHidden,
       search,
-      setSearch: t58,
+      setSearch: t59,
       filters,
       setFilters,
+      countRows,
       filterLabel,
       rememberFilterLabels,
       sort,
@@ -1326,8 +1346,8 @@ export function useDataTable(config) {
       isSelected,
       toggleSelected,
       setSelection,
-      clearSelection: t59,
-      toggleSelectAll: t60,
+      clearSelection: t60,
+      toggleSelectAll: t61,
       allSelected,
       someSelected,
       groupAllSelected,
@@ -1335,110 +1355,114 @@ export function useDataTable(config) {
       toggleSelectGroup,
       refetch
     };
-    $[214] = allSelected;
-    $[215] = cacheKey;
-    $[216] = columns;
-    $[217] = error;
-    $[218] = fetchChildren;
-    $[219] = filterLabel;
-    $[220] = filters;
-    $[221] = getRowId;
-    $[222] = groupAllSelected;
-    $[223] = groupBy;
-    $[224] = groupByColumns;
-    $[225] = groupHasMore;
-    $[226] = groupLoadingFor;
-    $[227] = groupPageSize;
-    $[228] = groupPaginationFor;
-    $[229] = groupRowsFor;
-    $[230] = groupSomeSelected;
-    $[231] = groupTotalFor;
-    $[232] = groups;
-    $[233] = groupsLoading;
-    $[234] = groupsTotal;
-    $[235] = hasMore;
-    $[236] = hiddenColumns;
-    $[237] = isGroupExpanded;
-    $[238] = isSelected;
-    $[239] = listKey;
-    $[240] = loadMore;
-    $[241] = loadMoreInGroup;
-    $[242] = loading;
-    $[243] = loadingMore;
-    $[244] = pagination;
-    $[245] = rows;
-    $[246] = search;
-    $[247] = selectedCount;
-    $[248] = selection;
-    $[249] = someSelected;
-    $[250] = sort;
-    $[251] = t60;
-    $[252] = toggleGroup;
-    $[253] = toggleSelectGroup;
-    $[254] = toggleSelected;
-    $[255] = total;
-    $[256] = visibleColumns;
-    $[257] = visibleItems;
-    $[258] = t61;
+    $[218] = allSelected;
+    $[219] = cacheKey;
+    $[220] = columns;
+    $[221] = countRows;
+    $[222] = error;
+    $[223] = fetchChildren;
+    $[224] = filterLabel;
+    $[225] = filters;
+    $[226] = getRowId;
+    $[227] = groupAllSelected;
+    $[228] = groupBy;
+    $[229] = groupByColumns;
+    $[230] = groupHasMore;
+    $[231] = groupLoadingFor;
+    $[232] = groupPageSize;
+    $[233] = groupPaginationFor;
+    $[234] = groupRowsFor;
+    $[235] = groupSomeSelected;
+    $[236] = groupTotalFor;
+    $[237] = groups;
+    $[238] = groupsLoading;
+    $[239] = groupsTotal;
+    $[240] = hasMore;
+    $[241] = hiddenColumns;
+    $[242] = isGroupExpanded;
+    $[243] = isSelected;
+    $[244] = listKey;
+    $[245] = loadMore;
+    $[246] = loadMoreInGroup;
+    $[247] = loading;
+    $[248] = loadingMore;
+    $[249] = pagination;
+    $[250] = rows;
+    $[251] = search;
+    $[252] = selectedCount;
+    $[253] = selection;
+    $[254] = someSelected;
+    $[255] = sort;
+    $[256] = t61;
+    $[257] = toggleGroup;
+    $[258] = toggleSelectGroup;
+    $[259] = toggleSelected;
+    $[260] = total;
+    $[261] = visibleColumns;
+    $[262] = visibleItems;
+    $[263] = t62;
   } else {
-    t61 = $[258];
+    t62 = $[263];
   }
-  return t61;
+  return t62;
 }
-function _temp18(p_5) {
+function _temp19(p_5) {
   return {
     ...p_5,
     page: 1
   };
 }
-function _temp17(row_8) {
+function _temp18(row_8) {
   return [row_8.id, {
     selected: row_8.selected,
     group: null
   }];
 }
-function _temp16(group_4) {
+function _temp17(group_4) {
   return [groupIdOf(group_4.path), group_4.selected];
 }
-function _temp15(row_6) {
+function _temp16(row_6) {
   return row_6.selected;
 }
-function _temp14(row_5) {
+function _temp15(row_5) {
   return !row_5.selected;
 }
-function _temp13(sum, group_1) {
+function _temp14(sum, group_1) {
   return sum + group_1.count;
 }
-function _temp12(t0) {
+function _temp13(t0) {
   const [id_14, row_1] = t0;
   return {
     id: id_14,
     selected: row_1.selected
   };
 }
-function _temp11(id_12) {
-  return JSON.parse(id_12).map(_temp10);
+function _temp12(id_12) {
+  return JSON.parse(id_12).map(_temp11);
 }
-function _temp10(t0) {
+function _temp11(t0) {
   const [field_4, key_0] = t0;
   return {
     field: field_4,
     key: key_0
   };
 }
+function _temp10(result_4) {
+  return {
+    groups: result_4.groups,
+    total: result_4.total
+  };
+}
 function _temp1(result_3) {
   return {
-    groups: result_3.groups,
+    rows: result_3.rows,
     total: result_3.total
   };
 }
-function _temp0(result_2) {
-  return {
-    rows: result_2.rows,
-    total: result_2.total
-  };
+function _temp0() {}
+function _temp9(result) {
+  return result.total;
 }
-function _temp9() {}
 function _temp8(t_0) {
   return t_0 + 1;
 }

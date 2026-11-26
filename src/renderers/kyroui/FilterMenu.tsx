@@ -1,12 +1,12 @@
 import { useEffect, useEffectEvent, useMemo, useState } from 'react'
 import {
-  Autocomplete, Box, Button, ChipPicker, DatePicker, DateRangePicker, Divider, FormDialog, IconButton, Link, Popover, Stack, TextField, Tooltip, Typography,
+  Autocomplete, Box, Button, ChipPicker, DatePicker, DateRangePicker, Divider, FormDialog, IconButton, Link, Popover, Sheet, Stack, TextField, Tooltip, Typography,
 } from '@kyrobit/kyroui'
 import { countFilterValues, filterValuesEqual, summarizeFilterValues, useFilterLabels } from '@kyrobit/datatable'
 import { useDataTableContext } from './context.js'
 import { SortableList, SortableRow } from './Sortable.js'
 import type {
-  Preset, PresetsApi, ChoiceFilterColumnDef, FilterRenderers, FilterFieldProps, DateFilterColumnDef, DateRangeValue, FilterColumnDef, FilterOption, FilterValues, SelectFilterColumnDef, TextFilterColumnDef,
+  FilterPanel, Preset, PresetsApi, ChoiceFilterColumnDef, FilterRenderers, FilterFieldProps, DateFilterColumnDef, DateRangeValue, FilterColumnDef, FilterOption, FilterValues, SelectFilterColumnDef, TextFilterColumnDef,
 } from '@kyrobit/datatable'
 import { ArrowBackIcon, CloseIcon, TrashIcon } from './icons.js'
 import { ConfirmDialog } from './ConfirmDialog.js'
@@ -154,45 +154,69 @@ function FilterField({ column, value, onChange, renderers }: {
   }
 }
 
-export interface DataTableFilterMenuProps {
-  anchorEl: HTMLElement | null
-  onClose: () => void
+function FilterFields({ filterColumns, draft, onDraftChange, renderers }: {
   filterColumns: FilterColumnDef[]
   draft: FilterValues
   onDraftChange: (next: FilterValues) => void
-  onApply: (filters: FilterValues, presetId?: string) => void
+  renderers?: FilterRenderers
+}) {
+  return filterColumns.map((column) => (
+    <Box key={column.field}>
+      <Typography sx={{ fontSize: 'lg', fontWeight: 600, color: 'text.primary', mt: 'md', mb: 'sm' }}>{column.label}</Typography>
+      <FilterField
+        column={column}
+        value={draft[column.field]}
+        onChange={(next) => onDraftChange({ ...draft, [column.field]: next })}
+        renderers={renderers}
+      />
+    </Box>
+  ))
+}
+
+function ClearAll({ onClick }: { onClick: () => void }) {
+  return (
+    <Link
+      component="button"
+      type="button"
+      onClick={onClick}
+      sx={{ background: 'none', border: 'none', p: 0, fontSize: 'md', fontWeight: 600, color: 'error.main' }}
+    >
+      Clear all
+    </Link>
+  )
+}
+
+export interface DataTableFilterPopoverProps {
+  panel: Pick<FilterPanel, 'isOpen' | 'anchor' | 'close' | 'draft' | 'setDraft' | 'apply' | 'clear'>
+  filterColumns: FilterColumnDef[]
   presets?: PresetsApi<FilterValues>
   filterRenderers?: FilterRenderers
 }
 
-export function DataTableFilterMenu({
-  anchorEl, onClose, filterColumns, draft, onDraftChange, onApply, presets, filterRenderers,
-}: DataTableFilterMenuProps) {
+export function DataTableFilterPopover({ panel, filterColumns, presets, filterRenderers }: DataTableFilterPopoverProps) {
   const [mode, setMode] = useState<'filter' | 'save'>('filter')
   const [name, setName] = useState('')
-
-  const draftEmpty = countFilterValues(draft) === 0
-
-  const close = () => {
+  const [wasOpen, setWasOpen] = useState(panel.isOpen)
+  if (panel.isOpen !== wasOpen) {
+    setWasOpen(panel.isOpen)
     setMode('filter')
     setName('')
-    onClose()
   }
+
+  const draftEmpty = countFilterValues(panel.draft) === 0
 
   const saveFilter = () => {
     const trimmed = name.trim()
     if (!trimmed || !presets) return
-    const id = presets.create(trimmed, draft)
-    onApply(draft, id)
-    close()
+    panel.apply(presets.create(trimmed, panel.draft))
   }
 
   return (
     // A Popover, not KyroUI's Menu: Menu's typeahead calls preventDefault on printable keys, so the fields inside could not be typed into.
     <Popover
-      anchorEl={anchorEl}
-      open={Boolean(anchorEl)}
-      onClose={close}
+      anchorEl={panel.anchor}
+      open={panel.isOpen}
+      onClose={panel.close}
       placement="bottom-end"
       aria-label="Filters"
       sx={(theme) => ({ width: 400, maxWidth: `calc(100vw - 2 * ${theme.spacing('lg')})` })}
@@ -209,7 +233,7 @@ export function DataTableFilterMenu({
               {mode === 'save' ? 'Save as view' : 'Filter'}
             </Typography>
           </Stack>
-          <IconButton variant="tonal" size="small" onClick={close} aria-label="Close filters">
+          <IconButton variant="tonal" size="small" onClick={panel.close} aria-label="Close filters">
             <CloseIcon fontSize="small" />
           </IconButton>
         </Stack>
@@ -217,34 +241,17 @@ export function DataTableFilterMenu({
 
         {mode === 'filter' && (
           <>
-            {filterColumns.map((column) => (
-              <Box key={column.field}>
-                <Typography sx={{ fontSize: 'lg', fontWeight: 600, color: 'text.primary', mt: 'md', mb: 'sm' }}>{column.label}</Typography>
-                <FilterField
-                  column={column}
-                  value={draft[column.field]}
-                  onChange={(next) => onDraftChange({ ...draft, [column.field]: next })}
-                  renderers={filterRenderers}
-                />
-              </Box>
-            ))}
+            <FilterFields filterColumns={filterColumns} draft={panel.draft} onDraftChange={panel.setDraft} renderers={filterRenderers} />
             <Divider sx={{ mt: 'lg' }} />
             <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mt: 'md' }}>
-              <Link
-                component="button"
-                type="button"
-                onClick={() => { onApply({}); close() }}
-                sx={{ background: 'none', border: 'none', p: 0, fontSize: 'md', fontWeight: 600, color: 'error.main' }}
-              >
-                Clear all
-              </Link>
+              <ClearAll onClick={panel.clear} />
               <Stack direction="row" spacing="sm">
                 {presets && (
                   <Button variant="outlined" disabled={draftEmpty} onClick={() => setMode('save')}>
                     Save
                   </Button>
                 )}
-                <Button variant="contained" onClick={() => { onApply(draft); close() }}>
+                <Button variant="contained" onClick={() => panel.apply()}>
                   Apply
                 </Button>
               </Stack>
@@ -264,7 +271,7 @@ export function DataTableFilterMenu({
               sx={{ mt: 'lg' }}
             />
             <Typography sx={{ fontSize: 'sm', color: 'text.secondary', mt: 'sm' }}>
-              {summarizeFilterValues(draft, filterColumns)}
+              {summarizeFilterValues(panel.draft, filterColumns)}
             </Typography>
             <Stack direction="row" justifyContent="flex-end" sx={{ mt: 'lg' }}>
               <Button variant="contained" disabled={!name.trim()} onClick={saveFilter}>
@@ -276,6 +283,65 @@ export function DataTableFilterMenu({
       </Box>
     </Popover>
   )
+}
+
+export interface DataTableFilterSheetProps {
+  panel: Pick<FilterPanel, 'isOpen' | 'close' | 'draft' | 'setDraft' | 'apply' | 'clear' | 'resultCount'>
+  filterColumns: FilterColumnDef[]
+  filterRenderers?: FilterRenderers
+}
+
+const showResults = (count: number | undefined) =>
+  count === undefined ? 'Show results' : `Show ${count.toLocaleString()} ${count === 1 ? 'result' : 'results'}`
+
+export function DataTableFilterSheet({ panel, filterColumns, filterRenderers }: DataTableFilterSheetProps) {
+  return (
+    <Sheet open={panel.isOpen} onClose={panel.close} aria-label="Filters">
+      <Box sx={{ px: 'lg' }}>
+        <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ pb: 'md' }}>
+          <Typography sx={{ fontSize: 'h5', fontWeight: 600, color: 'text.primary' }}>Filter</Typography>
+          <ClearAll onClick={panel.clear} />
+        </Stack>
+        <Divider />
+        <FilterFields filterColumns={filterColumns} draft={panel.draft} onDraftChange={panel.setDraft} renderers={filterRenderers} />
+      </Box>
+      <Box sx={{ position: 'sticky', bottom: 0, px: 'lg', pt: 'lg', pb: 'lg', bgcolor: 'background.paper' }}>
+        <Button variant="contained" size="large" fullWidth onClick={() => panel.apply()}>
+          {showResults(panel.resultCount)}
+        </Button>
+      </Box>
+    </Sheet>
+  )
+}
+
+export interface DataTableFilterMenuProps {
+  anchorEl: HTMLElement | null
+  onClose: () => void
+  filterColumns: FilterColumnDef[]
+  draft: FilterValues
+  onDraftChange: (next: FilterValues) => void
+  onApply: (filters: FilterValues, presetId?: string) => void
+  presets?: PresetsApi<FilterValues>
+  filterRenderers?: FilterRenderers
+}
+
+export function DataTableFilterMenu({ anchorEl, onClose, draft, onDraftChange, onApply, ...rest }: DataTableFilterMenuProps) {
+  const panel = {
+    isOpen: Boolean(anchorEl),
+    anchor: anchorEl,
+    close: onClose,
+    draft,
+    setDraft: onDraftChange,
+    apply: (presetId?: string) => {
+      onApply(draft, presetId)
+      onClose()
+    },
+    clear: () => {
+      onApply({})
+      onClose()
+    },
+  }
+  return <DataTableFilterPopover panel={panel} {...rest} />
 }
 
 export interface ManageViewsDialogProps {

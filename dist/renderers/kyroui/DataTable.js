@@ -1,14 +1,14 @@
 import { c as _c } from "react/compiler-runtime";
 import { startTransition, useEffect, useLayoutEffect, useMemo, useOptimistic, useState } from 'react';
 import { Badge, Box, Button, Card, IconButton, ListItemIcon, ListItemText, Menu, MenuItem, Stack, Submenu, ToggleButton, ToggleButtonGroup, Typography, useTheme } from '@kyrobit/kyroui';
-import { countFilterValues, filterValuesEqual } from '@kyrobit/datatable';
+import { countFilterValues, filterValuesEqual, useGroupPanel } from '@kyrobit/datatable';
 import { DataTableRoot } from './context.js';
 import { DataTableSearchField } from './SearchField.js';
 import { DataTableBody } from './Body.js';
 import { DataTablePagination } from './Pagination.js';
 import { ManageViewsDialog } from './FilterMenu.js';
 import { DataTableFilterButton } from './FilterButton.js';
-import { DataTableGroupMenu, DataTableGroupPanel } from './GroupMenu.js';
+import { DataTableGroupMenu, DataTableGroupPopover } from './GroupMenu.js';
 import { DataTableSettingsDialog } from './SettingsDialog.js';
 import { ConfirmDialog } from './ConfirmDialog.js';
 import { ActionsIcon, CloseIcon, ExportIcon, GroupIcon, ImportIcon, SettingIcon } from './icons.js';
@@ -71,7 +71,7 @@ export function DataTable(t0) {
   const [pendingAction, setPendingAction] = useState(null);
   const [toolbar, setToolbar] = useState(null);
   const [compact, setCompact] = useState(false);
-  const [groupAnchor, setGroupAnchor] = useState(null);
+  const groupPanel = useGroupPanel(api);
   const selectMode = useState(false);
   const [selectModeOn, setSelectModeOn] = selectMode;
   let t4;
@@ -472,7 +472,7 @@ export function DataTable(t0) {
   }
   const moreItems = t27;
   let t28;
-  if ($[86] !== actionItems || $[87] !== api || $[88] !== compact || $[89] !== groupAnchor || $[90] !== groupable || $[91] !== hasActions || $[92] !== moreItems || $[93] !== presets || $[94] !== search || $[95] !== selecting || $[96] !== toolbarEnd || $[97] !== views) {
+  if ($[86] !== actionItems || $[87] !== api || $[88] !== compact || $[89] !== groupPanel || $[90] !== groupable || $[91] !== hasActions || $[92] !== moreItems || $[93] !== presets || $[94] !== search || $[95] !== selecting || $[96] !== toolbarEnd || $[97] !== views) {
     t28 = compact ? /*#__PURE__*/_jsxs(_Fragment, {
       children: [/*#__PURE__*/_jsxs(Stack, {
         ref: setToolbar,
@@ -488,14 +488,14 @@ export function DataTable(t0) {
           },
           children: search
         }), groupable && /*#__PURE__*/_jsx(Badge, {
-          badgeContent: api.groupBy.length,
+          badgeContent: groupPanel.activeCount,
           color: "primary",
           children: /*#__PURE__*/_jsx(IconButton, {
             variant: "outlined",
             "aria-label": "Group",
             "aria-haspopup": "dialog",
-            "aria-expanded": Boolean(groupAnchor),
-            onClick: event => setGroupAnchor(event.currentTarget),
+            "aria-expanded": groupPanel.isOpen,
+            onClick: event => groupPanel.open(event.currentTarget),
             children: /*#__PURE__*/_jsx(GroupIcon, {})
           })
         }), !selecting && moreItems.some(Boolean) && /*#__PURE__*/_jsx(Menu, {
@@ -606,7 +606,7 @@ export function DataTable(t0) {
     $[86] = actionItems;
     $[87] = api;
     $[88] = compact;
-    $[89] = groupAnchor;
+    $[89] = groupPanel;
     $[90] = groupable;
     $[91] = hasActions;
     $[92] = moreItems;
@@ -620,12 +620,11 @@ export function DataTable(t0) {
     t28 = $[98];
   }
   let t29;
-  if ($[99] !== groupAnchor || $[100] !== groupable) {
-    t29 = groupable && /*#__PURE__*/_jsx(DataTableGroupPanel, {
-      anchor: groupAnchor,
-      onClose: () => setGroupAnchor(null)
+  if ($[99] !== groupPanel || $[100] !== groupable) {
+    t29 = groupable && /*#__PURE__*/_jsx(DataTableGroupPopover, {
+      panel: groupPanel
     });
-    $[99] = groupAnchor;
+    $[99] = groupPanel;
     $[100] = groupable;
     $[101] = t29;
   } else {

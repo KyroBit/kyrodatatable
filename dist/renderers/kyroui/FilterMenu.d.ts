@@ -1,4 +1,17 @@
-import type { PresetsApi, FilterRenderers, FilterColumnDef, FilterValues } from '@kyrobit/datatable';
+import type { FilterPanel, PresetsApi, FilterRenderers, FilterColumnDef, FilterValues } from '@kyrobit/datatable';
+export interface DataTableFilterPopoverProps {
+    panel: Pick<FilterPanel, 'isOpen' | 'anchor' | 'close' | 'draft' | 'setDraft' | 'apply' | 'clear'>;
+    filterColumns: FilterColumnDef[];
+    presets?: PresetsApi<FilterValues>;
+    filterRenderers?: FilterRenderers;
+}
+export declare function DataTableFilterPopover({ panel, filterColumns, presets, filterRenderers }: DataTableFilterPopoverProps): import("react").JSX.Element;
+export interface DataTableFilterSheetProps {
+    panel: Pick<FilterPanel, 'isOpen' | 'close' | 'draft' | 'setDraft' | 'apply' | 'clear' | 'resultCount'>;
+    filterColumns: FilterColumnDef[];
+    filterRenderers?: FilterRenderers;
+}
+export declare function DataTableFilterSheet({ panel, filterColumns, filterRenderers }: DataTableFilterSheetProps): import("react").JSX.Element;
 export interface DataTableFilterMenuProps {
     anchorEl: HTMLElement | null;
     onClose: () => void;
@@ -9,7 +22,7 @@ export interface DataTableFilterMenuProps {
     presets?: PresetsApi<FilterValues>;
     filterRenderers?: FilterRenderers;
 }
-export declare function DataTableFilterMenu({ anchorEl, onClose, filterColumns, draft, onDraftChange, onApply, presets, filterRenderers, }: DataTableFilterMenuProps): import("react").JSX.Element;
+export declare function DataTableFilterMenu({ anchorEl, onClose, draft, onDraftChange, onApply, ...rest }: DataTableFilterMenuProps): import("react").JSX.Element;
 export interface ManageViewsDialogProps {
     open: boolean;
     onClose: () => void;

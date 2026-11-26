@@ -12,6 +12,7 @@ export interface DataTableApi<Row, Field extends string = string, Filters = Filt
     setSearch: (value: string) => void;
     filters: Filters | undefined;
     setFilters: (filters: Filters) => void;
+    countRows: (filters: Filters) => Promise<number>;
     filterLabel: (field: string, value: string) => string | undefined;
     rememberFilterLabels: (field: string, options: FilterOption[]) => void;
     sort: SortState<Field> | null;

@@ -32,6 +32,7 @@ export interface DataTableApi<Row, Field extends string = string, Filters = Filt
 
   filters: Filters | undefined
   setFilters: (filters: Filters) => void
+  countRows: (filters: Filters) => Promise<number>
   filterLabel: (field: string, value: string) => string | undefined
   rememberFilterLabels: (field: string, options: FilterOption[]) => void
 
@@ -285,6 +286,12 @@ export function useDataTable<Row, Field extends string = string, Filters = Filte
     page: pagination.page, pageSize: pagination.pageSize, search: debouncedSearch, sort, filters: filters as Filters,
   }
   const listKey = entryKey(cacheKey ?? '', listParams)
+
+  const countRows = (next: Filters) => {
+    const params = { ...listParams, page: 1, filters: next }
+    const pending = cacheKey === undefined ? fetchRecords!(params) : load(entryKey(cacheKey, params), () => fetchRecords!(params))
+    return pending.then((result) => result.total)
+  }
 
   useEffect(() => {
     if (grouped) return
@@ -622,6 +629,7 @@ export function useDataTable<Row, Field extends string = string, Filters = Filte
 
     filters,
     setFilters,
+    countRows,
     filterLabel,
     rememberFilterLabels,
 
