@@ -77,7 +77,7 @@ const filter = useFilterPanel(table)
 <DataTableFilterSheet panel={filter} filterColumns={filterColumns} />
 ```
 
-`DataTableFilterPopover`, `DataTableGroupPopover` and `DataTableGroupSheet` take the same `panel`. Opened with `filter.open(event.currentTarget)`, a popover anchors to that element. The sheets need `@kyrobit/kyroui` 0.6.0 or later. The full reference is in [`docs/reference/core-api.md`](./docs/reference/core-api.md).
+`DataTableFilterPopover`, `DataTableGroupPopover` and `DataTableGroupSheet` take the same `panel`. For a layout of your own, `DataTableFilterFields` and `DataTableGroupFields` render only the fields, bound to the panel's draft. Opened with `filter.open(event.currentTarget)`, a popover anchors to that element. The sheets need `@kyrobit/kyroui` 0.6.0 or later. The full reference is in [`docs/reference/core-api.md`](./docs/reference/core-api.md).
 
 ## KyroUI renderer: give the table a height
 

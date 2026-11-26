@@ -8,7 +8,11 @@ import { CloseIcon, ExpandMoreIcon, GroupIcon } from './icons.js'
 
 type GroupPanelView = Pick<GroupPanel, 'isOpen' | 'close' | 'draft' | 'setDraft' | 'apply'>
 
-function GroupLevels({ panel }: { panel: GroupPanelView }) {
+export interface DataTableGroupFieldsProps {
+  panel: Pick<GroupPanel, 'draft' | 'setDraft'>
+}
+
+export function DataTableGroupFields({ panel }: DataTableGroupFieldsProps) {
   const api = useDataTableContext()
   const { draft, setDraft } = panel
   const columns = api.groupByColumns ?? []
@@ -80,7 +84,7 @@ export function DataTableGroupPopover({ panel }: DataTableGroupPopoverProps) {
           </IconButton>
         </Stack>
         <Divider />
-        <GroupLevels panel={panel} />
+        <DataTableGroupFields panel={panel} />
         <Divider sx={{ mt: 'md' }} />
         <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mt: 'md' }}>
           <Button variant="text" disabled={panel.draft.length === 0} onClick={() => panel.setDraft([])}>Clear</Button>
@@ -108,7 +112,7 @@ export function DataTableGroupSheet({ panel }: DataTableGroupSheetProps) {
           <Button variant="text" disabled={panel.draft.length === 0} onClick={() => panel.setDraft([])}>Clear</Button>
         </Stack>
         <Divider />
-        <GroupLevels panel={panel} />
+        <DataTableGroupFields panel={panel} />
       </Box>
       <Box sx={{ position: 'sticky', bottom: 0, px: 'lg', pt: 'lg', pb: 'lg', bgcolor: 'background.paper' }}>
         <Button variant="contained" size="large" fullWidth disabled={!changedFrom(panel.draft, api.groupBy)} onClick={panel.apply}>

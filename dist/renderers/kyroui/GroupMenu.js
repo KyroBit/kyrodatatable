@@ -7,7 +7,7 @@ import { useDataTableContext } from './context.js';
 import { SortableList, SortableRow } from './Sortable.js';
 import { CloseIcon, ExpandMoreIcon, GroupIcon } from './icons.js';
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
-function GroupLevels(t0) {
+export function DataTableGroupFields(t0) {
   const $ = _c(23);
   const {
     panel
@@ -236,7 +236,7 @@ export function DataTableGroupPopover(t0) {
   }
   let t10;
   if ($[7] !== panel) {
-    t10 = /*#__PURE__*/_jsx(GroupLevels, {
+    t10 = /*#__PURE__*/_jsx(DataTableGroupFields, {
       panel: panel
     });
     $[7] = panel;
@@ -444,7 +444,7 @@ export function DataTableGroupSheet(t0) {
   }
   let t10;
   if ($[9] !== panel) {
-    t10 = /*#__PURE__*/_jsx(GroupLevels, {
+    t10 = /*#__PURE__*/_jsx(DataTableGroupFields, {
       panel: panel
     });
     $[9] = panel;

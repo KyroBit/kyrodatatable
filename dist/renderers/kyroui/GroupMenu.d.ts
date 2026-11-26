@@ -1,5 +1,9 @@
 import { type GroupPanel } from '@kyrobit/datatable';
 type GroupPanelView = Pick<GroupPanel, 'isOpen' | 'close' | 'draft' | 'setDraft' | 'apply'>;
+export interface DataTableGroupFieldsProps {
+    panel: Pick<GroupPanel, 'draft' | 'setDraft'>;
+}
+export declare function DataTableGroupFields({ panel }: DataTableGroupFieldsProps): import("react").JSX.Element;
 export interface DataTableGroupPopoverProps {
     panel: GroupPanelView & Pick<GroupPanel, 'anchor'>;
 }

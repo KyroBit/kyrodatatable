@@ -158,7 +158,14 @@ import { DataTableFilterPopover, DataTableFilterSheet, DataTableGroupPopover, Da
   : <DataTableFilterPopover panel={filter} filterColumns={filterColumns} presets={presets} />}
 ```
 
-The sheet has a title, "Clear all", the same fields as the popover and a full-width button that reads "Show 12 results". `DataTableFilterButton`, `DataTableFilterMenu`, `DataTableGroupMenu` and `DataTableGroupPanel` keep their props and behaviour.
+For a layout of your own, render only the fields, bound to the panel's draft, and put your own title, buttons and container around them:
+
+```tsx
+<DataTableFilterFields panel={filter} filterColumns={filterColumns} filterRenderers={filterRenderers} />
+<DataTableGroupFields panel={group} />
+```
+
+The sheet has a title, "Clear all", the same fields as the popover and a full-width button that reads "Show 12 results". The ready-made panels use the theme's `Button`, `Typography` and palette, so a product restyles them through its theme. `DataTableFilterButton`, `DataTableFilterMenu`, `DataTableGroupMenu` and `DataTableGroupPanel` keep their props and behaviour.
 
 ## `ColumnDef<Row, Field>`
 

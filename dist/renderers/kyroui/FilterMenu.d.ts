@@ -1,4 +1,10 @@
 import type { FilterPanel, PresetsApi, FilterRenderers, FilterColumnDef, FilterValues } from '@kyrobit/datatable';
+export interface DataTableFilterFieldsProps {
+    panel: Pick<FilterPanel, 'draft' | 'setDraft'>;
+    filterColumns: FilterColumnDef[];
+    filterRenderers?: FilterRenderers;
+}
+export declare function DataTableFilterFields({ panel, filterColumns, filterRenderers }: DataTableFilterFieldsProps): import("react").JSX.Element[];
 export interface DataTableFilterPopoverProps {
     panel: Pick<FilterPanel, 'isOpen' | 'anchor' | 'close' | 'draft' | 'setDraft' | 'apply' | 'clear'>;
     filterColumns: FilterColumnDef[];

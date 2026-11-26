@@ -1,6 +1,6 @@
 import { c as _c } from "react/compiler-runtime";
 import { useEffect, useEffectEvent, useMemo, useState } from 'react';
-import { Autocomplete, Box, Button, ChipPicker, DatePicker, DateRangePicker, Divider, FormDialog, IconButton, Link, Popover, Sheet, Stack, TextField, Tooltip, Typography } from '@kyrobit/kyroui';
+import { Autocomplete, Box, Button, ChipPicker, DatePicker, DateRangePicker, Divider, FormDialog, IconButton, Popover, Sheet, Stack, TextField, Tooltip, Typography } from '@kyrobit/kyroui';
 import { countFilterValues, filterValuesEqual, summarizeFilterValues, useFilterLabels } from '@kyrobit/datatable';
 import { useDataTableContext } from './context.js';
 import { SortableList, SortableRow } from './Sortable.js';
@@ -528,11 +528,10 @@ function FilterField(t0) {
       }
   }
 }
-function FilterFields({
+export function DataTableFilterFields({
+  panel,
   filterColumns,
-  draft,
-  onDraftChange,
-  renderers
+  filterRenderers
 }) {
   return filterColumns.map(column => /*#__PURE__*/_jsxs(Box, {
     children: [/*#__PURE__*/_jsx(Typography, {
@@ -546,49 +545,14 @@ function FilterFields({
       children: column.label
     }), /*#__PURE__*/_jsx(FilterField, {
       column: column,
-      value: draft[column.field],
-      onChange: next => onDraftChange({
-        ...draft,
+      value: panel.draft[column.field],
+      onChange: next => panel.setDraft({
+        ...panel.draft,
         [column.field]: next
       }),
-      renderers: renderers
+      renderers: filterRenderers
     })]
   }, column.field));
-}
-function ClearAll(t0) {
-  const $ = _c(3);
-  const {
-    onClick
-  } = t0;
-  let t1;
-  if ($[0] === Symbol.for("react.memo_cache_sentinel")) {
-    t1 = {
-      background: "none",
-      border: "none",
-      p: 0,
-      fontSize: "md",
-      fontWeight: 600,
-      color: "error.main"
-    };
-    $[0] = t1;
-  } else {
-    t1 = $[0];
-  }
-  let t2;
-  if ($[1] !== onClick) {
-    t2 = /*#__PURE__*/_jsx(Link, {
-      component: "button",
-      type: "button",
-      onClick: onClick,
-      sx: t1,
-      children: "Clear all"
-    });
-    $[1] = onClick;
-    $[2] = t2;
-  } else {
-    t2 = $[2];
-  }
-  return t2;
 }
 export function DataTableFilterPopover(t0) {
   const $ = _c(45);
@@ -752,11 +716,10 @@ export function DataTableFilterPopover(t0) {
   let t14;
   if ($[23] !== draftEmpty || $[24] !== filterColumns || $[25] !== filterRenderers || $[26] !== mode || $[27] !== panel || $[28] !== presets) {
     t14 = mode === "filter" && /*#__PURE__*/_jsxs(_Fragment, {
-      children: [/*#__PURE__*/_jsx(FilterFields, {
+      children: [/*#__PURE__*/_jsx(DataTableFilterFields, {
+        panel: panel,
         filterColumns: filterColumns,
-        draft: panel.draft,
-        onDraftChange: panel.setDraft,
-        renderers: filterRenderers
+        filterRenderers: filterRenderers
       }), /*#__PURE__*/_jsx(Divider, {
         sx: {
           mt: "lg"
@@ -768,8 +731,10 @@ export function DataTableFilterPopover(t0) {
         sx: {
           mt: "md"
         },
-        children: [/*#__PURE__*/_jsx(ClearAll, {
-          onClick: panel.clear
+        children: [/*#__PURE__*/_jsx(Button, {
+          variant: "text",
+          onClick: panel.clear,
+          children: "Clear all"
         }), /*#__PURE__*/_jsxs(Stack, {
           direction: "row",
           spacing: "sm",
@@ -888,7 +853,7 @@ function _temp7(theme) {
 }
 const showResults = count => count === undefined ? 'Show results' : `Show ${count.toLocaleString()} ${count === 1 ? 'result' : 'results'}`;
 export function DataTableFilterSheet(t0) {
-  const $ = _c(27);
+  const $ = _c(26);
   const {
     panel,
     filterColumns,
@@ -935,8 +900,10 @@ export function DataTableFilterSheet(t0) {
       alignItems: "center",
       justifyContent: "space-between",
       sx: t4,
-      children: [t5, /*#__PURE__*/_jsx(ClearAll, {
-        onClick: panel.clear
+      children: [t5, /*#__PURE__*/_jsx(Button, {
+        variant: "text",
+        onClick: panel.clear,
+        children: "Clear all"
       })]
     });
     $[3] = panel.clear;
@@ -952,35 +919,33 @@ export function DataTableFilterSheet(t0) {
     t7 = $[5];
   }
   let t8;
-  if ($[6] !== filterColumns || $[7] !== filterRenderers || $[8] !== panel.draft || $[9] !== panel.setDraft) {
-    t8 = /*#__PURE__*/_jsx(FilterFields, {
+  if ($[6] !== filterColumns || $[7] !== filterRenderers || $[8] !== panel) {
+    t8 = /*#__PURE__*/_jsx(DataTableFilterFields, {
+      panel: panel,
       filterColumns: filterColumns,
-      draft: panel.draft,
-      onDraftChange: panel.setDraft,
-      renderers: filterRenderers
+      filterRenderers: filterRenderers
     });
     $[6] = filterColumns;
     $[7] = filterRenderers;
-    $[8] = panel.draft;
-    $[9] = panel.setDraft;
-    $[10] = t8;
+    $[8] = panel;
+    $[9] = t8;
   } else {
-    t8 = $[10];
+    t8 = $[9];
   }
   let t9;
-  if ($[11] !== t6 || $[12] !== t8) {
+  if ($[10] !== t6 || $[11] !== t8) {
     t9 = /*#__PURE__*/_jsxs(Box, {
       sx: t3,
       children: [t6, t7, t8]
     });
-    $[11] = t6;
-    $[12] = t8;
-    $[13] = t9;
+    $[10] = t6;
+    $[11] = t8;
+    $[12] = t9;
   } else {
-    t9 = $[13];
+    t9 = $[12];
   }
   let t10;
-  if ($[14] === Symbol.for("react.memo_cache_sentinel")) {
+  if ($[13] === Symbol.for("react.memo_cache_sentinel")) {
     t10 = {
       position: "sticky",
       bottom: 0,
@@ -989,28 +954,28 @@ export function DataTableFilterSheet(t0) {
       pb: "lg",
       bgcolor: "background.paper"
     };
-    $[14] = t10;
+    $[13] = t10;
   } else {
-    t10 = $[14];
+    t10 = $[13];
   }
   let t11;
-  if ($[15] !== panel) {
+  if ($[14] !== panel) {
     t11 = () => panel.apply();
-    $[15] = panel;
-    $[16] = t11;
+    $[14] = panel;
+    $[15] = t11;
   } else {
-    t11 = $[16];
+    t11 = $[15];
   }
   let t12;
-  if ($[17] !== panel.resultCount) {
+  if ($[16] !== panel.resultCount) {
     t12 = showResults(panel.resultCount);
-    $[17] = panel.resultCount;
-    $[18] = t12;
+    $[16] = panel.resultCount;
+    $[17] = t12;
   } else {
-    t12 = $[18];
+    t12 = $[17];
   }
   let t13;
-  if ($[19] !== t11 || $[20] !== t12) {
+  if ($[18] !== t11 || $[19] !== t12) {
     t13 = /*#__PURE__*/_jsx(Box, {
       sx: t10,
       children: /*#__PURE__*/_jsx(Button, {
@@ -1021,27 +986,27 @@ export function DataTableFilterSheet(t0) {
         children: t12
       })
     });
-    $[19] = t11;
-    $[20] = t12;
-    $[21] = t13;
+    $[18] = t11;
+    $[19] = t12;
+    $[20] = t13;
   } else {
-    t13 = $[21];
+    t13 = $[20];
   }
   let t14;
-  if ($[22] !== panel.close || $[23] !== panel.isOpen || $[24] !== t13 || $[25] !== t9) {
+  if ($[21] !== panel.close || $[22] !== panel.isOpen || $[23] !== t13 || $[24] !== t9) {
     t14 = /*#__PURE__*/_jsxs(Sheet, {
       open: t1,
       onClose: t2,
       "aria-label": "Filters",
       children: [t9, t13]
     });
-    $[22] = panel.close;
-    $[23] = panel.isOpen;
-    $[24] = t13;
-    $[25] = t9;
-    $[26] = t14;
+    $[21] = panel.close;
+    $[22] = panel.isOpen;
+    $[23] = t13;
+    $[24] = t9;
+    $[25] = t14;
   } else {
-    t14 = $[26];
+    t14 = $[25];
   }
   return t14;
 }
