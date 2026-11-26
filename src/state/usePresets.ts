@@ -28,17 +28,28 @@ function isPreset<Filters>(p: unknown): p is Preset<Filters> {
   return Boolean(p) && typeof (p as Preset<Filters>).id === 'string'
 }
 
-/**
- * Defaults are seeds, not locks: on first load they are materialized into
- * storage, after which every preset — seeded or user-created — is equally
- * editable, deletable, and reorderable. A pre-existing v1 store (a plain
- * array of custom presets) is migrated by prepending the seeds once.
- */
-function load<Filters>(key: string, defaults: Preset<Filters>[]): Preset<Filters>[] {
-  if (typeof window === 'undefined') return [...defaults]
+export interface PresetStorage {
+  getItem: (key: string) => string | null | Promise<string | null>
+  setItem: (key: string, value: string) => void | Promise<void>
+}
+
+const browserStorage = (): PresetStorage | undefined =>
+  typeof localStorage === 'undefined' ? undefined : localStorage
+
+const isPending = (value: unknown): value is Promise<string | null> =>
+  typeof (value as Promise<unknown> | null)?.then === 'function'
+
+function read(storage: PresetStorage | undefined, key: string) {
   try {
-    const raw = window.localStorage.getItem(key)
-    if (!raw) return [...defaults]
+    return storage?.getItem(key) ?? null
+  } catch {
+    return null
+  }
+}
+
+function parse<Filters>(raw: string | null, defaults: Preset<Filters>[]): Preset<Filters>[] {
+  if (!raw) return [...defaults]
+  try {
     const parsed = JSON.parse(raw) as unknown
     if (Array.isArray(parsed)) {
       return [...defaults, ...parsed.filter(isPreset<Filters>)]
@@ -51,12 +62,6 @@ function load<Filters>(key: string, defaults: Preset<Filters>[]): Preset<Filters
   } catch {
     return [...defaults]
   }
-}
-
-function persist<Filters>(key: string, presets: Preset<Filters>[]) {
-  if (typeof window === 'undefined') return
-  const stored: StoredV2<Filters> = { v: 2, presets }
-  window.localStorage.setItem(key, JSON.stringify(stored))
 }
 
 function newId(): string {
@@ -73,11 +78,32 @@ function newId(): string {
 export function usePresets<Filters = FilterValues>(
   storageKey: string,
   defaults: Preset<Filters>[] = [],
+  storage: PresetStorage | undefined = browserStorage(),
 ): PresetsApi<Filters> {
   const key = `kyro-datatable:presets:${storageKey}`
-  const [presets, setPresets] = useState<Preset<Filters>[]>(() => load<Filters>(key, defaults))
+  const [stored] = useState(() => read(storage, key))
+  const [presets, setPresets] = useState<Preset<Filters>[]>(() => (isPending(stored) ? [...defaults] : parse(stored, defaults)))
+  const [loaded, setLoaded] = useState(!isPending(stored))
 
-  useEffect(() => { persist(key, presets) }, [key, presets])
+  useEffect(() => {
+    if (!isPending(stored)) return
+    let live = true
+    stored.then(
+      (raw) => {
+        if (!live) return
+        setPresets(parse(raw, defaults))
+        setLoaded(true)
+      },
+      () => { if (live) setLoaded(true) },
+    )
+    return () => { live = false }
+  }, [stored])
+
+  useEffect(() => {
+    if (!loaded || !storage) return
+    const value: StoredV2<Filters> = { v: 2, presets }
+    void storage.setItem(key, JSON.stringify(value))
+  }, [key, presets, loaded, storage])
 
   const builtIn = useMemo(() => presets.filter((p) => p.builtIn), [presets])
   const custom = useMemo(() => presets.filter((p) => !p.builtIn), [presets])

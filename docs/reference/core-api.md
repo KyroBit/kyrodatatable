@@ -226,13 +226,13 @@ A row is selected by its own entry in `rows` if it has one; otherwise by the dee
 
 A `ResourceAction`'s `handle` receives `{ selection, count, search, filters }`; an `ExportRequest` carries `selection`. A server resolving it applies `all` to the query, then each group entry from the shallowest to the deepest, then the row entries.
 
-## `usePresets(storageKey, builtIn?)`
+## `usePresets(storageKey, builtIn?, storage?)`
 
 See [Favorites](/guide/favorites) for the full walkthrough.
 
 | Member | Type | Notes |
 |---|---|---|
-| `custom` | `Preset<Filters>[]` | User-saved presets, persisted to `localStorage` under `kyro-datatable:presets:<storageKey>`. |
+| `custom` | `Preset<Filters>[]` | User-saved presets, persisted under `kyro-datatable:presets:<storageKey>` in `storage`. |
 | `all` | `Preset<Filters>[]` | `builtIn` + `custom`, in display order. |
 | `builtIn` | `Preset<Filters>[]` | Exactly what you passed in — not user-editable. |
 | `create(name, filters)` | `=> string` | Returns the new preset's id. |
@@ -241,3 +241,13 @@ See [Favorites](/guide/favorites) for the full walkthrough.
 | `reorder(fromIndex, toIndex)` | `=> void` | Reorders within `custom` only — built-ins stay first. |
 
 `Preset<Filters>` is `{ id: string; name: string; filters: Filters; builtIn?: boolean }`.
+
+`storage` defaults to the browser's `localStorage`. Anything with `getItem(key)` and `setItem(key, value)` works, synchronous or returning promises, so React Native passes AsyncStorage or an MMKV instance:
+
+```ts
+import AsyncStorage from '@react-native-async-storage/async-storage'
+
+const presets = usePresets('orders', BUILT_IN, AsyncStorage)
+```
+
+With an asynchronous store, `all` holds the defaults until the saved views have loaded.

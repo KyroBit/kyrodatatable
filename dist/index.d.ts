@@ -9,7 +9,7 @@ export { useFilterPanel } from './state/useFilterPanel.js';
 export type { FilterPanel } from './state/useFilterPanel.js';
 export { useGroupPanel } from './state/useGroupPanel.js';
 export type { GroupPanel } from './state/useGroupPanel.js';
-export type { Preset, PresetsApi } from './state/usePresets.js';
+export type { Preset, PresetStorage, PresetsApi } from './state/usePresets.js';
 export { downloadBlob } from './utils.js';
 export { asDateRange, asSelectValues, asTextValue, countFilterValues, filterValuesEqual, summarizeFilterValues } from './filterValues.js';
 export type { ColumnDef, DataTableConfig, DateFilterColumnDef, DateRangeValue, ExportFormat, ExportRequest, FetchGroupsResult, FetchParams, FetchResult, FilterColumnDef, FilterOption, FilterOptionsSource, FilterValues, GroupByColumn, PaginationState, ResourceAction, ResourceGroup, GroupPathEntry, Selection, SelectionRequest, ChoiceFilterColumnDef, FilterFieldProps, FilterRenderers, SelectFilterColumnDef, SortDirection, SortState, TextFilterColumnDef, } from './types/index.js';
