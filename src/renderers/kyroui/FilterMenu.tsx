@@ -221,7 +221,7 @@ export function DataTableFilterPopover({ panel, filterColumns, presets, filterRe
               {mode === 'save' ? 'Save as view' : 'Filter'}
             </Typography>
           </Stack>
-          <IconButton variant="tonal" size="small" onClick={panel.close} aria-label="Close filters">
+          <IconButton sx={{ backgroundColor: 'grey.50' }} size="small" onClick={panel.close} aria-label="Close filters">
             <CloseIcon fontSize="small" />
           </IconButton>
         </Stack>

@@ -491,7 +491,10 @@ export function DataTable(t0) {
           badgeContent: groupPanel.activeCount,
           color: "primary",
           children: /*#__PURE__*/_jsx(IconButton, {
-            variant: "outlined",
+            sx: {
+              border: 1,
+              borderColor: "grey.400"
+            },
             "aria-label": "Group",
             "aria-haspopup": "dialog",
             "aria-expanded": groupPanel.isOpen,

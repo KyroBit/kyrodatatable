@@ -265,7 +265,7 @@ export function DataTable<Row, Field extends string = string>({
             {groupable && (
               <Badge badgeContent={groupPanel.activeCount} color="primary">
                 <IconButton
-                  variant="outlined"
+                  sx={{ border: 1, borderColor: 'grey.400' }}
                   aria-label="Group"
                   aria-haspopup="dialog"
                   aria-expanded={groupPanel.isOpen}

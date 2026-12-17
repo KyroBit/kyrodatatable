@@ -555,7 +555,7 @@ export function DataTableFilterFields({
   }, column.field));
 }
 export function DataTableFilterPopover(t0) {
-  const $ = _c(45);
+  const $ = _c(46);
   const {
     panel,
     filterColumns,
@@ -670,52 +670,61 @@ export function DataTableFilterPopover(t0) {
   }
   let t10;
   if ($[16] === Symbol.for("react.memo_cache_sentinel")) {
-    t10 = /*#__PURE__*/_jsx(CloseIcon, {
-      fontSize: "small"
-    });
+    t10 = {
+      backgroundColor: "grey.50"
+    };
     $[16] = t10;
   } else {
     t10 = $[16];
   }
   let t11;
-  if ($[17] !== panel.close) {
-    t11 = /*#__PURE__*/_jsx(IconButton, {
-      variant: "tonal",
+  if ($[17] === Symbol.for("react.memo_cache_sentinel")) {
+    t11 = /*#__PURE__*/_jsx(CloseIcon, {
+      fontSize: "small"
+    });
+    $[17] = t11;
+  } else {
+    t11 = $[17];
+  }
+  let t12;
+  if ($[18] !== panel.close) {
+    t12 = /*#__PURE__*/_jsx(IconButton, {
+      sx: t10,
       size: "small",
       onClick: panel.close,
       "aria-label": "Close filters",
-      children: t10
+      children: t11
     });
-    $[17] = panel.close;
-    $[18] = t11;
+    $[18] = panel.close;
+    $[19] = t12;
   } else {
-    t11 = $[18];
+    t12 = $[19];
   }
-  let t12;
-  if ($[19] !== t11 || $[20] !== t9) {
-    t12 = /*#__PURE__*/_jsxs(Stack, {
+  let t13;
+  if ($[20] !== t12 || $[21] !== t9) {
+    t13 = /*#__PURE__*/_jsxs(Stack, {
       direction: "row",
       alignItems: "center",
       justifyContent: "space-between",
       sx: t4,
-      children: [t9, t11]
+      children: [t9, t12]
     });
-    $[19] = t11;
-    $[20] = t9;
-    $[21] = t12;
-  } else {
-    t12 = $[21];
-  }
-  let t13;
-  if ($[22] === Symbol.for("react.memo_cache_sentinel")) {
-    t13 = /*#__PURE__*/_jsx(Divider, {});
+    $[20] = t12;
+    $[21] = t9;
     $[22] = t13;
   } else {
     t13 = $[22];
   }
   let t14;
-  if ($[23] !== draftEmpty || $[24] !== filterColumns || $[25] !== filterRenderers || $[26] !== mode || $[27] !== panel || $[28] !== presets) {
-    t14 = mode === "filter" && /*#__PURE__*/_jsxs(_Fragment, {
+  if ($[23] === Symbol.for("react.memo_cache_sentinel")) {
+    t14 = /*#__PURE__*/_jsx(Divider, {});
+    $[23] = t14;
+  } else {
+    t14 = $[23];
+  }
+  let t15;
+  if ($[24] !== draftEmpty || $[25] !== filterColumns || $[26] !== filterRenderers || $[27] !== mode || $[28] !== panel || $[29] !== presets) {
+    t15 = mode === "filter" && /*#__PURE__*/_jsxs(_Fragment, {
       children: [/*#__PURE__*/_jsx(DataTableFilterFields, {
         panel: panel,
         filterColumns: filterColumns,
@@ -751,19 +760,19 @@ export function DataTableFilterPopover(t0) {
         })]
       })]
     });
-    $[23] = draftEmpty;
-    $[24] = filterColumns;
-    $[25] = filterRenderers;
-    $[26] = mode;
-    $[27] = panel;
-    $[28] = presets;
-    $[29] = t14;
+    $[24] = draftEmpty;
+    $[25] = filterColumns;
+    $[26] = filterRenderers;
+    $[27] = mode;
+    $[28] = panel;
+    $[29] = presets;
+    $[30] = t15;
   } else {
-    t14 = $[29];
+    t15 = $[30];
   }
-  let t15;
-  if ($[30] !== filterColumns || $[31] !== mode || $[32] !== name || $[33] !== panel.draft || $[34] !== saveFilter) {
-    t15 = mode === "save" && /*#__PURE__*/_jsxs(_Fragment, {
+  let t16;
+  if ($[31] !== filterColumns || $[32] !== mode || $[33] !== name || $[34] !== panel.draft || $[35] !== saveFilter) {
+    t16 = mode === "save" && /*#__PURE__*/_jsxs(_Fragment, {
       children: [/*#__PURE__*/_jsx(TextField, {
         autoFocus: true,
         fullWidth: true,
@@ -802,48 +811,48 @@ export function DataTableFilterPopover(t0) {
         })
       })]
     });
-    $[30] = filterColumns;
-    $[31] = mode;
-    $[32] = name;
-    $[33] = panel.draft;
-    $[34] = saveFilter;
-    $[35] = t15;
+    $[31] = filterColumns;
+    $[32] = mode;
+    $[33] = name;
+    $[34] = panel.draft;
+    $[35] = saveFilter;
+    $[36] = t16;
   } else {
-    t15 = $[35];
-  }
-  let t16;
-  if ($[36] !== t12 || $[37] !== t14 || $[38] !== t15) {
-    t16 = /*#__PURE__*/_jsxs(Box, {
-      sx: t3,
-      children: [t12, t13, t14, t15]
-    });
-    $[36] = t12;
-    $[37] = t14;
-    $[38] = t15;
-    $[39] = t16;
-  } else {
-    t16 = $[39];
+    t16 = $[36];
   }
   let t17;
-  if ($[40] !== panel.anchor || $[41] !== panel.close || $[42] !== panel.isOpen || $[43] !== t16) {
-    t17 = /*#__PURE__*/_jsx(Popover, {
+  if ($[37] !== t13 || $[38] !== t15 || $[39] !== t16) {
+    t17 = /*#__PURE__*/_jsxs(Box, {
+      sx: t3,
+      children: [t13, t14, t15, t16]
+    });
+    $[37] = t13;
+    $[38] = t15;
+    $[39] = t16;
+    $[40] = t17;
+  } else {
+    t17 = $[40];
+  }
+  let t18;
+  if ($[41] !== panel.anchor || $[42] !== panel.close || $[43] !== panel.isOpen || $[44] !== t17) {
+    t18 = /*#__PURE__*/_jsx(Popover, {
       anchorEl: panel.anchor,
       open: panel.isOpen,
       onClose: panel.close,
       placement: "bottom-end",
       "aria-label": "Filters",
       sx: _temp7,
-      children: t16
+      children: t17
     });
-    $[40] = panel.anchor;
-    $[41] = panel.close;
-    $[42] = panel.isOpen;
-    $[43] = t16;
+    $[41] = panel.anchor;
+    $[42] = panel.close;
+    $[43] = panel.isOpen;
     $[44] = t17;
+    $[45] = t18;
   } else {
-    t17 = $[44];
+    t18 = $[45];
   }
-  return t17;
+  return t18;
 }
 function _temp7(theme) {
   return {

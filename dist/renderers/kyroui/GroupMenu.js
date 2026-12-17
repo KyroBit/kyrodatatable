@@ -156,7 +156,7 @@ export function DataTableGroupFields(t0) {
 }
 const changedFrom = (draft, levels) => draft.length !== levels.length || draft.some((field, i) => field !== levels[i]);
 export function DataTableGroupPopover(t0) {
-  const $ = _c(34);
+  const $ = _c(35);
   const {
     panel
   } = t0;
@@ -200,165 +200,174 @@ export function DataTableGroupPopover(t0) {
   }
   let t7;
   if ($[3] === Symbol.for("react.memo_cache_sentinel")) {
-    t7 = /*#__PURE__*/_jsx(CloseIcon, {
-      fontSize: "small"
-    });
+    t7 = {
+      backgroundColor: "grey.50"
+    };
     $[3] = t7;
   } else {
     t7 = $[3];
   }
   let t8;
-  if ($[4] !== panel.close) {
-    t8 = /*#__PURE__*/_jsxs(Stack, {
+  if ($[4] === Symbol.for("react.memo_cache_sentinel")) {
+    t8 = /*#__PURE__*/_jsx(CloseIcon, {
+      fontSize: "small"
+    });
+    $[4] = t8;
+  } else {
+    t8 = $[4];
+  }
+  let t9;
+  if ($[5] !== panel.close) {
+    t9 = /*#__PURE__*/_jsxs(Stack, {
       direction: "row",
       alignItems: "center",
       justifyContent: "space-between",
       sx: t5,
       children: [t6, /*#__PURE__*/_jsx(IconButton, {
-        variant: "tonal",
+        sx: t7,
         size: "small",
         onClick: panel.close,
         "aria-label": "Close grouping",
-        children: t7
+        children: t8
       })]
     });
-    $[4] = panel.close;
-    $[5] = t8;
-  } else {
-    t8 = $[5];
-  }
-  let t9;
-  if ($[6] === Symbol.for("react.memo_cache_sentinel")) {
-    t9 = /*#__PURE__*/_jsx(Divider, {});
+    $[5] = panel.close;
     $[6] = t9;
   } else {
     t9 = $[6];
   }
   let t10;
-  if ($[7] !== panel) {
-    t10 = /*#__PURE__*/_jsx(DataTableGroupFields, {
-      panel: panel
-    });
-    $[7] = panel;
-    $[8] = t10;
+  if ($[7] === Symbol.for("react.memo_cache_sentinel")) {
+    t10 = /*#__PURE__*/_jsx(Divider, {});
+    $[7] = t10;
   } else {
-    t10 = $[8];
+    t10 = $[7];
   }
   let t11;
-  if ($[9] === Symbol.for("react.memo_cache_sentinel")) {
-    t11 = /*#__PURE__*/_jsx(Divider, {
-      sx: {
-        mt: "md"
-      }
+  if ($[8] !== panel) {
+    t11 = /*#__PURE__*/_jsx(DataTableGroupFields, {
+      panel: panel
     });
+    $[8] = panel;
     $[9] = t11;
   } else {
     t11 = $[9];
   }
   let t12;
   if ($[10] === Symbol.for("react.memo_cache_sentinel")) {
-    t12 = {
-      mt: "md"
-    };
+    t12 = /*#__PURE__*/_jsx(Divider, {
+      sx: {
+        mt: "md"
+      }
+    });
     $[10] = t12;
   } else {
     t12 = $[10];
   }
-  const t13 = panel.draft.length === 0;
-  let t14;
-  if ($[11] !== panel) {
-    t14 = () => panel.setDraft([]);
-    $[11] = panel;
-    $[12] = t14;
+  let t13;
+  if ($[11] === Symbol.for("react.memo_cache_sentinel")) {
+    t13 = {
+      mt: "md"
+    };
+    $[11] = t13;
   } else {
-    t14 = $[12];
+    t13 = $[11];
   }
+  const t14 = panel.draft.length === 0;
   let t15;
-  if ($[13] !== t13 || $[14] !== t14) {
-    t15 = /*#__PURE__*/_jsx(Button, {
-      variant: "text",
-      disabled: t13,
-      onClick: t14,
-      children: "Clear"
-    });
-    $[13] = t13;
-    $[14] = t14;
-    $[15] = t15;
+  if ($[12] !== panel) {
+    t15 = () => panel.setDraft([]);
+    $[12] = panel;
+    $[13] = t15;
   } else {
-    t15 = $[15];
+    t15 = $[13];
   }
   let t16;
-  if ($[16] !== api.groupBy || $[17] !== panel.draft) {
-    t16 = changedFrom(panel.draft, api.groupBy);
-    $[16] = api.groupBy;
-    $[17] = panel.draft;
-    $[18] = t16;
+  if ($[14] !== t14 || $[15] !== t15) {
+    t16 = /*#__PURE__*/_jsx(Button, {
+      variant: "text",
+      disabled: t14,
+      onClick: t15,
+      children: "Clear"
+    });
+    $[14] = t14;
+    $[15] = t15;
+    $[16] = t16;
   } else {
-    t16 = $[18];
+    t16 = $[16];
   }
-  const t17 = !t16;
-  let t18;
-  if ($[19] !== panel.apply || $[20] !== t17) {
-    t18 = /*#__PURE__*/_jsx(Button, {
+  let t17;
+  if ($[17] !== api.groupBy || $[18] !== panel.draft) {
+    t17 = changedFrom(panel.draft, api.groupBy);
+    $[17] = api.groupBy;
+    $[18] = panel.draft;
+    $[19] = t17;
+  } else {
+    t17 = $[19];
+  }
+  const t18 = !t17;
+  let t19;
+  if ($[20] !== panel.apply || $[21] !== t18) {
+    t19 = /*#__PURE__*/_jsx(Button, {
       variant: "contained",
-      disabled: t17,
+      disabled: t18,
       onClick: panel.apply,
       children: "Apply"
     });
-    $[19] = panel.apply;
-    $[20] = t17;
+    $[20] = panel.apply;
     $[21] = t18;
+    $[22] = t19;
   } else {
-    t18 = $[21];
+    t19 = $[22];
   }
-  let t19;
-  if ($[22] !== t15 || $[23] !== t18) {
-    t19 = /*#__PURE__*/_jsxs(Stack, {
+  let t20;
+  if ($[23] !== t16 || $[24] !== t19) {
+    t20 = /*#__PURE__*/_jsxs(Stack, {
       direction: "row",
       alignItems: "center",
       justifyContent: "space-between",
-      sx: t12,
-      children: [t15, t18]
+      sx: t13,
+      children: [t16, t19]
     });
-    $[22] = t15;
-    $[23] = t18;
+    $[23] = t16;
     $[24] = t19;
+    $[25] = t20;
   } else {
-    t19 = $[24];
-  }
-  let t20;
-  if ($[25] !== t10 || $[26] !== t19 || $[27] !== t8) {
-    t20 = /*#__PURE__*/_jsxs(Box, {
-      sx: t4,
-      children: [t8, t9, t10, t11, t19]
-    });
-    $[25] = t10;
-    $[26] = t19;
-    $[27] = t8;
-    $[28] = t20;
-  } else {
-    t20 = $[28];
+    t20 = $[25];
   }
   let t21;
-  if ($[29] !== panel.anchor || $[30] !== panel.close || $[31] !== panel.isOpen || $[32] !== t20) {
-    t21 = /*#__PURE__*/_jsx(Popover, {
+  if ($[26] !== t11 || $[27] !== t20 || $[28] !== t9) {
+    t21 = /*#__PURE__*/_jsxs(Box, {
+      sx: t4,
+      children: [t9, t10, t11, t12, t20]
+    });
+    $[26] = t11;
+    $[27] = t20;
+    $[28] = t9;
+    $[29] = t21;
+  } else {
+    t21 = $[29];
+  }
+  let t22;
+  if ($[30] !== panel.anchor || $[31] !== panel.close || $[32] !== panel.isOpen || $[33] !== t21) {
+    t22 = /*#__PURE__*/_jsx(Popover, {
       anchorEl: t1,
       open: t2,
       onClose: t3,
       placement: "bottom-start",
       "aria-label": "Group rows",
       sx: _temp,
-      children: t20
+      children: t21
     });
-    $[29] = panel.anchor;
-    $[30] = panel.close;
-    $[31] = panel.isOpen;
-    $[32] = t20;
+    $[30] = panel.anchor;
+    $[31] = panel.close;
+    $[32] = panel.isOpen;
     $[33] = t21;
+    $[34] = t22;
   } else {
-    t21 = $[33];
+    t22 = $[34];
   }
-  return t21;
+  return t22;
 }
 function _temp(theme) {
   return {

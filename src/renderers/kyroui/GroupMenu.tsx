@@ -79,7 +79,7 @@ export function DataTableGroupPopover({ panel }: DataTableGroupPopoverProps) {
       <Box sx={{ px: 'lg', pt: 'md', pb: 'lg' }}>
         <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 'md' }}>
           <Typography sx={{ fontSize: 'h5', fontWeight: 600, color: 'text.primary' }}>Group</Typography>
-          <IconButton variant="tonal" size="small" onClick={panel.close} aria-label="Close grouping">
+          <IconButton sx={{ backgroundColor: 'grey.50' }} size="small" onClick={panel.close} aria-label="Close grouping">
             <CloseIcon fontSize="small" />
           </IconButton>
         </Stack>
