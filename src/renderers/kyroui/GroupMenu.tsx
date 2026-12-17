@@ -21,14 +21,14 @@ export function DataTableGroupFields({ panel }: DataTableGroupFieldsProps) {
 
   return (
     <>
-      <Box sx={{ mt: 'sm' }}>
+      <Box sx={{ mt: 1 }}>
         {draft.length === 0 && (
-          <Typography sx={{ fontSize: 'md', color: 'text.secondary', px: 'sm', py: 'md' }}>Not grouped</Typography>
+          <Typography sx={{ fontSize: 13, color: 'text.secondary', px: 1, py: 1.5 }}>Not grouped</Typography>
         )}
         <SortableList ids={draft} onMove={(from, to) => setDraft(arrayMove(draft, from, to))}>
           {draft.map((field) => (
             <SortableRow key={field} id={field}>
-              <Typography noWrap sx={{ flex: 1, fontSize: 'lg', fontWeight: 500, color: 'text.primary' }}>{labelOf(field)}</Typography>
+              <Typography noWrap sx={{ flex: 1, fontSize: 14, fontWeight: 500, color: 'text.primary' }}>{labelOf(field)}</Typography>
               <IconButton size="small" onClick={() => setDraft(draft.filter((f) => f !== field))} aria-label={`Remove ${labelOf(field)}`}>
                 <CloseIcon fontSize="small" />
               </IconButton>
@@ -37,15 +37,15 @@ export function DataTableGroupFields({ panel }: DataTableGroupFieldsProps) {
         </SortableList>
       </Box>
       {unused.length > 0 && (
-        <Stack direction="row" role="group" aria-label="Add a level" sx={{ flexWrap: 'wrap', gap: 'xs', mt: 'sm' }}>
+        <Stack direction="row" role="group" aria-label="Add a level" sx={{ flexWrap: 'wrap', gap: 0.5, mt: 1 }}>
           {unused.map((c) => (
             <Chip
               key={c.field}
               label={c.label}
               onClick={() => setDraft([...draft, c.field])}
               sx={{
-                borderRadius: 'sm',
-                fontSize: 'md',
+                borderRadius: 0.75,
+                fontSize: 13,
                 '&': { bgcolor: 'action.hover' },
                 '&:hover': { bgcolor: 'action.selected' },
               }}
@@ -72,21 +72,22 @@ export function DataTableGroupPopover({ panel }: DataTableGroupPopoverProps) {
       anchorEl={panel.anchor}
       open={panel.isOpen}
       onClose={panel.close}
-      placement="bottom-start"
+      anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
+      transformOrigin={{ vertical: 'top', horizontal: 'left' }}
       aria-label="Group rows"
-      sx={(theme) => ({ width: 320, maxWidth: `calc(100vw - 2 * ${theme.spacing('lg')})` })}
+      sx={(theme) => ({ width: 320, maxWidth: `calc(100vw - 2 * ${theme.spacing(2)})` })}
     >
-      <Box sx={{ px: 'lg', pt: 'md', pb: 'lg' }}>
-        <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 'md' }}>
-          <Typography sx={{ fontSize: 'h5', fontWeight: 600, color: 'text.primary' }}>Group</Typography>
+      <Box sx={{ px: 2, pt: 1.5, pb: 2 }}>
+        <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', mb: 1.5 }}>
+          <Typography sx={{ fontSize: 17, fontWeight: 600, color: 'text.primary' }}>Group</Typography>
           <IconButton sx={{ backgroundColor: 'grey.50' }} size="small" onClick={panel.close} aria-label="Close grouping">
             <CloseIcon fontSize="small" />
           </IconButton>
         </Stack>
         <Divider />
         <DataTableGroupFields panel={panel} />
-        <Divider sx={{ mt: 'md' }} />
-        <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mt: 'md' }}>
+        <Divider sx={{ mt: 1.5 }} />
+        <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', mt: 1.5 }}>
           <Button variant="text" disabled={panel.draft.length === 0} onClick={() => panel.setDraft([])}>Clear</Button>
           <Button variant="contained" disabled={!changedFrom(panel.draft, api.groupBy)} onClick={panel.apply}>
             Apply
@@ -106,15 +107,15 @@ export function DataTableGroupSheet({ panel }: DataTableGroupSheetProps) {
 
   return (
     <Sheet open={panel.isOpen} onClose={panel.close} aria-label="Group rows">
-      <Box sx={{ px: 'lg' }}>
-        <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ pb: 'md' }}>
-          <Typography sx={{ fontSize: 'h5', fontWeight: 600, color: 'text.primary' }}>Group</Typography>
+      <Box sx={{ px: 2 }}>
+        <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', pb: 1.5 }}>
+          <Typography sx={{ fontSize: 17, fontWeight: 600, color: 'text.primary' }}>Group</Typography>
           <Button variant="text" disabled={panel.draft.length === 0} onClick={() => panel.setDraft([])}>Clear</Button>
         </Stack>
         <Divider />
         <DataTableGroupFields panel={panel} />
       </Box>
-      <Box sx={{ position: 'sticky', bottom: 0, px: 'lg', pt: 'lg', pb: 'lg', bgcolor: 'background.paper' }}>
+      <Box sx={{ position: 'sticky', bottom: 0, px: 2, pt: 2, pb: 2, bgcolor: 'background.paper' }}>
         <Button variant="contained" size="large" fullWidth disabled={!changedFrom(panel.draft, api.groupBy)} onClick={panel.apply}>
           Apply
         </Button>

@@ -1,7 +1,7 @@
 import { c as _c } from "react/compiler-runtime";
 import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { measureElement, useVirtualizer, useWindowVirtualizer } from '@tanstack/react-virtual';
-import { Box, Button, Card, Checkbox, IconButton, List, ListItemButton, ListItemText, Skeleton, SvgIcon, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography, useTheme } from '@kyrobit/kyroui';
+import { Box, Button, Card, Checkbox, IconButton, List, ListItem, ListItemButton, ListItemText, Skeleton, SvgIcon, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography, useTheme } from '@kyrobit/kyroui';
 import { useDataTableContext, useDrillTrail, useSelectMode } from './context.js';
 import { ChevronLeftIcon, ChevronRightIcon, ExpandMoreIcon } from './icons.js';
 import { countFilterValues } from '@kyrobit/datatable';
@@ -72,7 +72,7 @@ function SortArrows(t0) {
     t1 = {
       display: "inline-flex",
       flexDirection: "column",
-      ml: "xs",
+      ml: 0.5,
       flex: "none"
     };
     $[0] = t1;
@@ -151,7 +151,7 @@ function GroupPager(t0) {
     t2 = {
       display: "flex",
       alignItems: "center",
-      gap: "xs",
+      gap: 0.5,
       flex: "none"
     };
     $[3] = t2;
@@ -161,10 +161,10 @@ function GroupPager(t0) {
   let t3;
   if ($[4] === Symbol.for("react.memo_cache_sentinel")) {
     t3 = {
-      fontSize: "sm",
+      fontSize: 12,
       color: "text.secondary",
       fontVariantNumeric: "tabular-nums",
-      mr: "xs"
+      mr: 0.5
     };
     $[4] = t3;
   } else {
@@ -652,8 +652,8 @@ export function DataTableBody(t0) {
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          gap: "md",
-          py: "xl"
+          gap: 1.5,
+          py: 3
         },
         children: [/*#__PURE__*/_jsx(Typography, {
           sx: {
@@ -680,7 +680,7 @@ export function DataTableBody(t0) {
     if ($[62] === Symbol.for("react.memo_cache_sentinel")) {
       t28 = {
         flex: 1,
-        py: "xl"
+        py: 3
       };
       $[62] = t28;
     } else {
@@ -692,7 +692,7 @@ export function DataTableBody(t0) {
         sx: {
           color: "text.secondary",
           textAlign: "center",
-          py: "xl"
+          py: 3
         },
         children: message
       }) : message;
@@ -738,14 +738,14 @@ export function DataTableBody(t0) {
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
-              gap: "sm",
+              gap: 1,
               pl: item_3.depth * 3
             },
             children: [/*#__PURE__*/_jsxs(Box, {
               sx: {
                 display: "flex",
                 alignItems: "center",
-                gap: "sm",
+                gap: 1,
                 minWidth: 0
               },
               children: [item_3.expanded ? /*#__PURE__*/_jsx(ExpandMoreIcon, {
@@ -781,12 +781,12 @@ export function DataTableBody(t0) {
                 component: "span",
                 className: "KyroTable-groupCount",
                 sx: {
-                  fontSize: "sm",
+                  fontSize: 12,
                   fontWeight: 600,
                   lineHeight: 1,
-                  px: "sm",
-                  py: "xs",
-                  borderRadius: "pill",
+                  px: 1,
+                  py: 0.5,
+                  borderRadius: "999px",
                   bgcolor: "action.hover",
                   color: "text.secondary"
                 },
@@ -795,7 +795,7 @@ export function DataTableBody(t0) {
                 component: "span",
                 sx: {
                   color: "text.secondary",
-                  fontSize: "sm"
+                  fontSize: 12
                 },
                 children: "loading\u2026"
               })]
@@ -840,7 +840,7 @@ export function DataTableBody(t0) {
   const t28 = pageScroll ? undefined : "";
   let t29;
   if ($[68] !== pageScroll || $[69] !== sideways || $[70] !== stickyTop) {
-    t29 = theme => pageScroll ? {
+    t29 = pageScroll ? {
       ...(sideways ? {
         overflowX: "auto",
         overflowY: "hidden"
@@ -850,7 +850,7 @@ export function DataTableBody(t0) {
       scrollMarginTop: stickyTop
     } : {
       flex: "1 1 0",
-      minHeight: `calc(${theme.vars.size.row} * 4)`,
+      minHeight: 144,
       overflowY: "auto",
       contain: "size"
     };
@@ -936,14 +936,14 @@ export function DataTableBody(t0) {
         colSpan: colSpan,
         sx: {
           px: 0,
-          py: "sm",
+          py: 1,
           border: "none"
         },
         children: /*#__PURE__*/_jsxs(Box, {
           sx: {
             display: "flex",
             alignItems: "center",
-            gap: "sm"
+            gap: 1
           },
           children: [/*#__PURE__*/_jsx(IconButton, {
             size: "small",
@@ -956,7 +956,7 @@ export function DataTableBody(t0) {
             sx: {
               flex: 1,
               minWidth: 0,
-              fontSize: "h5",
+              fontSize: 17,
               fontWeight: 600,
               color: "text.primary",
               textTransform: "none",
@@ -1045,36 +1045,39 @@ export function DataTableBody(t0) {
         p: 0
       },
       children: /*#__PURE__*/_jsx(List, {
-        variant: "grouped",
-        children: items.map(item_4 => item_4.type === "group" && /*#__PURE__*/_jsxs(ListItemButton, {
-          onClick: () => drillInto(item_4.id),
-          children: [selectable && selecting && /*#__PURE__*/_jsx(Box, {
-            component: "span",
-            sx: {
-              display: "inline-flex"
-            },
-            onClick: _temp0,
-            children: /*#__PURE__*/_jsx(Checkbox, {
-              checked: api.groupAllSelected(item_4.id),
-              indeterminate: api.groupSomeSelected(item_4.id) && !api.groupAllSelected(item_4.id),
-              onChange: () => api.toggleSelectGroup(item_4.id),
-              "aria-label": `Select all rows in ${item_4.group.label}`
-            })
-          }), /*#__PURE__*/_jsx(ListItemText, {
-            primary: item_4.group.label
-          }), /*#__PURE__*/_jsx(Typography, {
-            sx: {
-              color: "text.secondary",
-              fontVariantNumeric: "tabular-nums"
-            },
-            children: item_4.group.count
-          }), /*#__PURE__*/_jsx(ChevronRightIcon, {
-            fontSize: "small",
-            sx: {
-              color: "text.disabled",
-              flex: "none"
-            }
-          })]
+        sx: _temp0,
+        children: items.map(item_4 => item_4.type === "group" && /*#__PURE__*/_jsx(ListItem, {
+          disablePadding: true,
+          children: /*#__PURE__*/_jsxs(ListItemButton, {
+            onClick: () => drillInto(item_4.id),
+            children: [selectable && selecting && /*#__PURE__*/_jsx(Box, {
+              component: "span",
+              sx: {
+                display: "inline-flex"
+              },
+              onClick: _temp1,
+              children: /*#__PURE__*/_jsx(Checkbox, {
+                checked: api.groupAllSelected(item_4.id),
+                indeterminate: api.groupSomeSelected(item_4.id) && !api.groupAllSelected(item_4.id),
+                onChange: () => api.toggleSelectGroup(item_4.id),
+                "aria-label": `Select all rows in ${item_4.group.label}`
+              })
+            }), /*#__PURE__*/_jsx(ListItemText, {
+              primary: item_4.group.label
+            }), /*#__PURE__*/_jsx(Typography, {
+              sx: {
+                color: "text.secondary",
+                fontVariantNumeric: "tabular-nums"
+              },
+              children: item_4.group.count
+            }), /*#__PURE__*/_jsx(ChevronRightIcon, {
+              fontSize: "small",
+              sx: {
+                color: "text.disabled",
+                flex: "none"
+              }
+            })]
+          })
         }, item_4.id))
       })
     })
@@ -1168,8 +1171,19 @@ export function DataTableBody(t0) {
   }
   return t42;
 }
-function _temp0(e_0) {
+function _temp1(e_0) {
   return e_0.stopPropagation();
+}
+function _temp0(theme) {
+  return {
+    p: 0,
+    overflow: "hidden",
+    bgcolor: "grey.50",
+    borderRadius: 1,
+    "& > li + li": {
+      boxShadow: `inset 0 1px 0 ${theme.vars.palette.divider}`
+    }
+  };
 }
 function _temp9(width, index_0) {
   return /*#__PURE__*/_jsx("col", {
@@ -1449,7 +1463,7 @@ const DataRow = /*#__PURE__*/memo(function DataRow(t0) {
       onPointerMove: events.holdMove,
       onPointerUp: events.holdEnd,
       onPointerCancel: events.holdEnd,
-      onContextMenu: _temp1
+      onContextMenu: _temp10
     };
     $[10] = events;
     $[11] = holding;
@@ -1532,7 +1546,7 @@ const DataRow = /*#__PURE__*/memo(function DataRow(t0) {
   if ($[35] !== checkboxes || $[36] !== events || $[37] !== id || $[38] !== selected) {
     t17 = checkboxes && /*#__PURE__*/_jsx(TableCell, {
       padding: "checkbox",
-      onClick: _temp10,
+      onClick: _temp11,
       children: /*#__PURE__*/_jsx(Checkbox, {
         checked: selected,
         onChange: () => events.toggle(id),
@@ -1554,7 +1568,7 @@ const DataRow = /*#__PURE__*/memo(function DataRow(t0) {
       sx: {
         border: "none",
         px: 0,
-        py: "xs"
+        py: 0.5
       },
       children: /*#__PURE__*/_jsx(ListCard, {
         selected: marked,
@@ -1709,8 +1723,8 @@ function ListCard(t0) {
       sx: {
         display: "contents"
       },
-      onPointerDown: _temp12,
-      onKeyDown: _temp13,
+      onPointerDown: _temp13,
+      onKeyDown: _temp14,
       children: children
     }) : children;
     $[9] = children;
@@ -1723,7 +1737,7 @@ function ListCard(t0) {
   if ($[12] !== t7 || $[13] !== t8 || $[14] !== t9) {
     t10 = /*#__PURE__*/_jsx(Card, {
       className: t7,
-      sx: _temp11,
+      sx: _temp12,
       ...t8,
       children: t9
     });
@@ -1736,15 +1750,15 @@ function ListCard(t0) {
   }
   return t10;
 }
-function _temp13(event_4) {
+function _temp14(event_4) {
   return event_4.stopPropagation();
 }
-function _temp12(event_3) {
+function _temp13(event_3) {
   return insideControl(event_3) && event_3.stopPropagation();
 }
-function _temp11(theme) {
+function _temp12(theme) {
   return {
-    p: "md",
+    p: 1.5,
     "&.Kyro-selected": {
       bgcolor: "action.selected",
       boxShadow: `inset 0 0 0 2px ${theme.vars.palette.primary.main}`
@@ -1772,8 +1786,8 @@ function SkeletonRows(t0) {
     t1 = {
       display: "flex",
       flexDirection: "column",
-      gap: "sm",
-      py: "xs"
+      gap: 1,
+      py: 0.5
     };
     $[0] = t1;
   } else {
@@ -1786,7 +1800,7 @@ function SkeletonRows(t0) {
       sx: {
         width: "55%",
         height: 14,
-        borderRadius: "pill"
+        borderRadius: "999px"
       }
     });
     $[1] = t2;
@@ -1802,7 +1816,7 @@ function SkeletonRows(t0) {
         sx: {
           width: "35%",
           height: 10,
-          borderRadius: "pill"
+          borderRadius: "999px"
         }
       })]
     });
@@ -1822,12 +1836,12 @@ function SkeletonRows(t0) {
           sx: {
             border: "none",
             px: 0,
-            py: "xs"
+            py: 0.5
           },
           children: /*#__PURE__*/_jsx(Card, {
             className: "KyroTable-card",
             sx: {
-              p: "md"
+              p: 1.5
             },
             children: lines
           })
@@ -1837,7 +1851,7 @@ function SkeletonRows(t0) {
         }) : /*#__PURE__*/_jsxs(_Fragment, {
           children: [selectable && /*#__PURE__*/_jsx(TableCell, {
             padding: "checkbox"
-          }), api.visibleColumns.map(_temp14)]
+          }), api.visibleColumns.map(_temp15)]
         })
       }, `skeleton-${index}`);
       $[9] = api;
@@ -1862,7 +1876,7 @@ function SkeletonRows(t0) {
   }
   return t4;
 }
-function _temp14(col) {
+function _temp15(col) {
   return /*#__PURE__*/_jsx(TableCell, {
     align: col.align,
     children: /*#__PURE__*/_jsx(Skeleton, {
@@ -1872,7 +1886,7 @@ function _temp14(col) {
         width: "60%",
         maxWidth: 120,
         height: 12,
-        borderRadius: "pill"
+        borderRadius: "999px"
       }
     })
   }, col.field);
@@ -1982,9 +1996,9 @@ function ScrollEnd(t0) {
   }
   return t8;
 }
-function _temp1(event_0) {
+function _temp10(event_0) {
   return event_0.preventDefault();
 }
-function _temp10(e) {
+function _temp11(e) {
   return e.stopPropagation();
 }

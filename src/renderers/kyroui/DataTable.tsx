@@ -16,7 +16,7 @@ import { DataTableFilterButton } from './FilterButton.js'
 import { DataTableGroupMenu, DataTableGroupPopover } from './GroupMenu.js'
 import { DataTableSettingsDialog } from './SettingsDialog.js'
 import { ConfirmDialog } from './ConfirmDialog.js'
-import { ActionsIcon, CloseIcon, ExportIcon, GroupIcon, ImportIcon, SettingIcon } from './icons.js'
+import { ActionsIcon, CloseIcon, ExpandMoreIcon, ExportIcon, GroupIcon, ImportIcon, MoreIcon, SettingIcon } from './icons.js'
 
 export interface DataTableProps<Row, Field extends string = string> {
   api: DataTableApi<Row, Field, FilterValues>
@@ -101,6 +101,8 @@ export function DataTable<Row, Field extends string = string>({
   const [selectedPresetId, setSelectedPresetId] = useState<string | null>(null)
   const [manageOpen, setManageOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const [moreAnchor, setMoreAnchor] = useState<HTMLElement | null>(null)
+  const [actionsAnchor, setActionsAnchor] = useState<HTMLElement | null>(null)
   const [pendingAction, setPendingAction] = useState<ResourceAction<Field> | null>(null)
   const [toolbar, setToolbar] = useState<HTMLElement | null>(null)
   const [compact, setCompact] = useState(false)
@@ -158,12 +160,19 @@ export function DataTable<Row, Field extends string = string>({
     api.refetch()
   }
 
+  const closeMenus = () => {
+    setMoreAnchor(null)
+    setActionsAnchor(null)
+  }
+
   const runAction = (action: ResourceAction<Field>) => {
+    closeMenus()
     if (action.confirmationMessage) { setPendingAction(action); return }
     void executeAction(action)
   }
 
   const runExport = (format: string) => {
+    closeMenus()
     void onExport?.({
       format,
       search: api.search,
@@ -222,7 +231,7 @@ export function DataTable<Row, Field extends string = string>({
 
   const moreItems = [
     onImport && (
-      <MenuItem key="import" onClick={onImport}>
+      <MenuItem key="import" onClick={() => { closeMenus(); onImport() }}>
         <ListItemIcon><ImportIcon /></ListItemIcon>
         <ListItemText primary="Import" secondary={importTooltip} />
       </MenuItem>
@@ -243,13 +252,13 @@ export function DataTable<Row, Field extends string = string>({
       </MenuItem>
     ),
     settings && !listed && (
-      <MenuItem key="settings" onClick={() => setSettingsOpen(true)}>
+      <MenuItem key="settings" onClick={() => { closeMenus(); setSettingsOpen(true) }}>
         <ListItemIcon><SettingIcon /></ListItemIcon>
         <ListItemText primary="Settings" />
       </MenuItem>
     ),
     settings && listed && presets && filterColumns && (
-      <MenuItem key="views" onClick={() => setManageOpen(true)}>
+      <MenuItem key="views" onClick={() => { closeMenus(); setManageOpen(true) }}>
         <ListItemIcon><SettingIcon /></ListItemIcon>
         <ListItemText primary="Manage views" />
       </MenuItem>
@@ -260,7 +269,7 @@ export function DataTable<Row, Field extends string = string>({
     <DataTableRoot api={api} selectMode={selectMode} drill={drill}>
       {compact ? (
         <>
-          <Stack ref={setToolbar} direction="row" spacing="sm" sx={{ alignItems: 'center' }}>
+          <Stack ref={setToolbar} direction="row" spacing={1} sx={{ alignItems: 'center' }}>
             <Box sx={{ flex: 1, minWidth: 0 }}>{search}</Box>
             {groupable && (
               <Badge badgeContent={groupPanel.activeCount} color="primary">
@@ -276,16 +285,33 @@ export function DataTable<Row, Field extends string = string>({
               </Badge>
             )}
             {!selecting && moreItems.some(Boolean) && (
-              <Menu aria-label="More" variant="outlined" placement="bottom-end">
-                {moreItems}
-              </Menu>
+              <>
+                <IconButton
+                  sx={{ border: 1, borderColor: 'grey.400' }}
+                  aria-label="More"
+                  aria-haspopup="menu"
+                  aria-expanded={Boolean(moreAnchor)}
+                  onClick={(event) => setMoreAnchor(event.currentTarget)}
+                >
+                  <MoreIcon />
+                </IconButton>
+                <Menu
+                  open={Boolean(moreAnchor)}
+                  anchorEl={moreAnchor}
+                  onClose={closeMenus}
+                  anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+                  transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+                >
+                  {moreItems}
+                </Menu>
+              </>
             )}
           </Stack>
           {selecting ? (
             <Stack
               direction="row"
-              spacing="sm"
-              sx={(theme) => ({ alignItems: 'center', minHeight: theme.vars.size.row })}
+              spacing={1}
+              sx={{ alignItems: 'center', minHeight: 36 }}
             >
               <IconButton
                 aria-label="Clear selection"
@@ -302,7 +328,28 @@ export function DataTable<Row, Field extends string = string>({
               <Button variant="text" onClick={() => api.toggleSelectAll()}>
                 {api.allSelected ? 'Deselect all' : 'Select all'}
               </Button>
-              {hasActions && <Menu aria-label="Actions" placement="bottom-end">{actionItems}</Menu>}
+              {hasActions && (
+                <>
+                  <IconButton
+                    sx={{ border: 1, borderColor: 'grey.400' }}
+                    aria-label="Actions"
+                    aria-haspopup="menu"
+                    aria-expanded={Boolean(actionsAnchor)}
+                    onClick={(event) => setActionsAnchor(event.currentTarget)}
+                  >
+                    <ActionsIcon />
+                  </IconButton>
+                  <Menu
+                    open={Boolean(actionsAnchor)}
+                    anchorEl={actionsAnchor}
+                    onClose={closeMenus}
+                    anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+                    transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+                  >
+                    {actionItems}
+                  </Menu>
+                </>
+              )}
             </Stack>
           ) : views && (
             <Box sx={{ overflowX: 'auto', scrollbarWidth: 'none', '&::-webkit-scrollbar': { display: 'none' } }}>
@@ -314,12 +361,12 @@ export function DataTable<Row, Field extends string = string>({
         <>
           {(presets || toolbarEnd) && (
             <Stack
-              sx={{ flexDirection: { xs: 'column', sm: 'row' }, alignItems: { xs: 'stretch', sm: 'center' }, justifyContent: 'space-between', gap: 'md' }}
+              sx={{ flexDirection: { xs: 'column', sm: 'row' }, alignItems: { xs: 'stretch', sm: 'center' }, justifyContent: 'space-between', gap: 1.5 }}
             >
-              <Stack direction="row" spacing="sm" sx={{ alignItems: 'center', minWidth: 0, flexWrap: 'wrap' }}>
+              <Stack direction="row" spacing={1} sx={{ alignItems: 'center', minWidth: 0, flexWrap: 'wrap' }}>
                 {views}
               </Stack>
-              <Stack direction="row" spacing="sm" sx={{ alignItems: 'center', flexShrink: 0 }}>
+              <Stack direction="row" spacing={1} sx={{ alignItems: 'center', flexShrink: 0 }}>
                 {toolbarEnd}
               </Stack>
             </Stack>
@@ -327,20 +374,55 @@ export function DataTable<Row, Field extends string = string>({
 
           <Stack
             ref={setToolbar}
-            sx={(theme) => ({ flexDirection: { xs: 'column', sm: 'row' }, alignItems: { xs: 'stretch', sm: 'center' }, justifyContent: 'space-between', gap: 'sm', minHeight: theme.vars.size.row })}
+            sx={{ flexDirection: { xs: 'column', sm: 'row' }, alignItems: { xs: 'stretch', sm: 'center' }, justifyContent: 'space-between', gap: 1, minHeight: 36 }}
           >
-            <Stack direction="row" spacing="sm" sx={{ alignItems: 'center', flexWrap: 'wrap', minWidth: 0 }}>
+            <Stack direction="row" spacing={1} sx={{ alignItems: 'center', flexWrap: 'wrap', minWidth: 0 }}>
               {search}
               {groupable && <DataTableGroupMenu />}
               {hasActions && api.selectedCount > 0 && (
-                <Menu label={`Actions (${api.selectedCount})`} startIcon={<ActionsIcon />}>
-                  {actionItems}
-                </Menu>
+                <>
+                  <Button
+                    variant="outlined"
+                    startIcon={<ActionsIcon />}
+                    endIcon={<ExpandMoreIcon />}
+                    aria-haspopup="menu"
+                    aria-expanded={Boolean(actionsAnchor)}
+                    onClick={(event) => setActionsAnchor(event.currentTarget)}
+                  >
+                    {`Actions (${api.selectedCount})`}
+                  </Button>
+                  <Menu
+                    open={Boolean(actionsAnchor)}
+                    anchorEl={actionsAnchor}
+                    onClose={closeMenus}
+                    anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
+                    transformOrigin={{ vertical: 'top', horizontal: 'left' }}
+                  >
+                    {actionItems}
+                  </Menu>
+                </>
               )}
               {moreItems.some(Boolean) && (
-                <Menu aria-label="More" variant="outlined" placement="bottom-start">
-                  {moreItems}
-                </Menu>
+                <>
+                  <IconButton
+                    sx={{ border: 1, borderColor: 'grey.400' }}
+                    aria-label="More"
+                    aria-haspopup="menu"
+                    aria-expanded={Boolean(moreAnchor)}
+                    onClick={(event) => setMoreAnchor(event.currentTarget)}
+                  >
+                    <MoreIcon />
+                  </IconButton>
+                  <Menu
+                    open={Boolean(moreAnchor)}
+                    anchorEl={moreAnchor}
+                    onClose={closeMenus}
+                    anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
+                    transformOrigin={{ vertical: 'top', horizontal: 'left' }}
+                  >
+                    {moreItems}
+                  </Menu>
+                </>
               )}
             </Stack>
           </Stack>
@@ -411,7 +493,7 @@ export function DataTable<Row, Field extends string = string>({
         />
       </Card>
       {(!infiniteScroll || api.groupBy.length > 0) && !drilledIn && (
-      <Box data-table-footer="" sx={(theme) => ({ minHeight: theme.vars.size.row, display: 'flex', alignItems: 'center', justifyContent: 'flex-end' })}>
+      <Box data-table-footer="" sx={{ minHeight: 36, display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }}>
         {!infiniteScroll && (
           <DataTablePagination
             rowsPerPageOptions={compact ? [] : rowsPerPageOptions}
@@ -419,7 +501,7 @@ export function DataTable<Row, Field extends string = string>({
           />
         )}
         {infiniteScroll && (
-          <Typography sx={{ fontSize: 'md', fontWeight: 500, color: 'text.secondary', fontVariantNumeric: 'tabular-nums' }}>
+          <Typography sx={{ fontSize: 13, fontWeight: 500, color: 'text.secondary', fontVariantNumeric: 'tabular-nums' }}>
             {api.groupsTotal} groups · {api.total} records
           </Typography>
         )}

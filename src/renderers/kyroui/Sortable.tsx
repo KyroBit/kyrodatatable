@@ -40,13 +40,13 @@ export function SortableRow({ id, children, onClick }: { id: string; children: R
     >
       <Stack
         direction="row"
-        alignItems="center"
         onClick={onClick}
         sx={{
-          gap: 'sm',
-          px: 'sm',
-          py: 'md',
-          borderRadius: 'md',
+          alignItems: 'center',
+          gap: 1,
+          px: 1,
+          py: 1.5,
+          borderRadius: 1,
           cursor: onClick ? 'pointer' : undefined,
           bgcolor: isDragging ? 'grey.50' : undefined,
           boxShadow: isDragging ? 3 : undefined,

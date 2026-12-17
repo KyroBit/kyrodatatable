@@ -1,7 +1,7 @@
 import { memo, useEffect, useLayoutEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode, type RefObject, type SyntheticEvent } from 'react'
 import { measureElement, useVirtualizer, useWindowVirtualizer, type Rect, type VirtualItem, type Virtualizer } from '@tanstack/react-virtual'
 import {
-  Box, Button, Card, Checkbox, IconButton, List, ListItemButton, ListItemText, Skeleton, SvgIcon, Table, TableBody,
+  Box, Button, Card, Checkbox, IconButton, List, ListItem, ListItemButton, ListItemText, Skeleton, SvgIcon, Table, TableBody,
   TableCell, TableContainer, TableHead, TableRow, Typography, useTheme,
 } from '@kyrobit/kyroui'
 import { useDataTableContext, useDrillTrail, useSelectMode } from './context.js'
@@ -42,7 +42,7 @@ function SortArrows({ direction }: { direction: SortDirection | null }) {
     <Box
       component="span"
       className="KyroTable-sortArrows"
-      sx={{ display: 'inline-flex', flexDirection: 'column', ml: 'xs', flex: 'none' }}
+      sx={{ display: 'inline-flex', flexDirection: 'column', ml: 0.5, flex: 'none' }}
     >
       <SortChevron points="M5 9.5 L12 3.5 L19 9.5" active={direction === 'asc'} />
       <SortChevron points="M5 4.5 L12 10.5 L19 4.5" active={direction === 'desc'} />
@@ -66,9 +66,9 @@ function GroupPager({ groupId, api }: { groupId: string; api: DataTableApi<unkno
     <Box
       className="KyroTable-groupPager"
       onClick={(e: MouseEvent<HTMLElement>) => e.stopPropagation()}
-      sx={{ display: 'flex', alignItems: 'center', gap: 'xs', flex: 'none' }}
+      sx={{ display: 'flex', alignItems: 'center', gap: 0.5, flex: 'none' }}
     >
-      <Typography component="span" sx={{ fontSize: 'sm', color: 'text.secondary', fontVariantNumeric: 'tabular-nums', mr: 'xs' }}>
+      <Typography component="span" sx={{ fontSize: 12, color: 'text.secondary', fontVariantNumeric: 'tabular-nums', mr: 0.5 }}>
         {from}–{to} of {total}
       </Typography>
       <IconButton
@@ -318,7 +318,7 @@ export function DataTableBody<Row>({
     const filtered = Boolean(api.search) || countFilterValues((api.filters ?? {}) as FilterValues) > 0
     const message = api.error
       ? (errorMessage ?? (
-          <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'md', py: 'xl' }}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1.5, py: 3 }}>
             <Typography sx={{ color: 'text.secondary' }}>These records could not be loaded.</Typography>
             <Button variant="outlined" onClick={() => api.refetch()}>Try again</Button>
           </Box>
@@ -326,9 +326,9 @@ export function DataTableBody<Row>({
       : filtered ? noResultsMessage : emptyMessage
 
     return (
-      <Box className="KyroTable-empty" sx={{ flex: 1, py: 'xl' }}>
+      <Box className="KyroTable-empty" sx={{ flex: 1, py: 3 }}>
         {typeof message === 'string'
-          ? <Typography sx={{ color: 'text.secondary', textAlign: 'center', py: 'xl' }}>{message}</Typography>
+          ? <Typography sx={{ color: 'text.secondary', textAlign: 'center', py: 3 }}>{message}</Typography>
           : message}
       </Box>
     )
@@ -348,8 +348,8 @@ export function DataTableBody<Row>({
           style={{ cursor: 'pointer' }}
         >
           <TableCell className="KyroTable-groupCell" colSpan={colSpan}>
-            <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'sm', pl: item.depth * 3 }}>
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 'sm', minWidth: 0 }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1, pl: item.depth * 3 }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, minWidth: 0 }}>
                 {item.expanded
                   ? <ExpandMoreIcon fontSize="small" sx={{ color: 'text.secondary' }} />
                   : <ChevronRightIcon fontSize="small" sx={{ color: 'text.secondary' }} />}
@@ -370,15 +370,15 @@ export function DataTableBody<Row>({
                   component="span"
                   className="KyroTable-groupCount"
                   sx={{
-                    fontSize: 'sm', fontWeight: 600, lineHeight: 1,
-                    px: 'sm', py: 'xs', borderRadius: 'pill',
+                    fontSize: 12, fontWeight: 600, lineHeight: 1,
+                    px: 1, py: 0.5, borderRadius: '999px',
                     bgcolor: 'action.hover', color: 'text.secondary',
                   }}
                 >
                   {item.group.count}
                 </Box>
                 {api.groupLoading(item.id) && api.groupRows(item.id).length === 0 && (
-                  <Box component="span" sx={{ color: 'text.secondary', fontSize: 'sm' }}>loading…</Box>
+                  <Box component="span" sx={{ color: 'text.secondary', fontSize: 12 }}>loading…</Box>
                 )}
               </Box>
               {item.expanded && <GroupPager groupId={item.id} api={api as DataTableApi<unknown, string, undefined>} />}
@@ -418,9 +418,9 @@ export function DataTableBody<Row>({
       ref={containerRef}
       className={`KyroTable-root ${cards ? 'KyroTable-cards' : list ? 'KyroTable-list' : 'KyroTable-table'}`}
       data-scroll-root={pageScroll ? undefined : ""}
-      sx={(theme) => (pageScroll
+      sx={pageScroll
         ? { ...(sideways ? { overflowX: 'auto', overflowY: 'hidden' } : { overflow: 'visible' }), scrollMarginTop: stickyTop }
-        : { flex: '1 1 0', minHeight: `calc(${theme.vars.size.row} * 4)`, overflowY: 'auto', contain: 'size' })}
+        : { flex: '1 1 0', minHeight: 144, overflowY: 'auto', contain: 'size' }}
     >
       <Table
         size="small"
@@ -447,12 +447,12 @@ export function DataTableBody<Row>({
         {drilledGroup?.type === 'group' && (
           <TableHead>
             <TableRow>
-              <TableCell variant="head" colSpan={colSpan} sx={{ px: 0, py: 'sm', border: 'none' }}>
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 'sm' }}>
+              <TableCell variant="head" colSpan={colSpan} sx={{ px: 0, py: 1, border: 'none' }}>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                   <IconButton size="small" edge="start" aria-label="Back" onClick={() => setTrail(trail.slice(0, -1))}>
                     <ChevronLeftIcon />
                   </IconButton>
-                  <Typography noWrap sx={{ flex: 1, minWidth: 0, fontSize: 'h5', fontWeight: 600, color: 'text.primary', textTransform: 'none', letterSpacing: 0 }}>
+                  <Typography noWrap sx={{ flex: 1, minWidth: 0, fontSize: 17, fontWeight: 600, color: 'text.primary', textTransform: 'none', letterSpacing: 0 }}>
                     {drilledGroup.group.label}
                   </Typography>
                   {!infiniteScroll && api.groupTotal(drilledGroup.id) > api.groupPagination(drilledGroup.id).pageSize ? (
@@ -524,23 +524,33 @@ export function DataTableBody<Row>({
           {navigating ? (
             <TableRow>
               <TableCell colSpan={colSpan} sx={{ border: 'none', p: 0 }}>
-                <List variant="grouped">
+                <List
+                  sx={(theme) => ({
+                    p: 0,
+                    overflow: 'hidden',
+                    bgcolor: 'grey.50',
+                    borderRadius: 1,
+                    '& > li + li': { boxShadow: `inset 0 1px 0 ${theme.vars.palette.divider}` },
+                  })}
+                >
                   {items.map((item) => item.type === 'group' && (
-                    <ListItemButton key={item.id} onClick={() => drillInto(item.id)}>
-                      {selectable && selecting && (
-                        <Box component="span" sx={{ display: 'inline-flex' }} onClick={(e: MouseEvent<HTMLElement>) => e.stopPropagation()}>
-                          <Checkbox
-                            checked={api.groupAllSelected(item.id)}
-                            indeterminate={api.groupSomeSelected(item.id) && !api.groupAllSelected(item.id)}
-                            onChange={() => api.toggleSelectGroup(item.id)}
-                            aria-label={`Select all rows in ${item.group.label}`}
-                          />
-                        </Box>
-                      )}
-                      <ListItemText primary={item.group.label} />
-                      <Typography sx={{ color: 'text.secondary', fontVariantNumeric: 'tabular-nums' }}>{item.group.count}</Typography>
-                      <ChevronRightIcon fontSize="small" sx={{ color: 'text.disabled', flex: 'none' }} />
-                    </ListItemButton>
+                    <ListItem key={item.id} disablePadding>
+                      <ListItemButton onClick={() => drillInto(item.id)}>
+                        {selectable && selecting && (
+                          <Box component="span" sx={{ display: 'inline-flex' }} onClick={(e: MouseEvent<HTMLElement>) => e.stopPropagation()}>
+                            <Checkbox
+                              checked={api.groupAllSelected(item.id)}
+                              indeterminate={api.groupSomeSelected(item.id) && !api.groupAllSelected(item.id)}
+                              onChange={() => api.toggleSelectGroup(item.id)}
+                              aria-label={`Select all rows in ${item.group.label}`}
+                            />
+                          </Box>
+                        )}
+                        <ListItemText primary={item.group.label} />
+                        <Typography sx={{ color: 'text.secondary', fontVariantNumeric: 'tabular-nums' }}>{item.group.count}</Typography>
+                        <ChevronRightIcon fontSize="small" sx={{ color: 'text.disabled', flex: 'none' }} />
+                      </ListItemButton>
+                    </ListItem>
                   ))}
                 </List>
               </TableCell>
@@ -780,7 +790,7 @@ const DataRow = memo(function DataRow<Row>({ row, id, index, measure, child, sel
       )}
       {list ? (
         cards ? (
-          <TableCell colSpan={colSpan} sx={{ border: 'none', px: 0, py: 'xs' }}>
+          <TableCell colSpan={colSpan} sx={{ border: 'none', px: 0, py: 0.5 }}>
             <ListCard selected={marked} onOpen={clickable ? () => events.click(row, id) : undefined}>
               {renderListItem!(row)}
             </ListCard>
@@ -826,7 +836,7 @@ function ListCard({ selected, onOpen, children }: { selected: boolean; onOpen?: 
     <Card
       className={classes.filter(Boolean).join(' ')}
       sx={(theme) => ({
-        p: 'md',
+        p: 1.5,
         '&.Kyro-selected': { bgcolor: 'action.selected', boxShadow: `inset 0 0 0 2px ${theme.vars.palette.primary.main}` },
         '&.Kyro-pressed': { bgcolor: 'grey.100' },
         '&.Kyro-focusVisible': { outline: `2px solid ${theme.vars.palette.primary.main}`, outlineOffset: '2px' },
@@ -863,16 +873,16 @@ type SkeletonShape = 'table' | 'list' | 'cards'
 function SkeletonRows({ count, selectable, shape, colSpan }: { count: number; selectable: boolean; shape: SkeletonShape; colSpan: number }) {
   const api = useDataTableContext()
   const lines = (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 'sm', py: 'xs' }}>
-      <Skeleton variant="rounded" sx={{ width: '55%', height: 14, borderRadius: 'pill' }} />
-      <Skeleton variant="rounded" sx={{ width: '35%', height: 10, borderRadius: 'pill' }} />
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, py: 0.5 }}>
+      <Skeleton variant="rounded" sx={{ width: '55%', height: 14, borderRadius: '999px' }} />
+      <Skeleton variant="rounded" sx={{ width: '35%', height: 10, borderRadius: '999px' }} />
     </Box>
   )
   return Array.from({ length: count }, (_, index) => (
     <TableRow key={`skeleton-${index}`} className="KyroTable-skeletonRow">
       {shape === 'cards' ? (
-        <TableCell colSpan={colSpan} sx={{ border: 'none', px: 0, py: 'xs' }}>
-          <Card className="KyroTable-card" sx={{ p: 'md' }}>{lines}</Card>
+        <TableCell colSpan={colSpan} sx={{ border: 'none', px: 0, py: 0.5 }}>
+          <Card className="KyroTable-card" sx={{ p: 1.5 }}>{lines}</Card>
         </TableCell>
       ) : shape === 'list' ? (
         <TableCell colSpan={colSpan}>{lines}</TableCell>
@@ -883,7 +893,7 @@ function SkeletonRows({ count, selectable, shape, colSpan }: { count: number; se
             <TableCell key={col.field} align={col.align}>
               <Skeleton
                 variant="rounded"
-                sx={{ display: 'inline-block', width: '60%', maxWidth: 120, height: 12, borderRadius: 'pill' }}
+                sx={{ display: 'inline-block', width: '60%', maxWidth: 120, height: 12, borderRadius: '999px' }}
               />
             </TableCell>
           ))}

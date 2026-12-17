@@ -12,10 +12,10 @@ function SectionLabel(t0) {
   let t1;
   if ($[0] === Symbol.for("react.memo_cache_sentinel")) {
     t1 = {
-      fontSize: "md",
+      fontSize: 13,
       fontWeight: 600,
       color: "text.secondary",
-      mb: "sm"
+      mb: 1
     };
     $[0] = t1;
   } else {
@@ -42,7 +42,7 @@ function Group(t0) {
   let t1;
   if ($[0] === Symbol.for("react.memo_cache_sentinel")) {
     t1 = {
-      borderRadius: "popup",
+      borderRadius: 1.5,
       overflow: "hidden",
       bgcolor: "grey.50"
     };
@@ -74,9 +74,10 @@ function Row(t0) {
   let t1;
   if ($[0] !== onClick) {
     t1 = theme => ({
-      gap: "lg",
-      px: "lg",
-      py: "md",
+      alignItems: "center",
+      gap: 2,
+      px: 2,
+      py: 1.5,
       cursor: onClick ? "pointer" : "default",
       "& + &": {
         boxShadow: `inset 0 1px 0 ${theme.vars.palette.divider}`
@@ -103,7 +104,7 @@ function Row(t0) {
   let t3;
   if ($[3] === Symbol.for("react.memo_cache_sentinel")) {
     t3 = {
-      fontSize: "lg"
+      fontSize: 14
     };
     $[3] = t3;
   } else {
@@ -124,7 +125,7 @@ function Row(t0) {
   if ($[6] !== description) {
     t5 = description && /*#__PURE__*/_jsx(Typography, {
       sx: {
-        fontSize: "md",
+        fontSize: 13,
         color: "text.secondary"
       },
       children: description
@@ -150,7 +151,6 @@ function Row(t0) {
   if ($[11] !== control || $[12] !== onClick || $[13] !== t1 || $[14] !== t6) {
     t7 = /*#__PURE__*/_jsxs(Stack, {
       direction: "row",
-      alignItems: "center",
       onClick: onClick,
       sx: t1,
       children: [t6, control]
@@ -218,7 +218,7 @@ export function DataTableSettingsDialog(t0) {
   if ($[6] !== onManageViews) {
     t4 = onManageViews && /*#__PURE__*/_jsxs(Box, {
       sx: {
-        mt: "xl"
+        mt: 3
       },
       children: [/*#__PURE__*/_jsx(SectionLabel, {
         children: "Views"

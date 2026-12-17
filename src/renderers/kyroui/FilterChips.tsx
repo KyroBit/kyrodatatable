@@ -38,7 +38,7 @@ export function DataTableFilterChips({ filterColumns }: DataTableFilterChipsProp
 
   if (chips.length === 0) return null
   return (
-    <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 'sm' }}>
+    <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
       {chips.map((chip) => <Chip key={chip.key} label={chip.label} onDelete={chip.remove} />)}
     </Stack>
   )

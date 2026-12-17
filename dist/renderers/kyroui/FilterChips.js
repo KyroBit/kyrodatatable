@@ -92,7 +92,7 @@ export function DataTableFilterChips(t0) {
       if ($[15] === Symbol.for("react.memo_cache_sentinel")) {
         t6 = {
           flexWrap: "wrap",
-          gap: "sm"
+          gap: 1
         };
         $[15] = t6;
       } else {

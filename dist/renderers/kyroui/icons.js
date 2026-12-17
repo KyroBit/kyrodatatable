@@ -201,6 +201,24 @@ export const ExpandMoreIcon = make('KyroExpandMoreIcon', '0 0 24 24', /*#__PURE_
   d: "M6 9L12 15L18 9",
   ...stroke
 }));
+export const MoreIcon = make('KyroMoreIcon', '0 0 24 24', /*#__PURE__*/_jsxs(_Fragment, {
+  children: [/*#__PURE__*/_jsx("circle", {
+    cx: "12",
+    cy: "12",
+    r: "1",
+    ...stroke
+  }), /*#__PURE__*/_jsx("circle", {
+    cx: "19",
+    cy: "12",
+    r: "1",
+    ...stroke
+  }), /*#__PURE__*/_jsx("circle", {
+    cx: "5",
+    cy: "12",
+    r: "1",
+    ...stroke
+  })]
+}));
 export const CloseIcon = make('KyroCloseIcon', '0 0 24 24', /*#__PURE__*/_jsx("path", {
   d: "M6 6L18 18M18 6L6 18",
   ...stroke

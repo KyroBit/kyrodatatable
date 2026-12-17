@@ -11,7 +11,7 @@ import { DataTableFilterButton } from './FilterButton.js';
 import { DataTableGroupMenu, DataTableGroupPopover } from './GroupMenu.js';
 import { DataTableSettingsDialog } from './SettingsDialog.js';
 import { ConfirmDialog } from './ConfirmDialog.js';
-import { ActionsIcon, CloseIcon, ExportIcon, GroupIcon, ImportIcon, SettingIcon } from './icons.js';
+import { ActionsIcon, CloseIcon, ExpandMoreIcon, ExportIcon, GroupIcon, ImportIcon, MoreIcon, SettingIcon } from './icons.js';
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 /**
  * The full list-page assembly: views pills + manage, create, search with the
@@ -20,7 +20,7 @@ import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-run
  * a custom layout compose the exported pieces yourself.
  */
 export function DataTable(t0) {
-  const $ = _c(161);
+  const $ = _c(164);
   const {
     api,
     presets,
@@ -68,6 +68,8 @@ export function DataTable(t0) {
   const [selectedPresetId, setSelectedPresetId] = useState(null);
   const [manageOpen, setManageOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [moreAnchor, setMoreAnchor] = useState(null);
+  const [actionsAnchor, setActionsAnchor] = useState(null);
   const [pendingAction, setPendingAction] = useState(null);
   const [toolbar, setToolbar] = useState(null);
   const [compact, setCompact] = useState(false);
@@ -241,23 +243,36 @@ export function DataTable(t0) {
   }
   const executeAction = t13;
   let t14;
-  if ($[31] !== executeAction) {
-    t14 = action_0 => {
+  if ($[31] === Symbol.for("react.memo_cache_sentinel")) {
+    t14 = () => {
+      setMoreAnchor(null);
+      setActionsAnchor(null);
+    };
+    $[31] = t14;
+  } else {
+    t14 = $[31];
+  }
+  const closeMenus = t14;
+  let t15;
+  if ($[32] !== executeAction) {
+    t15 = action_0 => {
+      closeMenus();
       if (action_0.confirmationMessage) {
         setPendingAction(action_0);
         return;
       }
       executeAction(action_0);
     };
-    $[31] = executeAction;
-    $[32] = t14;
+    $[32] = executeAction;
+    $[33] = t15;
   } else {
-    t14 = $[32];
+    t15 = $[33];
   }
-  const runAction = t14;
-  let t15;
-  if ($[33] !== api.filters || $[34] !== api.groupBy || $[35] !== api.search || $[36] !== api.selection || $[37] !== api.sort || $[38] !== onExport) {
-    t15 = format => {
+  const runAction = t15;
+  let t16;
+  if ($[34] !== api.filters || $[35] !== api.groupBy || $[36] !== api.search || $[37] !== api.selection || $[38] !== api.sort || $[39] !== onExport) {
+    t16 = format => {
+      closeMenus();
       onExport?.({
         format,
         search: api.search,
@@ -267,35 +282,35 @@ export function DataTable(t0) {
         selection: api.selection
       });
     };
-    $[33] = api.filters;
-    $[34] = api.groupBy;
-    $[35] = api.search;
-    $[36] = api.selection;
-    $[37] = api.sort;
-    $[38] = onExport;
-    $[39] = t15;
+    $[34] = api.filters;
+    $[35] = api.groupBy;
+    $[36] = api.search;
+    $[37] = api.selection;
+    $[38] = api.sort;
+    $[39] = onExport;
+    $[40] = t16;
   } else {
-    t15 = $[39];
+    t16 = $[40];
   }
-  const runExport = t15;
+  const runExport = t16;
   const groupable = Boolean(api.groupByColumns && api.groupByColumns.length > 0);
   const hasActions = Boolean(actions && actions.length > 0);
   const selecting = compact && selectModeOn;
   const listed = renderListItem !== undefined && (variant === "list" || compact);
-  let t16;
-  if ($[40] !== api.groupBy || $[41] !== drill || $[42] !== listed) {
-    t16 = listed && drill[0].key === api.groupBy.join("|") && drill[0].ids.length > 0;
-    $[40] = api.groupBy;
-    $[41] = drill;
-    $[42] = listed;
-    $[43] = t16;
-  } else {
-    t16 = $[43];
-  }
-  const drilledIn = t16;
   let t17;
-  if ($[44] !== pickPreset || $[45] !== presets || $[46] !== shownPresetId) {
-    t17 = presets && presets.all.length > 0 && /*#__PURE__*/_jsxs(ToggleButtonGroup, {
+  if ($[41] !== api.groupBy || $[42] !== drill || $[43] !== listed) {
+    t17 = listed && drill[0].key === api.groupBy.join("|") && drill[0].ids.length > 0;
+    $[41] = api.groupBy;
+    $[42] = drill;
+    $[43] = listed;
+    $[44] = t17;
+  } else {
+    t17 = $[44];
+  }
+  const drilledIn = t17;
+  let t18;
+  if ($[45] !== pickPreset || $[46] !== presets || $[47] !== shownPresetId) {
+    t18 = presets && presets.all.length > 0 && /*#__PURE__*/_jsxs(ToggleButtonGroup, {
       exclusive: true,
       value: shownPresetId,
       onChange: (_, nextId) => {
@@ -317,64 +332,67 @@ export function DataTable(t0) {
         children: "All"
       }), presets.all.map(_temp)]
     });
-    $[44] = pickPreset;
-    $[45] = presets;
-    $[46] = shownPresetId;
-    $[47] = t17;
+    $[45] = pickPreset;
+    $[46] = presets;
+    $[47] = shownPresetId;
+    $[48] = t18;
   } else {
-    t17 = $[47];
+    t18 = $[48];
   }
-  const views = t17;
-  const t18 = compact ? "100%" : searchWidth;
-  let t19;
-  if ($[48] !== applyFilters || $[49] !== filterColumns || $[50] !== filterRenderers || $[51] !== presets) {
-    t19 = filterColumns && /*#__PURE__*/_jsx(DataTableFilterButton, {
+  const views = t18;
+  const t19 = compact ? "100%" : searchWidth;
+  let t20;
+  if ($[49] !== applyFilters || $[50] !== filterColumns || $[51] !== filterRenderers || $[52] !== presets) {
+    t20 = filterColumns && /*#__PURE__*/_jsx(DataTableFilterButton, {
       filterColumns: filterColumns,
       presets: presets,
       filterRenderers: filterRenderers,
       onApply: applyFilters
     });
-    $[48] = applyFilters;
-    $[49] = filterColumns;
-    $[50] = filterRenderers;
-    $[51] = presets;
-    $[52] = t19;
+    $[49] = applyFilters;
+    $[50] = filterColumns;
+    $[51] = filterRenderers;
+    $[52] = presets;
+    $[53] = t20;
   } else {
-    t19 = $[52];
+    t20 = $[53];
   }
-  let t20;
-  if ($[53] !== searchPlaceholder || $[54] !== t18 || $[55] !== t19) {
-    t20 = /*#__PURE__*/_jsx(DataTableSearchField, {
+  let t21;
+  if ($[54] !== searchPlaceholder || $[55] !== t19 || $[56] !== t20) {
+    t21 = /*#__PURE__*/_jsx(DataTableSearchField, {
       placeholder: searchPlaceholder,
-      width: t18,
+      width: t19,
       alwaysOpen: true,
-      endAdornment: t19
+      endAdornment: t20
     });
-    $[53] = searchPlaceholder;
-    $[54] = t18;
+    $[54] = searchPlaceholder;
     $[55] = t19;
     $[56] = t20;
+    $[57] = t21;
   } else {
-    t20 = $[56];
+    t21 = $[57];
   }
-  const search = t20;
-  let t21;
-  if ($[57] !== actions || $[58] !== runAction) {
-    t21 = actions?.map(action_1 => /*#__PURE__*/_jsx(MenuItem, {
+  const search = t21;
+  let t22;
+  if ($[58] !== actions || $[59] !== runAction) {
+    t22 = actions?.map(action_1 => /*#__PURE__*/_jsx(MenuItem, {
       onClick: () => runAction(action_1),
       children: action_1.label
     }, action_1.label));
-    $[57] = actions;
-    $[58] = runAction;
-    $[59] = t21;
+    $[58] = actions;
+    $[59] = runAction;
+    $[60] = t22;
   } else {
-    t21 = $[59];
+    t22 = $[60];
   }
-  const actionItems = t21;
-  let t22;
-  if ($[60] !== importTooltip || $[61] !== onImport) {
-    t22 = onImport && /*#__PURE__*/_jsxs(MenuItem, {
-      onClick: onImport,
+  const actionItems = t22;
+  let t23;
+  if ($[61] !== importTooltip || $[62] !== onImport) {
+    t23 = onImport && /*#__PURE__*/_jsxs(MenuItem, {
+      onClick: () => {
+        closeMenus();
+        onImport();
+      },
       children: [/*#__PURE__*/_jsx(ListItemIcon, {
         children: /*#__PURE__*/_jsx(ImportIcon, {})
       }), /*#__PURE__*/_jsx(ListItemText, {
@@ -382,15 +400,15 @@ export function DataTable(t0) {
         secondary: importTooltip
       })]
     }, "import");
-    $[60] = importTooltip;
-    $[61] = onImport;
-    $[62] = t22;
+    $[61] = importTooltip;
+    $[62] = onImport;
+    $[63] = t23;
   } else {
-    t22 = $[62];
+    t23 = $[63];
   }
-  let t23;
-  if ($[63] !== exportFormats || $[64] !== onExport || $[65] !== runExport) {
-    t23 = onExport && exportFormats.length > 1 && /*#__PURE__*/_jsx(Submenu, {
+  let t24;
+  if ($[64] !== exportFormats || $[65] !== onExport || $[66] !== runExport) {
+    t24 = onExport && exportFormats.length > 1 && /*#__PURE__*/_jsx(Submenu, {
       label: "Export",
       icon: /*#__PURE__*/_jsx(ExportIcon, {}),
       children: exportFormats.map(format_0 => /*#__PURE__*/_jsx(MenuItem, {
@@ -398,16 +416,16 @@ export function DataTable(t0) {
         children: format_0.label
       }, format_0.id))
     }, "export");
-    $[63] = exportFormats;
-    $[64] = onExport;
-    $[65] = runExport;
-    $[66] = t23;
+    $[64] = exportFormats;
+    $[65] = onExport;
+    $[66] = runExport;
+    $[67] = t24;
   } else {
-    t23 = $[66];
+    t24 = $[67];
   }
-  let t24;
-  if ($[67] !== exportFormats || $[68] !== exportTooltip || $[69] !== onExport || $[70] !== runExport) {
-    t24 = onExport && exportFormats.length === 1 && /*#__PURE__*/_jsxs(MenuItem, {
+  let t25;
+  if ($[68] !== exportFormats || $[69] !== exportTooltip || $[70] !== onExport || $[71] !== runExport) {
+    t25 = onExport && exportFormats.length === 1 && /*#__PURE__*/_jsxs(MenuItem, {
       onClick: () => runExport(exportFormats[0].id),
       children: [/*#__PURE__*/_jsx(ListItemIcon, {
         children: /*#__PURE__*/_jsx(ExportIcon, {})
@@ -416,68 +434,74 @@ export function DataTable(t0) {
         secondary: exportTooltip
       })]
     }, "export");
-    $[67] = exportFormats;
-    $[68] = exportTooltip;
-    $[69] = onExport;
-    $[70] = runExport;
-    $[71] = t24;
+    $[68] = exportFormats;
+    $[69] = exportTooltip;
+    $[70] = onExport;
+    $[71] = runExport;
+    $[72] = t25;
   } else {
-    t24 = $[71];
+    t25 = $[72];
   }
-  let t25;
-  if ($[72] !== listed || $[73] !== settings) {
-    t25 = settings && !listed && /*#__PURE__*/_jsxs(MenuItem, {
-      onClick: () => setSettingsOpen(true),
+  let t26;
+  if ($[73] !== listed || $[74] !== settings) {
+    t26 = settings && !listed && /*#__PURE__*/_jsxs(MenuItem, {
+      onClick: () => {
+        closeMenus();
+        setSettingsOpen(true);
+      },
       children: [/*#__PURE__*/_jsx(ListItemIcon, {
         children: /*#__PURE__*/_jsx(SettingIcon, {})
       }), /*#__PURE__*/_jsx(ListItemText, {
         primary: "Settings"
       })]
     }, "settings");
-    $[72] = listed;
-    $[73] = settings;
-    $[74] = t25;
+    $[73] = listed;
+    $[74] = settings;
+    $[75] = t26;
   } else {
-    t25 = $[74];
+    t26 = $[75];
   }
-  let t26;
-  if ($[75] !== filterColumns || $[76] !== listed || $[77] !== presets || $[78] !== settings) {
-    t26 = settings && listed && presets && filterColumns && /*#__PURE__*/_jsxs(MenuItem, {
-      onClick: () => setManageOpen(true),
+  let t27;
+  if ($[76] !== filterColumns || $[77] !== listed || $[78] !== presets || $[79] !== settings) {
+    t27 = settings && listed && presets && filterColumns && /*#__PURE__*/_jsxs(MenuItem, {
+      onClick: () => {
+        closeMenus();
+        setManageOpen(true);
+      },
       children: [/*#__PURE__*/_jsx(ListItemIcon, {
         children: /*#__PURE__*/_jsx(SettingIcon, {})
       }), /*#__PURE__*/_jsx(ListItemText, {
         primary: "Manage views"
       })]
     }, "views");
-    $[75] = filterColumns;
-    $[76] = listed;
-    $[77] = presets;
-    $[78] = settings;
-    $[79] = t26;
+    $[76] = filterColumns;
+    $[77] = listed;
+    $[78] = presets;
+    $[79] = settings;
+    $[80] = t27;
   } else {
-    t26 = $[79];
+    t27 = $[80];
   }
-  let t27;
-  if ($[80] !== t22 || $[81] !== t23 || $[82] !== t24 || $[83] !== t25 || $[84] !== t26) {
-    t27 = [t22, t23, t24, t25, t26];
-    $[80] = t22;
+  let t28;
+  if ($[81] !== t23 || $[82] !== t24 || $[83] !== t25 || $[84] !== t26 || $[85] !== t27) {
+    t28 = [t23, t24, t25, t26, t27];
     $[81] = t23;
     $[82] = t24;
     $[83] = t25;
     $[84] = t26;
     $[85] = t27;
+    $[86] = t28;
   } else {
-    t27 = $[85];
+    t28 = $[86];
   }
-  const moreItems = t27;
-  let t28;
-  if ($[86] !== actionItems || $[87] !== api || $[88] !== compact || $[89] !== groupPanel || $[90] !== groupable || $[91] !== hasActions || $[92] !== moreItems || $[93] !== presets || $[94] !== search || $[95] !== selecting || $[96] !== toolbarEnd || $[97] !== views) {
-    t28 = compact ? /*#__PURE__*/_jsxs(_Fragment, {
+  const moreItems = t28;
+  let t29;
+  if ($[87] !== actionItems || $[88] !== actionsAnchor || $[89] !== api || $[90] !== compact || $[91] !== groupPanel || $[92] !== groupable || $[93] !== hasActions || $[94] !== moreAnchor || $[95] !== moreItems || $[96] !== presets || $[97] !== search || $[98] !== selecting || $[99] !== toolbarEnd || $[100] !== views) {
+    t29 = compact ? /*#__PURE__*/_jsxs(_Fragment, {
       children: [/*#__PURE__*/_jsxs(Stack, {
         ref: setToolbar,
         direction: "row",
-        spacing: "sm",
+        spacing: 1,
         sx: {
           alignItems: "center"
         },
@@ -501,16 +525,39 @@ export function DataTable(t0) {
             onClick: event => groupPanel.open(event.currentTarget),
             children: /*#__PURE__*/_jsx(GroupIcon, {})
           })
-        }), !selecting && moreItems.some(Boolean) && /*#__PURE__*/_jsx(Menu, {
-          "aria-label": "More",
-          variant: "outlined",
-          placement: "bottom-end",
-          children: moreItems
+        }), !selecting && moreItems.some(Boolean) && /*#__PURE__*/_jsxs(_Fragment, {
+          children: [/*#__PURE__*/_jsx(IconButton, {
+            sx: {
+              border: 1,
+              borderColor: "grey.400"
+            },
+            "aria-label": "More",
+            "aria-haspopup": "menu",
+            "aria-expanded": Boolean(moreAnchor),
+            onClick: event_0 => setMoreAnchor(event_0.currentTarget),
+            children: /*#__PURE__*/_jsx(MoreIcon, {})
+          }), /*#__PURE__*/_jsx(Menu, {
+            open: Boolean(moreAnchor),
+            anchorEl: moreAnchor,
+            onClose: closeMenus,
+            anchorOrigin: {
+              vertical: "bottom",
+              horizontal: "right"
+            },
+            transformOrigin: {
+              vertical: "top",
+              horizontal: "right"
+            },
+            children: moreItems
+          })]
         })]
       }), selecting ? /*#__PURE__*/_jsxs(Stack, {
         direction: "row",
-        spacing: "sm",
-        sx: _temp2,
+        spacing: 1,
+        sx: {
+          alignItems: "center",
+          minHeight: 36
+        },
         children: [/*#__PURE__*/_jsx(IconButton, {
           "aria-label": "Clear selection",
           onClick: () => {
@@ -530,10 +577,31 @@ export function DataTable(t0) {
           variant: "text",
           onClick: () => api.toggleSelectAll(),
           children: api.allSelected ? "Deselect all" : "Select all"
-        }), hasActions && /*#__PURE__*/_jsx(Menu, {
-          "aria-label": "Actions",
-          placement: "bottom-end",
-          children: actionItems
+        }), hasActions && /*#__PURE__*/_jsxs(_Fragment, {
+          children: [/*#__PURE__*/_jsx(IconButton, {
+            sx: {
+              border: 1,
+              borderColor: "grey.400"
+            },
+            "aria-label": "Actions",
+            "aria-haspopup": "menu",
+            "aria-expanded": Boolean(actionsAnchor),
+            onClick: event_1 => setActionsAnchor(event_1.currentTarget),
+            children: /*#__PURE__*/_jsx(ActionsIcon, {})
+          }), /*#__PURE__*/_jsx(Menu, {
+            open: Boolean(actionsAnchor),
+            anchorEl: actionsAnchor,
+            onClose: closeMenus,
+            anchorOrigin: {
+              vertical: "bottom",
+              horizontal: "right"
+            },
+            transformOrigin: {
+              vertical: "top",
+              horizontal: "right"
+            },
+            children: actionItems
+          })]
         })]
       }) : views && /*#__PURE__*/_jsx(Box, {
         sx: {
@@ -562,11 +630,11 @@ export function DataTable(t0) {
             sm: "center"
           },
           justifyContent: "space-between",
-          gap: "md"
+          gap: 1.5
         },
         children: [/*#__PURE__*/_jsx(Stack, {
           direction: "row",
-          spacing: "sm",
+          spacing: 1,
           sx: {
             alignItems: "center",
             minWidth: 0,
@@ -575,7 +643,7 @@ export function DataTable(t0) {
           children: views
         }), /*#__PURE__*/_jsx(Stack, {
           direction: "row",
-          spacing: "sm",
+          spacing: 1,
           sx: {
             alignItems: "center",
             flexShrink: 0
@@ -584,58 +652,111 @@ export function DataTable(t0) {
         })]
       }), /*#__PURE__*/_jsx(Stack, {
         ref: setToolbar,
-        sx: _temp3,
+        sx: {
+          flexDirection: {
+            xs: "column",
+            sm: "row"
+          },
+          alignItems: {
+            xs: "stretch",
+            sm: "center"
+          },
+          justifyContent: "space-between",
+          gap: 1,
+          minHeight: 36
+        },
         children: /*#__PURE__*/_jsxs(Stack, {
           direction: "row",
-          spacing: "sm",
+          spacing: 1,
           sx: {
             alignItems: "center",
             flexWrap: "wrap",
             minWidth: 0
           },
-          children: [search, groupable && /*#__PURE__*/_jsx(DataTableGroupMenu, {}), hasActions && api.selectedCount > 0 && /*#__PURE__*/_jsx(Menu, {
-            label: `Actions (${api.selectedCount})`,
-            startIcon: /*#__PURE__*/_jsx(ActionsIcon, {}),
-            children: actionItems
-          }), moreItems.some(Boolean) && /*#__PURE__*/_jsx(Menu, {
-            "aria-label": "More",
-            variant: "outlined",
-            placement: "bottom-start",
-            children: moreItems
+          children: [search, groupable && /*#__PURE__*/_jsx(DataTableGroupMenu, {}), hasActions && api.selectedCount > 0 && /*#__PURE__*/_jsxs(_Fragment, {
+            children: [/*#__PURE__*/_jsx(Button, {
+              variant: "outlined",
+              startIcon: /*#__PURE__*/_jsx(ActionsIcon, {}),
+              endIcon: /*#__PURE__*/_jsx(ExpandMoreIcon, {}),
+              "aria-haspopup": "menu",
+              "aria-expanded": Boolean(actionsAnchor),
+              onClick: event_2 => setActionsAnchor(event_2.currentTarget),
+              children: `Actions (${api.selectedCount})`
+            }), /*#__PURE__*/_jsx(Menu, {
+              open: Boolean(actionsAnchor),
+              anchorEl: actionsAnchor,
+              onClose: closeMenus,
+              anchorOrigin: {
+                vertical: "bottom",
+                horizontal: "left"
+              },
+              transformOrigin: {
+                vertical: "top",
+                horizontal: "left"
+              },
+              children: actionItems
+            })]
+          }), moreItems.some(Boolean) && /*#__PURE__*/_jsxs(_Fragment, {
+            children: [/*#__PURE__*/_jsx(IconButton, {
+              sx: {
+                border: 1,
+                borderColor: "grey.400"
+              },
+              "aria-label": "More",
+              "aria-haspopup": "menu",
+              "aria-expanded": Boolean(moreAnchor),
+              onClick: event_3 => setMoreAnchor(event_3.currentTarget),
+              children: /*#__PURE__*/_jsx(MoreIcon, {})
+            }), /*#__PURE__*/_jsx(Menu, {
+              open: Boolean(moreAnchor),
+              anchorEl: moreAnchor,
+              onClose: closeMenus,
+              anchorOrigin: {
+                vertical: "bottom",
+                horizontal: "left"
+              },
+              transformOrigin: {
+                vertical: "top",
+                horizontal: "left"
+              },
+              children: moreItems
+            })]
           })]
         })
       })]
     });
-    $[86] = actionItems;
-    $[87] = api;
-    $[88] = compact;
-    $[89] = groupPanel;
-    $[90] = groupable;
-    $[91] = hasActions;
-    $[92] = moreItems;
-    $[93] = presets;
-    $[94] = search;
-    $[95] = selecting;
-    $[96] = toolbarEnd;
-    $[97] = views;
-    $[98] = t28;
-  } else {
-    t28 = $[98];
-  }
-  let t29;
-  if ($[99] !== groupPanel || $[100] !== groupable) {
-    t29 = groupable && /*#__PURE__*/_jsx(DataTableGroupPopover, {
-      panel: groupPanel
-    });
-    $[99] = groupPanel;
-    $[100] = groupable;
+    $[87] = actionItems;
+    $[88] = actionsAnchor;
+    $[89] = api;
+    $[90] = compact;
+    $[91] = groupPanel;
+    $[92] = groupable;
+    $[93] = hasActions;
+    $[94] = moreAnchor;
+    $[95] = moreItems;
+    $[96] = presets;
+    $[97] = search;
+    $[98] = selecting;
+    $[99] = toolbarEnd;
+    $[100] = views;
     $[101] = t29;
   } else {
     t29 = $[101];
   }
   let t30;
-  if ($[102] !== api.selectedCount || $[103] !== executeAction || $[104] !== pendingAction) {
-    t30 = pendingAction && /*#__PURE__*/_jsx(ConfirmDialog, {
+  if ($[102] !== groupPanel || $[103] !== groupable) {
+    t30 = groupable && /*#__PURE__*/_jsx(DataTableGroupPopover, {
+      panel: groupPanel
+    });
+    $[102] = groupPanel;
+    $[103] = groupable;
+    $[104] = t30;
+  } else {
+    t30 = $[104];
+  }
+  let t31;
+  if ($[105] !== api.selectedCount || $[106] !== executeAction || $[107] !== pendingAction) {
+    t31 = pendingAction && /*#__PURE__*/_jsx(ConfirmDialog, {
       open: true,
       title: pendingAction.confirmationMessage(api.selectedCount),
       description: pendingAction.confirmationDescription?.(api.selectedCount),
@@ -648,31 +769,31 @@ export function DataTable(t0) {
         executeAction(action_2);
       }
     });
-    $[102] = api.selectedCount;
-    $[103] = executeAction;
-    $[104] = pendingAction;
-    $[105] = t30;
+    $[105] = api.selectedCount;
+    $[106] = executeAction;
+    $[107] = pendingAction;
+    $[108] = t31;
   } else {
-    t30 = $[105];
+    t31 = $[108];
   }
-  let t31;
-  if ($[106] !== filterColumns || $[107] !== manageOpen || $[108] !== presets) {
-    t31 = presets && filterColumns && /*#__PURE__*/_jsx(ManageViewsDialog, {
+  let t32;
+  if ($[109] !== filterColumns || $[110] !== manageOpen || $[111] !== presets) {
+    t32 = presets && filterColumns && /*#__PURE__*/_jsx(ManageViewsDialog, {
       open: manageOpen,
       onClose: () => setManageOpen(false),
       presets: presets,
       filterColumns: filterColumns
     });
-    $[106] = filterColumns;
-    $[107] = manageOpen;
-    $[108] = presets;
-    $[109] = t31;
+    $[109] = filterColumns;
+    $[110] = manageOpen;
+    $[111] = presets;
+    $[112] = t32;
   } else {
-    t31 = $[109];
+    t32 = $[112];
   }
-  let t32;
-  if ($[110] !== filterColumns || $[111] !== presets || $[112] !== settings || $[113] !== settingsOpen) {
-    t32 = settings && /*#__PURE__*/_jsx(DataTableSettingsDialog, {
+  let t33;
+  if ($[113] !== filterColumns || $[114] !== presets || $[115] !== settings || $[116] !== settingsOpen) {
+    t33 = settings && /*#__PURE__*/_jsx(DataTableSettingsDialog, {
       open: settingsOpen,
       onClose: () => setSettingsOpen(false),
       onManageViews: presets && filterColumns ? () => {
@@ -680,43 +801,43 @@ export function DataTable(t0) {
         setManageOpen(true);
       } : undefined
     });
-    $[110] = filterColumns;
-    $[111] = presets;
-    $[112] = settings;
-    $[113] = settingsOpen;
-    $[114] = t32;
+    $[113] = filterColumns;
+    $[114] = presets;
+    $[115] = settings;
+    $[116] = settingsOpen;
+    $[117] = t33;
   } else {
-    t32 = $[114];
+    t33 = $[117];
   }
-  let t33;
-  if ($[115] !== compact) {
-    t33 = compact && {
+  let t34;
+  if ($[118] !== compact) {
+    t34 = compact && {
       overflow: "clip",
       flex: "none"
     };
-    $[115] = compact;
-    $[116] = t33;
+    $[118] = compact;
+    $[119] = t34;
   } else {
-    t33 = $[116];
+    t34 = $[119];
   }
-  let t34;
-  if ($[117] !== compact || $[118] !== renderListItem) {
-    t34 = compact && renderListItem && {
+  let t35;
+  if ($[120] !== compact || $[121] !== renderListItem) {
+    t35 = compact && renderListItem && {
       overflow: "visible",
       border: "none",
       borderRadius: 0,
       bgcolor: "transparent",
       boxShadow: "none"
     };
-    $[117] = compact;
-    $[118] = renderListItem;
-    $[119] = t34;
+    $[120] = compact;
+    $[121] = renderListItem;
+    $[122] = t35;
   } else {
-    t34 = $[119];
+    t35 = $[122];
   }
-  let t35;
-  if ($[120] !== t33 || $[121] !== t34) {
-    t35 = {
+  let t36;
+  if ($[123] !== t34 || $[124] !== t35) {
+    t36 = {
       p: 0,
       overflow: "hidden",
       display: "flex",
@@ -724,18 +845,18 @@ export function DataTable(t0) {
       flex: "1 1 auto",
       minHeight: 0,
       position: "relative",
-      ...t33,
-      ...t34
+      ...t34,
+      ...t35
     };
-    $[120] = t33;
-    $[121] = t34;
-    $[122] = t35;
+    $[123] = t34;
+    $[124] = t35;
+    $[125] = t36;
   } else {
-    t35 = $[122];
+    t36 = $[125];
   }
-  let t36;
-  if ($[123] !== compact || $[124] !== emptyMessage || $[125] !== errorMessage || $[126] !== infiniteScroll || $[127] !== listVariant || $[128] !== noResultsMessage || $[129] !== onRowClick || $[130] !== onRowIntent || $[131] !== renderListItem || $[132] !== restoreScroll || $[133] !== rowClass || $[134] !== stickyHeader || $[135] !== variant || $[136] !== withSelection) {
-    t36 = /*#__PURE__*/_jsx(DataTableBody, {
+  let t37;
+  if ($[126] !== compact || $[127] !== emptyMessage || $[128] !== errorMessage || $[129] !== infiniteScroll || $[130] !== listVariant || $[131] !== noResultsMessage || $[132] !== onRowClick || $[133] !== onRowIntent || $[134] !== renderListItem || $[135] !== restoreScroll || $[136] !== rowClass || $[137] !== stickyHeader || $[138] !== variant || $[139] !== withSelection) {
+    t37 = /*#__PURE__*/_jsx(DataTableBody, {
       selectable: withSelection,
       emptyMessage: emptyMessage,
       noResultsMessage: noResultsMessage,
@@ -751,47 +872,52 @@ export function DataTable(t0) {
       variant: variant,
       pageScroll: compact
     });
-    $[123] = compact;
-    $[124] = emptyMessage;
-    $[125] = errorMessage;
-    $[126] = infiniteScroll;
-    $[127] = listVariant;
-    $[128] = noResultsMessage;
-    $[129] = onRowClick;
-    $[130] = onRowIntent;
-    $[131] = renderListItem;
-    $[132] = restoreScroll;
-    $[133] = rowClass;
-    $[134] = stickyHeader;
-    $[135] = variant;
-    $[136] = withSelection;
-    $[137] = t36;
-  } else {
-    t36 = $[137];
-  }
-  let t37;
-  if ($[138] !== t35 || $[139] !== t36) {
-    t37 = /*#__PURE__*/_jsx(Card, {
-      sx: t35,
-      children: t36
-    });
-    $[138] = t35;
-    $[139] = t36;
+    $[126] = compact;
+    $[127] = emptyMessage;
+    $[128] = errorMessage;
+    $[129] = infiniteScroll;
+    $[130] = listVariant;
+    $[131] = noResultsMessage;
+    $[132] = onRowClick;
+    $[133] = onRowIntent;
+    $[134] = renderListItem;
+    $[135] = restoreScroll;
+    $[136] = rowClass;
+    $[137] = stickyHeader;
+    $[138] = variant;
+    $[139] = withSelection;
     $[140] = t37;
   } else {
     t37 = $[140];
   }
   let t38;
-  if ($[141] !== api.groupBy.length || $[142] !== api.groupsTotal || $[143] !== api.total || $[144] !== compact || $[145] !== drilledIn || $[146] !== groupsPerPageOptions || $[147] !== infiniteScroll || $[148] !== rowsPerPageOptions) {
-    t38 = (!infiniteScroll || api.groupBy.length > 0) && !drilledIn && /*#__PURE__*/_jsxs(Box, {
+  if ($[141] !== t36 || $[142] !== t37) {
+    t38 = /*#__PURE__*/_jsx(Card, {
+      sx: t36,
+      children: t37
+    });
+    $[141] = t36;
+    $[142] = t37;
+    $[143] = t38;
+  } else {
+    t38 = $[143];
+  }
+  let t39;
+  if ($[144] !== api.groupBy.length || $[145] !== api.groupsTotal || $[146] !== api.total || $[147] !== compact || $[148] !== drilledIn || $[149] !== groupsPerPageOptions || $[150] !== infiniteScroll || $[151] !== rowsPerPageOptions) {
+    t39 = (!infiniteScroll || api.groupBy.length > 0) && !drilledIn && /*#__PURE__*/_jsxs(Box, {
       "data-table-footer": "",
-      sx: _temp4,
+      sx: {
+        minHeight: 36,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "flex-end"
+      },
       children: [!infiniteScroll && /*#__PURE__*/_jsx(DataTablePagination, {
         rowsPerPageOptions: compact ? [] : rowsPerPageOptions,
         groupsPerPageOptions: compact ? [] : groupsPerPageOptions
       }), infiniteScroll && /*#__PURE__*/_jsxs(Typography, {
         sx: {
-          fontSize: "md",
+          fontSize: 13,
           fontWeight: 500,
           color: "text.secondary",
           fontVariantNumeric: "tabular-nums"
@@ -799,70 +925,41 @@ export function DataTable(t0) {
         children: [api.groupsTotal, " groups \xB7 ", api.total, " records"]
       })]
     });
-    $[141] = api.groupBy.length;
-    $[142] = api.groupsTotal;
-    $[143] = api.total;
-    $[144] = compact;
-    $[145] = drilledIn;
-    $[146] = groupsPerPageOptions;
-    $[147] = infiniteScroll;
-    $[148] = rowsPerPageOptions;
-    $[149] = t38;
+    $[144] = api.groupBy.length;
+    $[145] = api.groupsTotal;
+    $[146] = api.total;
+    $[147] = compact;
+    $[148] = drilledIn;
+    $[149] = groupsPerPageOptions;
+    $[150] = infiniteScroll;
+    $[151] = rowsPerPageOptions;
+    $[152] = t39;
   } else {
-    t38 = $[149];
+    t39 = $[152];
   }
-  let t39;
-  if ($[150] !== api || $[151] !== drill || $[152] !== selectMode || $[153] !== t28 || $[154] !== t29 || $[155] !== t30 || $[156] !== t31 || $[157] !== t32 || $[158] !== t37 || $[159] !== t38) {
-    t39 = /*#__PURE__*/_jsxs(DataTableRoot, {
+  let t40;
+  if ($[153] !== api || $[154] !== drill || $[155] !== selectMode || $[156] !== t29 || $[157] !== t30 || $[158] !== t31 || $[159] !== t32 || $[160] !== t33 || $[161] !== t38 || $[162] !== t39) {
+    t40 = /*#__PURE__*/_jsxs(DataTableRoot, {
       api: api,
       selectMode: selectMode,
       drill: drill,
-      children: [t28, t29, t30, t31, t32, t37, t38]
+      children: [t29, t30, t31, t32, t33, t38, t39]
     });
-    $[150] = api;
-    $[151] = drill;
-    $[152] = selectMode;
-    $[153] = t28;
-    $[154] = t29;
-    $[155] = t30;
-    $[156] = t31;
-    $[157] = t32;
-    $[158] = t37;
-    $[159] = t38;
-    $[160] = t39;
+    $[153] = api;
+    $[154] = drill;
+    $[155] = selectMode;
+    $[156] = t29;
+    $[157] = t30;
+    $[158] = t31;
+    $[159] = t32;
+    $[160] = t33;
+    $[161] = t38;
+    $[162] = t39;
+    $[163] = t40;
   } else {
-    t39 = $[160];
+    t40 = $[163];
   }
-  return t39;
-}
-function _temp4(theme_1) {
-  return {
-    minHeight: theme_1.vars.size.row,
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "flex-end"
-  };
-}
-function _temp3(theme_0) {
-  return {
-    flexDirection: {
-      xs: "column",
-      sm: "row"
-    },
-    alignItems: {
-      xs: "stretch",
-      sm: "center"
-    },
-    justifyContent: "space-between",
-    gap: "sm",
-    minHeight: theme_0.vars.size.row
-  };
-}
-function _temp2(theme) {
-  return {
-    alignItems: "center",
-    minHeight: theme.vars.size.row
-  };
+  return t40;
 }
 function _temp(p_2) {
   return /*#__PURE__*/_jsx(ToggleButton, {

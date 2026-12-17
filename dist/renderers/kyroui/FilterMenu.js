@@ -1,5 +1,6 @@
 import { c as _c } from "react/compiler-runtime";
 import { useEffect, useEffectEvent, useMemo, useState } from 'react';
+import dayjs from 'dayjs';
 import { Autocomplete, Box, Button, ChipPicker, DatePicker, DateRangePicker, Divider, FormDialog, IconButton, Popover, Sheet, Stack, TextField, Tooltip, Typography } from '@kyrobit/kyroui';
 import { countFilterValues, filterValuesEqual, summarizeFilterValues, useFilterLabels } from '@kyrobit/datatable';
 import { useDataTableContext } from './context.js';
@@ -28,7 +29,7 @@ function ChoiceFilterField(t0) {
   const t2 = multi ? value : value[0] ?? null;
   let t3;
   if ($[2] !== onChange) {
-    t3 = next => onChange(next === null ? [] : Array.isArray(next) ? next : [next]);
+    t3 = (_, next) => onChange(next === null ? [] : Array.isArray(next) ? next : [next]);
     $[2] = onChange;
     $[3] = t3;
   } else {
@@ -220,16 +221,18 @@ function SelectFilterField(t0) {
   }
   let t17;
   if ($[34] !== column.label) {
-    t17 = column.label.toLowerCase();
+    t17 = params => /*#__PURE__*/_jsx(TextField, {
+      ...params,
+      placeholder: `Select ${column.label.toLowerCase()}`
+    });
     $[34] = column.label;
     $[35] = t17;
   } else {
     t17 = $[35];
   }
-  const t18 = `Select ${t17}`;
-  let t19;
-  if ($[36] !== loading || $[37] !== multiple || $[38] !== t10 || $[39] !== t11 || $[40] !== t12 || $[41] !== t13 || $[42] !== t18) {
-    t19 = /*#__PURE__*/_jsx(Autocomplete, {
+  let t18;
+  if ($[36] !== loading || $[37] !== multiple || $[38] !== t10 || $[39] !== t11 || $[40] !== t12 || $[41] !== t13 || $[42] !== t17) {
+    t18 = /*#__PURE__*/_jsx(Autocomplete, {
       multiple: multiple,
       fullWidth: true,
       options: t10,
@@ -242,7 +245,7 @@ function SelectFilterField(t0) {
       onOpen: t14,
       onClose: t15,
       onInputChange: t16,
-      placeholder: t18
+      renderInput: t17
     });
     $[36] = loading;
     $[37] = multiple;
@@ -250,12 +253,12 @@ function SelectFilterField(t0) {
     $[39] = t11;
     $[40] = t12;
     $[41] = t13;
-    $[42] = t18;
-    $[43] = t19;
+    $[42] = t17;
+    $[43] = t18;
   } else {
-    t19 = $[43];
+    t18 = $[43];
   }
-  return t19;
+  return t18;
 }
 function _temp6(options_0) {
   return options_0;
@@ -327,8 +330,10 @@ function TextFilterField(t0) {
   }
   return t4;
 }
+const parseDate = iso => iso ? dayjs(iso) : null;
+const isoDate = date => date?.isValid() ? date.format('YYYY-MM-DD') : undefined;
 function DateFilterField(t0) {
-  const $ = _c(15);
+  const $ = _c(23);
   const {
     column,
     value: raw,
@@ -344,77 +349,122 @@ function DateFilterField(t0) {
   }
   const value = t1;
   if (!column.range) {
-    const t2 = value.from ?? null;
-    let t3;
-    if ($[2] !== onChange) {
-      t3 = next => onChange({
-        from: next || undefined
-      });
-      $[2] = onChange;
-      $[3] = t3;
+    let t2;
+    if ($[2] !== value.from) {
+      t2 = parseDate(value.from);
+      $[2] = value.from;
+      $[3] = t2;
     } else {
-      t3 = $[3];
+      t2 = $[3];
+    }
+    let t3;
+    if ($[4] !== onChange) {
+      t3 = next => onChange({
+        from: isoDate(next)
+      });
+      $[4] = onChange;
+      $[5] = t3;
+    } else {
+      t3 = $[5];
     }
     let t4;
-    if ($[4] !== t2 || $[5] !== t3) {
-      t4 = /*#__PURE__*/_jsx(DatePicker, {
-        size: "small",
-        fullWidth: true,
-        clearable: true,
-        locale: "en-US",
-        value: t2,
-        onChange: t3
-      });
-      $[4] = t2;
-      $[5] = t3;
+    if ($[6] === Symbol.for("react.memo_cache_sentinel")) {
+      t4 = {
+        textField: {
+          size: "small",
+          fullWidth: true
+        },
+        field: {
+          clearable: true
+        }
+      };
       $[6] = t4;
     } else {
       t4 = $[6];
     }
-    return t4;
+    let t5;
+    if ($[7] !== t2 || $[8] !== t3) {
+      t5 = /*#__PURE__*/_jsx(DatePicker, {
+        value: t2,
+        onChange: t3,
+        slotProps: t4
+      });
+      $[7] = t2;
+      $[8] = t3;
+      $[9] = t5;
+    } else {
+      t5 = $[9];
+    }
+    return t5;
   }
-  const t2 = value.from ?? null;
-  const t3 = value.to ?? null;
-  let t4;
-  if ($[7] !== t2 || $[8] !== t3) {
-    t4 = [t2, t3];
-    $[7] = t2;
-    $[8] = t3;
-    $[9] = t4;
+  let t2;
+  if ($[10] !== value.from) {
+    t2 = parseDate(value.from);
+    $[10] = value.from;
+    $[11] = t2;
   } else {
-    t4 = $[9];
+    t2 = $[11];
+  }
+  let t3;
+  if ($[12] !== value.to) {
+    t3 = parseDate(value.to);
+    $[12] = value.to;
+    $[13] = t3;
+  } else {
+    t3 = $[13];
+  }
+  let t4;
+  if ($[14] !== t2 || $[15] !== t3) {
+    t4 = [t2, t3];
+    $[14] = t2;
+    $[15] = t3;
+    $[16] = t4;
+  } else {
+    t4 = $[16];
   }
   let t5;
-  if ($[10] !== onChange) {
+  if ($[17] !== onChange) {
     t5 = t6 => {
       const [from, to] = t6;
       return onChange({
-        from: from ?? undefined,
-        to: to ?? undefined
+        from: isoDate(from),
+        to: isoDate(to)
       });
     };
-    $[10] = onChange;
-    $[11] = t5;
+    $[17] = onChange;
+    $[18] = t5;
   } else {
-    t5 = $[11];
+    t5 = $[18];
   }
   let t6;
-  if ($[12] !== t4 || $[13] !== t5) {
-    t6 = /*#__PURE__*/_jsx(DateRangePicker, {
-      size: "small",
-      fullWidth: true,
-      clearable: true,
-      locale: "en-US",
-      value: t4,
-      onChange: t5
-    });
-    $[12] = t4;
-    $[13] = t5;
-    $[14] = t6;
+  if ($[19] === Symbol.for("react.memo_cache_sentinel")) {
+    t6 = {
+      textField: {
+        size: "small",
+        fullWidth: true
+      },
+      field: {
+        clearable: true
+      }
+    };
+    $[19] = t6;
   } else {
-    t6 = $[14];
+    t6 = $[19];
   }
-  return t6;
+  let t7;
+  if ($[20] !== t4 || $[21] !== t5) {
+    t7 = /*#__PURE__*/_jsx(DateRangePicker, {
+      value: t4,
+      onChange: t5,
+      slotProps: t6
+    });
+    $[20] = t4;
+    $[21] = t5;
+    $[22] = t7;
+  } else {
+    t7 = $[22];
+  }
+  return t7;
 }
 function FilterField(t0) {
   const $ = _c(23);
@@ -536,11 +586,11 @@ export function DataTableFilterFields({
   return filterColumns.map(column => /*#__PURE__*/_jsxs(Box, {
     children: [/*#__PURE__*/_jsx(Typography, {
       sx: {
-        fontSize: 'lg',
+        fontSize: 14,
         fontWeight: 600,
         color: 'text.primary',
-        mt: 'md',
-        mb: 'sm'
+        mt: 1.5,
+        mb: 1
       },
       children: column.label
     }), /*#__PURE__*/_jsx(FilterField, {
@@ -555,7 +605,7 @@ export function DataTableFilterFields({
   }, column.field));
 }
 export function DataTableFilterPopover(t0) {
-  const $ = _c(46);
+  const $ = _c(49);
   const {
     panel,
     filterColumns,
@@ -597,28 +647,56 @@ export function DataTableFilterPopover(t0) {
   }
   const saveFilter = t2;
   let t3;
+  let t4;
   if ($[6] === Symbol.for("react.memo_cache_sentinel")) {
     t3 = {
-      px: "lg",
-      pt: "md",
-      pb: "lg"
+      vertical: "bottom",
+      horizontal: "right"
+    };
+    t4 = {
+      vertical: "top",
+      horizontal: "right"
     };
     $[6] = t3;
-  } else {
-    t3 = $[6];
-  }
-  let t4;
-  if ($[7] === Symbol.for("react.memo_cache_sentinel")) {
-    t4 = {
-      mb: "md"
-    };
     $[7] = t4;
   } else {
+    t3 = $[6];
     t4 = $[7];
   }
   let t5;
-  if ($[8] !== mode) {
-    t5 = mode === "save" && /*#__PURE__*/_jsx(IconButton, {
+  if ($[8] === Symbol.for("react.memo_cache_sentinel")) {
+    t5 = {
+      px: 2,
+      pt: 1.5,
+      pb: 2
+    };
+    $[8] = t5;
+  } else {
+    t5 = $[8];
+  }
+  let t6;
+  if ($[9] === Symbol.for("react.memo_cache_sentinel")) {
+    t6 = {
+      alignItems: "center",
+      justifyContent: "space-between",
+      mb: 1.5
+    };
+    $[9] = t6;
+  } else {
+    t6 = $[9];
+  }
+  let t7;
+  if ($[10] === Symbol.for("react.memo_cache_sentinel")) {
+    t7 = {
+      alignItems: "center"
+    };
+    $[10] = t7;
+  } else {
+    t7 = $[10];
+  }
+  let t8;
+  if ($[11] !== mode) {
+    t8 = mode === "save" && /*#__PURE__*/_jsx(IconButton, {
       size: "small",
       onClick: () => setMode("filter"),
       "aria-label": "Back",
@@ -626,119 +704,117 @@ export function DataTableFilterPopover(t0) {
         fontSize: "small"
       })
     });
-    $[8] = mode;
-    $[9] = t5;
-  } else {
-    t5 = $[9];
-  }
-  let t6;
-  if ($[10] === Symbol.for("react.memo_cache_sentinel")) {
-    t6 = {
-      fontSize: "h5",
-      fontWeight: 600,
-      color: "text.primary"
-    };
-    $[10] = t6;
-  } else {
-    t6 = $[10];
-  }
-  const t7 = mode === "save" ? "Save as view" : "Filter";
-  let t8;
-  if ($[11] !== t7) {
-    t8 = /*#__PURE__*/_jsx(Typography, {
-      sx: t6,
-      children: t7
-    });
-    $[11] = t7;
+    $[11] = mode;
     $[12] = t8;
   } else {
     t8 = $[12];
   }
   let t9;
-  if ($[13] !== t5 || $[14] !== t8) {
-    t9 = /*#__PURE__*/_jsxs(Stack, {
-      direction: "row",
-      spacing: "sm",
-      alignItems: "center",
-      children: [t5, t8]
-    });
-    $[13] = t5;
-    $[14] = t8;
-    $[15] = t9;
-  } else {
-    t9 = $[15];
-  }
-  let t10;
-  if ($[16] === Symbol.for("react.memo_cache_sentinel")) {
-    t10 = {
-      backgroundColor: "grey.50"
+  if ($[13] === Symbol.for("react.memo_cache_sentinel")) {
+    t9 = {
+      fontSize: 17,
+      fontWeight: 600,
+      color: "text.primary"
     };
-    $[16] = t10;
+    $[13] = t9;
   } else {
-    t10 = $[16];
+    t9 = $[13];
   }
+  const t10 = mode === "save" ? "Save as view" : "Filter";
   let t11;
-  if ($[17] === Symbol.for("react.memo_cache_sentinel")) {
-    t11 = /*#__PURE__*/_jsx(CloseIcon, {
-      fontSize: "small"
+  if ($[14] !== t10) {
+    t11 = /*#__PURE__*/_jsx(Typography, {
+      sx: t9,
+      children: t10
     });
-    $[17] = t11;
+    $[14] = t10;
+    $[15] = t11;
   } else {
-    t11 = $[17];
+    t11 = $[15];
   }
   let t12;
-  if ($[18] !== panel.close) {
-    t12 = /*#__PURE__*/_jsx(IconButton, {
-      sx: t10,
+  if ($[16] !== t11 || $[17] !== t8) {
+    t12 = /*#__PURE__*/_jsxs(Stack, {
+      direction: "row",
+      spacing: 1,
+      sx: t7,
+      children: [t8, t11]
+    });
+    $[16] = t11;
+    $[17] = t8;
+    $[18] = t12;
+  } else {
+    t12 = $[18];
+  }
+  let t13;
+  if ($[19] === Symbol.for("react.memo_cache_sentinel")) {
+    t13 = {
+      backgroundColor: "grey.50"
+    };
+    $[19] = t13;
+  } else {
+    t13 = $[19];
+  }
+  let t14;
+  if ($[20] === Symbol.for("react.memo_cache_sentinel")) {
+    t14 = /*#__PURE__*/_jsx(CloseIcon, {
+      fontSize: "small"
+    });
+    $[20] = t14;
+  } else {
+    t14 = $[20];
+  }
+  let t15;
+  if ($[21] !== panel.close) {
+    t15 = /*#__PURE__*/_jsx(IconButton, {
+      sx: t13,
       size: "small",
       onClick: panel.close,
       "aria-label": "Close filters",
-      children: t11
+      children: t14
     });
-    $[18] = panel.close;
-    $[19] = t12;
+    $[21] = panel.close;
+    $[22] = t15;
   } else {
-    t12 = $[19];
+    t15 = $[22];
   }
-  let t13;
-  if ($[20] !== t12 || $[21] !== t9) {
-    t13 = /*#__PURE__*/_jsxs(Stack, {
+  let t16;
+  if ($[23] !== t12 || $[24] !== t15) {
+    t16 = /*#__PURE__*/_jsxs(Stack, {
       direction: "row",
-      alignItems: "center",
-      justifyContent: "space-between",
-      sx: t4,
-      children: [t9, t12]
+      sx: t6,
+      children: [t12, t15]
     });
-    $[20] = t12;
-    $[21] = t9;
-    $[22] = t13;
+    $[23] = t12;
+    $[24] = t15;
+    $[25] = t16;
   } else {
-    t13 = $[22];
+    t16 = $[25];
   }
-  let t14;
-  if ($[23] === Symbol.for("react.memo_cache_sentinel")) {
-    t14 = /*#__PURE__*/_jsx(Divider, {});
-    $[23] = t14;
+  let t17;
+  if ($[26] === Symbol.for("react.memo_cache_sentinel")) {
+    t17 = /*#__PURE__*/_jsx(Divider, {});
+    $[26] = t17;
   } else {
-    t14 = $[23];
+    t17 = $[26];
   }
-  let t15;
-  if ($[24] !== draftEmpty || $[25] !== filterColumns || $[26] !== filterRenderers || $[27] !== mode || $[28] !== panel || $[29] !== presets) {
-    t15 = mode === "filter" && /*#__PURE__*/_jsxs(_Fragment, {
+  let t18;
+  if ($[27] !== draftEmpty || $[28] !== filterColumns || $[29] !== filterRenderers || $[30] !== mode || $[31] !== panel || $[32] !== presets) {
+    t18 = mode === "filter" && /*#__PURE__*/_jsxs(_Fragment, {
       children: [/*#__PURE__*/_jsx(DataTableFilterFields, {
         panel: panel,
         filterColumns: filterColumns,
         filterRenderers: filterRenderers
       }), /*#__PURE__*/_jsx(Divider, {
         sx: {
-          mt: "lg"
+          mt: 2
         }
       }), /*#__PURE__*/_jsxs(Stack, {
         direction: "row",
-        alignItems: "center",
-        justifyContent: "space-between",
         sx: {
-          mt: "md"
+          alignItems: "center",
+          justifyContent: "space-between",
+          mt: 1.5
         },
         children: [/*#__PURE__*/_jsx(Button, {
           variant: "text",
@@ -746,7 +822,7 @@ export function DataTableFilterPopover(t0) {
           children: "Clear all"
         }), /*#__PURE__*/_jsxs(Stack, {
           direction: "row",
-          spacing: "sm",
+          spacing: 1,
           children: [presets && /*#__PURE__*/_jsx(Button, {
             variant: "outlined",
             disabled: draftEmpty,
@@ -760,48 +836,50 @@ export function DataTableFilterPopover(t0) {
         })]
       })]
     });
-    $[24] = draftEmpty;
-    $[25] = filterColumns;
-    $[26] = filterRenderers;
-    $[27] = mode;
-    $[28] = panel;
-    $[29] = presets;
-    $[30] = t15;
+    $[27] = draftEmpty;
+    $[28] = filterColumns;
+    $[29] = filterRenderers;
+    $[30] = mode;
+    $[31] = panel;
+    $[32] = presets;
+    $[33] = t18;
   } else {
-    t15 = $[30];
+    t18 = $[33];
   }
-  let t16;
-  if ($[31] !== filterColumns || $[32] !== mode || $[33] !== name || $[34] !== panel.draft || $[35] !== saveFilter) {
-    t16 = mode === "save" && /*#__PURE__*/_jsxs(_Fragment, {
+  let t19;
+  if ($[34] !== filterColumns || $[35] !== mode || $[36] !== name || $[37] !== panel.draft || $[38] !== saveFilter) {
+    t19 = mode === "save" && /*#__PURE__*/_jsxs(_Fragment, {
       children: [/*#__PURE__*/_jsx(TextField, {
         autoFocus: true,
         fullWidth: true,
         placeholder: "View name",
         value: name,
         onChange: e => setName(e.target.value),
-        inputProps: {
-          onKeyDown: e_0 => {
-            if (e_0.key === "Enter") {
-              e_0.preventDefault();
-              saveFilter();
+        slotProps: {
+          htmlInput: {
+            onKeyDown: e_0 => {
+              if (e_0.key === "Enter") {
+                e_0.preventDefault();
+                saveFilter();
+              }
             }
           }
         },
         sx: {
-          mt: "lg"
+          mt: 2
         }
       }), /*#__PURE__*/_jsx(Typography, {
         sx: {
-          fontSize: "sm",
+          fontSize: 12,
           color: "text.secondary",
-          mt: "sm"
+          mt: 1
         },
         children: summarizeFilterValues(panel.draft, filterColumns)
       }), /*#__PURE__*/_jsx(Stack, {
         direction: "row",
-        justifyContent: "flex-end",
         sx: {
-          mt: "lg"
+          justifyContent: "flex-end",
+          mt: 2
         },
         children: /*#__PURE__*/_jsx(Button, {
           variant: "contained",
@@ -811,53 +889,54 @@ export function DataTableFilterPopover(t0) {
         })
       })]
     });
-    $[31] = filterColumns;
-    $[32] = mode;
-    $[33] = name;
-    $[34] = panel.draft;
-    $[35] = saveFilter;
-    $[36] = t16;
+    $[34] = filterColumns;
+    $[35] = mode;
+    $[36] = name;
+    $[37] = panel.draft;
+    $[38] = saveFilter;
+    $[39] = t19;
   } else {
-    t16 = $[36];
+    t19 = $[39];
   }
-  let t17;
-  if ($[37] !== t13 || $[38] !== t15 || $[39] !== t16) {
-    t17 = /*#__PURE__*/_jsxs(Box, {
-      sx: t3,
-      children: [t13, t14, t15, t16]
+  let t20;
+  if ($[40] !== t16 || $[41] !== t18 || $[42] !== t19) {
+    t20 = /*#__PURE__*/_jsxs(Box, {
+      sx: t5,
+      children: [t16, t17, t18, t19]
     });
-    $[37] = t13;
-    $[38] = t15;
-    $[39] = t16;
-    $[40] = t17;
+    $[40] = t16;
+    $[41] = t18;
+    $[42] = t19;
+    $[43] = t20;
   } else {
-    t17 = $[40];
+    t20 = $[43];
   }
-  let t18;
-  if ($[41] !== panel.anchor || $[42] !== panel.close || $[43] !== panel.isOpen || $[44] !== t17) {
-    t18 = /*#__PURE__*/_jsx(Popover, {
+  let t21;
+  if ($[44] !== panel.anchor || $[45] !== panel.close || $[46] !== panel.isOpen || $[47] !== t20) {
+    t21 = /*#__PURE__*/_jsx(Popover, {
       anchorEl: panel.anchor,
       open: panel.isOpen,
       onClose: panel.close,
-      placement: "bottom-end",
+      anchorOrigin: t3,
+      transformOrigin: t4,
       "aria-label": "Filters",
       sx: _temp7,
-      children: t17
+      children: t20
     });
-    $[41] = panel.anchor;
-    $[42] = panel.close;
-    $[43] = panel.isOpen;
-    $[44] = t17;
-    $[45] = t18;
+    $[44] = panel.anchor;
+    $[45] = panel.close;
+    $[46] = panel.isOpen;
+    $[47] = t20;
+    $[48] = t21;
   } else {
-    t18 = $[45];
+    t21 = $[48];
   }
-  return t18;
+  return t21;
 }
 function _temp7(theme) {
   return {
     width: 400,
-    maxWidth: `calc(100vw - 2 * ${theme.spacing("lg")})`
+    maxWidth: `calc(100vw - 2 * ${theme.spacing(2)})`
   };
 }
 const showResults = count => count === undefined ? 'Show results' : `Show ${count.toLocaleString()} ${count === 1 ? 'result' : 'results'}`;
@@ -873,7 +952,7 @@ export function DataTableFilterSheet(t0) {
   let t3;
   if ($[0] === Symbol.for("react.memo_cache_sentinel")) {
     t3 = {
-      px: "lg"
+      px: 2
     };
     $[0] = t3;
   } else {
@@ -882,7 +961,9 @@ export function DataTableFilterSheet(t0) {
   let t4;
   if ($[1] === Symbol.for("react.memo_cache_sentinel")) {
     t4 = {
-      pb: "md"
+      alignItems: "center",
+      justifyContent: "space-between",
+      pb: 1.5
     };
     $[1] = t4;
   } else {
@@ -892,7 +973,7 @@ export function DataTableFilterSheet(t0) {
   if ($[2] === Symbol.for("react.memo_cache_sentinel")) {
     t5 = /*#__PURE__*/_jsx(Typography, {
       sx: {
-        fontSize: "h5",
+        fontSize: 17,
         fontWeight: 600,
         color: "text.primary"
       },
@@ -906,8 +987,6 @@ export function DataTableFilterSheet(t0) {
   if ($[3] !== panel.clear) {
     t6 = /*#__PURE__*/_jsxs(Stack, {
       direction: "row",
-      alignItems: "center",
-      justifyContent: "space-between",
       sx: t4,
       children: [t5, /*#__PURE__*/_jsx(Button, {
         variant: "text",
@@ -958,9 +1037,9 @@ export function DataTableFilterSheet(t0) {
     t10 = {
       position: "sticky",
       bottom: 0,
-      px: "lg",
-      pt: "lg",
-      pb: "lg",
+      px: 2,
+      pt: 2,
+      pb: 2,
       bgcolor: "background.paper"
     };
     $[13] = t10;
@@ -1115,7 +1194,7 @@ export function DataTableFilterMenu(t0) {
   return t5;
 }
 export function ManageViewsDialog(t0) {
-  const $ = _c(60);
+  const $ = _c(63);
   const {
     open,
     onClose,
@@ -1228,14 +1307,23 @@ export function ManageViewsDialog(t0) {
     t4 = $[22];
   }
   const discardEdit = t4;
-  const t5 = editing ? "Edit view" : "Views";
-  let t6;
-  if ($[23] !== close || $[24] !== commitEdit || $[25] !== discardEdit || $[26] !== editName || $[27] !== editing) {
-    t6 = editing ? {
+  let t5;
+  if ($[23] !== close || $[24] !== discardEdit || $[25] !== editing) {
+    t5 = (_, reason) => editing && reason === "cancelClick" ? discardEdit() : close();
+    $[23] = close;
+    $[24] = discardEdit;
+    $[25] = editing;
+    $[26] = t5;
+  } else {
+    t5 = $[26];
+  }
+  const t6 = editing ? "Edit view" : "Views";
+  let t7;
+  if ($[27] !== close || $[28] !== commitEdit || $[29] !== editName || $[30] !== editing) {
+    t7 = editing ? {
       onSubmit: commitEdit,
       submitLabel: "Save",
       submitDisabled: !editName.trim(),
-      onCancel: discardEdit,
       cancelLabel: "Discard"
     } : {
       actions: /*#__PURE__*/_jsx(Button, {
@@ -1244,24 +1332,23 @@ export function ManageViewsDialog(t0) {
         children: "Done"
       })
     };
-    $[23] = close;
-    $[24] = commitEdit;
-    $[25] = discardEdit;
-    $[26] = editName;
-    $[27] = editing;
-    $[28] = t6;
+    $[27] = close;
+    $[28] = commitEdit;
+    $[29] = editName;
+    $[30] = editing;
+    $[31] = t7;
   } else {
-    t6 = $[28];
+    t7 = $[31];
   }
-  let t7;
-  if ($[29] !== commitEdit || $[30] !== editFilters || $[31] !== editName || $[32] !== editing || $[33] !== filterColumns || $[34] !== presets || $[35] !== startEdit) {
-    t7 = editing ? /*#__PURE__*/_jsxs(Box, {
+  let t8;
+  if ($[32] !== commitEdit || $[33] !== editFilters || $[34] !== editName || $[35] !== editing || $[36] !== filterColumns || $[37] !== presets || $[38] !== startEdit) {
+    t8 = editing ? /*#__PURE__*/_jsxs(Box, {
       children: [/*#__PURE__*/_jsx(Typography, {
         sx: {
-          fontSize: "lg",
+          fontSize: 14,
           fontWeight: 600,
           color: "text.primary",
-          mb: "sm"
+          mb: 1
         },
         children: "Name"
       }), /*#__PURE__*/_jsx(TextField, {
@@ -1270,22 +1357,24 @@ export function ManageViewsDialog(t0) {
         placeholder: "View name",
         value: editName,
         onChange: e => setEditName(e.target.value),
-        inputProps: {
-          onKeyDown: e_0 => {
-            if (e_0.key === "Enter") {
-              e_0.preventDefault();
-              commitEdit();
+        slotProps: {
+          htmlInput: {
+            onKeyDown: e_0 => {
+              if (e_0.key === "Enter") {
+                e_0.preventDefault();
+                commitEdit();
+              }
             }
           }
         }
       }), filterColumns.map(column => /*#__PURE__*/_jsxs(Box, {
         children: [/*#__PURE__*/_jsx(Typography, {
           sx: {
-            fontSize: "lg",
+            fontSize: 14,
             fontWeight: 600,
             color: "text.primary",
-            mt: "lg",
-            mb: "sm"
+            mt: 2,
+            mb: 1
           },
           children: column.label
         }), /*#__PURE__*/_jsx(FilterField, {
@@ -1298,7 +1387,7 @@ export function ManageViewsDialog(t0) {
         })]
       }, column.field))]
     }) : /*#__PURE__*/_jsx(Stack, {
-      spacing: "xs",
+      spacing: 0.5,
       sx: {
         maxHeight: 380,
         overflowY: "auto"
@@ -1317,7 +1406,7 @@ export function ManageViewsDialog(t0) {
             children: [/*#__PURE__*/_jsx(Typography, {
               noWrap: true,
               sx: {
-                fontSize: "lg",
+                fontSize: 14,
                 fontWeight: 600,
                 color: "text.primary"
               },
@@ -1325,14 +1414,14 @@ export function ManageViewsDialog(t0) {
             }), /*#__PURE__*/_jsx(Typography, {
               noWrap: true,
               sx: {
-                fontSize: "sm",
+                fontSize: 12,
                 color: "text.secondary"
               },
               children: summarizeFilterValues(p_2.filters, filterColumns)
             })]
           }), /*#__PURE__*/_jsx(Stack, {
             direction: "row",
-            spacing: "xs",
+            spacing: 0.5,
             onClick: _temp9,
             children: /*#__PURE__*/_jsx(Tooltip, {
               title: "Delete",
@@ -1350,122 +1439,122 @@ export function ManageViewsDialog(t0) {
         }, p_2.id))
       })
     });
-    $[29] = commitEdit;
-    $[30] = editFilters;
-    $[31] = editName;
-    $[32] = editing;
-    $[33] = filterColumns;
-    $[34] = presets;
-    $[35] = startEdit;
-    $[36] = t7;
+    $[32] = commitEdit;
+    $[33] = editFilters;
+    $[34] = editName;
+    $[35] = editing;
+    $[36] = filterColumns;
+    $[37] = presets;
+    $[38] = startEdit;
+    $[39] = t8;
   } else {
-    t7 = $[36];
+    t8 = $[39];
   }
-  let t8;
-  if ($[37] !== close || $[38] !== open || $[39] !== size || $[40] !== t5 || $[41] !== t6 || $[42] !== t7) {
-    t8 = /*#__PURE__*/_jsx(FormDialog, {
+  let t9;
+  if ($[40] !== open || $[41] !== size || $[42] !== t5 || $[43] !== t6 || $[44] !== t7 || $[45] !== t8) {
+    t9 = /*#__PURE__*/_jsx(FormDialog, {
       open: open,
-      onClose: close,
-      title: t5,
+      onClose: t5,
+      title: t6,
       ...size,
-      ...t6,
-      children: t7
+      ...t7,
+      children: t8
     });
-    $[37] = close;
-    $[38] = open;
-    $[39] = size;
-    $[40] = t5;
-    $[41] = t6;
-    $[42] = t7;
-    $[43] = t8;
+    $[40] = open;
+    $[41] = size;
+    $[42] = t5;
+    $[43] = t6;
+    $[44] = t7;
+    $[45] = t8;
+    $[46] = t9;
   } else {
-    t8 = $[43];
+    t9 = $[46];
   }
-  const t9 = Boolean(pendingDelete);
-  const t10 = `"${pendingDelete?.name}" will be removed for good.`;
-  let t11;
-  if ($[44] === Symbol.for("react.memo_cache_sentinel")) {
-    t11 = () => setPendingDelete(null);
-    $[44] = t11;
-  } else {
-    t11 = $[44];
-  }
+  const t10 = Boolean(pendingDelete);
+  const t11 = `"${pendingDelete?.name}" will be removed for good.`;
   let t12;
-  if ($[45] !== pendingDelete || $[46] !== presets) {
-    t12 = () => {
-      if (pendingDelete) {
-        presets.remove(pendingDelete.id);
-      }
-      setPendingDelete(null);
-    };
-    $[45] = pendingDelete;
-    $[46] = presets;
+  if ($[47] === Symbol.for("react.memo_cache_sentinel")) {
+    t12 = () => setPendingDelete(null);
     $[47] = t12;
   } else {
     t12 = $[47];
   }
   let t13;
-  if ($[48] !== t10 || $[49] !== t12 || $[50] !== t9) {
-    t13 = /*#__PURE__*/_jsx(ConfirmDialog, {
-      open: t9,
-      title: "Delete this view?",
-      description: t10,
-      confirmLabel: "Delete",
-      confirmColor: "error",
-      onCancel: t11,
-      onConfirm: t12
-    });
-    $[48] = t10;
-    $[49] = t12;
-    $[50] = t9;
-    $[51] = t13;
+  if ($[48] !== pendingDelete || $[49] !== presets) {
+    t13 = () => {
+      if (pendingDelete) {
+        presets.remove(pendingDelete.id);
+      }
+      setPendingDelete(null);
+    };
+    $[48] = pendingDelete;
+    $[49] = presets;
+    $[50] = t13;
   } else {
-    t13 = $[51];
+    t13 = $[50];
   }
   let t14;
+  if ($[51] !== t10 || $[52] !== t11 || $[53] !== t13) {
+    t14 = /*#__PURE__*/_jsx(ConfirmDialog, {
+      open: t10,
+      title: "Delete this view?",
+      description: t11,
+      confirmLabel: "Delete",
+      confirmColor: "error",
+      onCancel: t12,
+      onConfirm: t13
+    });
+    $[51] = t10;
+    $[52] = t11;
+    $[53] = t13;
+    $[54] = t14;
+  } else {
+    t14 = $[54];
+  }
   let t15;
-  if ($[52] === Symbol.for("react.memo_cache_sentinel")) {
-    t14 = () => setConfirmDiscardOpen(false);
-    t15 = () => {
+  let t16;
+  if ($[55] === Symbol.for("react.memo_cache_sentinel")) {
+    t15 = () => setConfirmDiscardOpen(false);
+    t16 = () => {
       setConfirmDiscardOpen(false);
       setEditingId(null);
     };
-    $[52] = t14;
-    $[53] = t15;
+    $[55] = t15;
+    $[56] = t16;
   } else {
-    t14 = $[52];
-    t15 = $[53];
+    t15 = $[55];
+    t16 = $[56];
   }
-  let t16;
-  if ($[54] !== confirmDiscardOpen) {
-    t16 = /*#__PURE__*/_jsx(ConfirmDialog, {
+  let t17;
+  if ($[57] !== confirmDiscardOpen) {
+    t17 = /*#__PURE__*/_jsx(ConfirmDialog, {
       open: confirmDiscardOpen,
       title: "Discard your changes?",
       description: "Your edits to this view haven't been saved.",
       confirmLabel: "Discard",
       cancelLabel: "Keep editing",
       confirmColor: "error",
-      onCancel: t14,
-      onConfirm: t15
+      onCancel: t15,
+      onConfirm: t16
     });
-    $[54] = confirmDiscardOpen;
-    $[55] = t16;
+    $[57] = confirmDiscardOpen;
+    $[58] = t17;
   } else {
-    t16 = $[55];
+    t17 = $[58];
   }
-  let t17;
-  if ($[56] !== t13 || $[57] !== t16 || $[58] !== t8) {
-    t17 = /*#__PURE__*/_jsxs(_Fragment, {
-      children: [t8, t13, t16]
+  let t18;
+  if ($[59] !== t14 || $[60] !== t17 || $[61] !== t9) {
+    t18 = /*#__PURE__*/_jsxs(_Fragment, {
+      children: [t9, t14, t17]
     });
-    $[56] = t13;
-    $[57] = t16;
-    $[58] = t8;
-    $[59] = t17;
+    $[59] = t14;
+    $[60] = t17;
+    $[61] = t9;
+    $[62] = t18;
   } else {
-    t17 = $[59];
+    t18 = $[62];
   }
-  return t17;
+  return t18;
 }
 function _temp9(e_1) {
   return e_1.stopPropagation();

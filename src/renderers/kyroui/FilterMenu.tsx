@@ -1,4 +1,5 @@
-import { useEffect, useEffectEvent, useMemo, useState } from 'react'
+import { useEffect, useEffectEvent, useMemo, useState, type KeyboardEvent } from 'react'
+import dayjs, { type Dayjs } from 'dayjs'
 import {
   Autocomplete, Box, Button, ChipPicker, DatePicker, DateRangePicker, Divider, FormDialog, IconButton, Popover, Sheet, Stack, TextField, Tooltip, Typography,
 } from '@kyrobit/kyroui'
@@ -21,7 +22,7 @@ function ChoiceFilterField({ column, value: raw, onChange }: FilterFieldProps<Ch
       options={column.options}
       multiple={multi}
       value={multi ? value : value[0] ?? null}
-      onChange={(next) => onChange(next === null ? [] : Array.isArray(next) ? next : [next])}
+      onChange={(_, next) => onChange(next === null ? [] : Array.isArray(next) ? next : [next])}
     />
   )
 }
@@ -66,7 +67,7 @@ function SelectFilterField({ column, value: raw, onChange }: FilterFieldProps<Se
   const selected = value.map((id) => ({ id, label: labelOf(column, id) }))
 
   return (
-    <Autocomplete
+    <Autocomplete<{ id: string; label: string }, boolean, false, false>
       multiple={multiple}
       fullWidth
       options={staticOptions ?? found}
@@ -82,7 +83,7 @@ function SelectFilterField({ column, value: raw, onChange }: FilterFieldProps<Se
         setFound([])
       }}
       onInputChange={(_, next, reason) => setQuery(reason === 'input' ? next : '')}
-      placeholder={`Select ${column.label.toLowerCase()}`}
+      renderInput={(params) => <TextField {...params} placeholder={`Select ${column.label.toLowerCase()}`} />}
     />
   )
 }
@@ -105,6 +106,10 @@ function TextFilterField({ column, value: raw, onChange }: {
   )
 }
 
+const parseDate = (iso: string | undefined) => (iso ? dayjs(iso) : null)
+
+const isoDate = (date: Dayjs | null) => (date?.isValid() ? date.format('YYYY-MM-DD') : undefined)
+
 function DateFilterField({ column, value: raw, onChange }: {
   column: DateFilterColumnDef
   value: FilterValues[string] | undefined
@@ -115,24 +120,18 @@ function DateFilterField({ column, value: raw, onChange }: {
   if (!column.range) {
     return (
       <DatePicker
-        size="small"
-        fullWidth
-        clearable
-        locale="en-US"
-        value={value.from ?? null}
-        onChange={(next) => onChange({ from: next || undefined })}
+        value={parseDate(value.from)}
+        onChange={(next) => onChange({ from: isoDate(next) })}
+        slotProps={{ textField: { size: 'small', fullWidth: true }, field: { clearable: true } }}
       />
     )
   }
 
   return (
     <DateRangePicker
-      size="small"
-      fullWidth
-      clearable
-      locale="en-US"
-      value={[value.from ?? null, value.to ?? null]}
-      onChange={([from, to]) => onChange({ from: from ?? undefined, to: to ?? undefined })}
+      value={[parseDate(value.from), parseDate(value.to)]}
+      onChange={([from, to]) => onChange({ from: isoDate(from), to: isoDate(to) })}
+      slotProps={{ textField: { size: 'small', fullWidth: true }, field: { clearable: true } }}
     />
   )
 }
@@ -163,7 +162,7 @@ export interface DataTableFilterFieldsProps {
 export function DataTableFilterFields({ panel, filterColumns, filterRenderers }: DataTableFilterFieldsProps) {
   return filterColumns.map((column) => (
     <Box key={column.field}>
-      <Typography sx={{ fontSize: 'lg', fontWeight: 600, color: 'text.primary', mt: 'md', mb: 'sm' }}>{column.label}</Typography>
+      <Typography sx={{ fontSize: 14, fontWeight: 600, color: 'text.primary', mt: 1.5, mb: 1 }}>{column.label}</Typography>
       <FilterField
         column={column}
         value={panel.draft[column.field]}
@@ -205,19 +204,20 @@ export function DataTableFilterPopover({ panel, filterColumns, presets, filterRe
       anchorEl={panel.anchor}
       open={panel.isOpen}
       onClose={panel.close}
-      placement="bottom-end"
+      anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+      transformOrigin={{ vertical: 'top', horizontal: 'right' }}
       aria-label="Filters"
-      sx={(theme) => ({ width: 400, maxWidth: `calc(100vw - 2 * ${theme.spacing('lg')})` })}
+      sx={(theme) => ({ width: 400, maxWidth: `calc(100vw - 2 * ${theme.spacing(2)})` })}
     >
-      <Box sx={{ px: 'lg', pt: 'md', pb: 'lg' }}>
-        <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 'md' }}>
-          <Stack direction="row" spacing="sm" alignItems="center">
+      <Box sx={{ px: 2, pt: 1.5, pb: 2 }}>
+        <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', mb: 1.5 }}>
+          <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
             {mode === 'save' && (
               <IconButton size="small" onClick={() => setMode('filter')} aria-label="Back">
                 <ArrowBackIcon fontSize="small" />
               </IconButton>
             )}
-            <Typography sx={{ fontSize: 'h5', fontWeight: 600, color: 'text.primary' }}>
+            <Typography sx={{ fontSize: 17, fontWeight: 600, color: 'text.primary' }}>
               {mode === 'save' ? 'Save as view' : 'Filter'}
             </Typography>
           </Stack>
@@ -230,10 +230,10 @@ export function DataTableFilterPopover({ panel, filterColumns, presets, filterRe
         {mode === 'filter' && (
           <>
             <DataTableFilterFields panel={panel} filterColumns={filterColumns} filterRenderers={filterRenderers} />
-            <Divider sx={{ mt: 'lg' }} />
-            <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mt: 'md' }}>
+            <Divider sx={{ mt: 2 }} />
+            <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', mt: 1.5 }}>
               <Button variant="text" onClick={panel.clear}>Clear all</Button>
-              <Stack direction="row" spacing="sm">
+              <Stack direction="row" spacing={1}>
                 {presets && (
                   <Button variant="outlined" disabled={draftEmpty} onClick={() => setMode('save')}>
                     Save
@@ -255,13 +255,13 @@ export function DataTableFilterPopover({ panel, filterColumns, presets, filterRe
               placeholder="View name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              inputProps={{ onKeyDown: (e) => { if (e.key === 'Enter') { e.preventDefault(); saveFilter() } } }}
-              sx={{ mt: 'lg' }}
+              slotProps={{ htmlInput: { onKeyDown: (e: KeyboardEvent<HTMLInputElement>) => { if (e.key === 'Enter') { e.preventDefault(); saveFilter() } } } }}
+              sx={{ mt: 2 }}
             />
-            <Typography sx={{ fontSize: 'sm', color: 'text.secondary', mt: 'sm' }}>
+            <Typography sx={{ fontSize: 12, color: 'text.secondary', mt: 1 }}>
               {summarizeFilterValues(panel.draft, filterColumns)}
             </Typography>
-            <Stack direction="row" justifyContent="flex-end" sx={{ mt: 'lg' }}>
+            <Stack direction="row" sx={{ justifyContent: 'flex-end', mt: 2 }}>
               <Button variant="contained" disabled={!name.trim()} onClick={saveFilter}>
                 Save & apply
               </Button>
@@ -285,15 +285,15 @@ const showResults = (count: number | undefined) =>
 export function DataTableFilterSheet({ panel, filterColumns, filterRenderers }: DataTableFilterSheetProps) {
   return (
     <Sheet open={panel.isOpen} onClose={panel.close} aria-label="Filters">
-      <Box sx={{ px: 'lg' }}>
-        <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ pb: 'md' }}>
-          <Typography sx={{ fontSize: 'h5', fontWeight: 600, color: 'text.primary' }}>Filter</Typography>
+      <Box sx={{ px: 2 }}>
+        <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', pb: 1.5 }}>
+          <Typography sx={{ fontSize: 17, fontWeight: 600, color: 'text.primary' }}>Filter</Typography>
           <Button variant="text" onClick={panel.clear}>Clear all</Button>
         </Stack>
         <Divider />
         <DataTableFilterFields panel={panel} filterColumns={filterColumns} filterRenderers={filterRenderers} />
       </Box>
-      <Box sx={{ position: 'sticky', bottom: 0, px: 'lg', pt: 'lg', pb: 'lg', bgcolor: 'background.paper' }}>
+      <Box sx={{ position: 'sticky', bottom: 0, px: 2, pt: 2, pb: 2, bgcolor: 'background.paper' }}>
         <Button variant="contained" size="large" fullWidth onClick={() => panel.apply()}>
           {showResults(panel.resultCount)}
         </Button>
@@ -384,27 +384,27 @@ export function ManageViewsDialog({ open, onClose, presets, filterColumns }: Man
     <>
       <FormDialog
         open={open}
-        onClose={close}
+        onClose={(_, reason) => (editing && reason === 'cancelClick' ? discardEdit() : close())}
         title={editing ? 'Edit view' : 'Views'}
         {...size}
         {...(editing
-          ? { onSubmit: commitEdit, submitLabel: 'Save', submitDisabled: !editName.trim(), onCancel: discardEdit, cancelLabel: 'Discard' }
+          ? { onSubmit: commitEdit, submitLabel: 'Save', submitDisabled: !editName.trim(), cancelLabel: 'Discard' }
           : { actions: <Button variant="contained" onClick={close}>Done</Button> })}
       >
         {editing ? (
           <Box>
-            <Typography sx={{ fontSize: 'lg', fontWeight: 600, color: 'text.primary', mb: 'sm' }}>Name</Typography>
+            <Typography sx={{ fontSize: 14, fontWeight: 600, color: 'text.primary', mb: 1 }}>Name</Typography>
             <TextField
               autoFocus
               fullWidth
               placeholder="View name"
               value={editName}
               onChange={(e) => setEditName(e.target.value)}
-              inputProps={{ onKeyDown: (e) => { if (e.key === 'Enter') { e.preventDefault(); commitEdit() } } }}
+              slotProps={{ htmlInput: { onKeyDown: (e: KeyboardEvent<HTMLInputElement>) => { if (e.key === 'Enter') { e.preventDefault(); commitEdit() } } } }}
             />
             {filterColumns.map((column) => (
               <Box key={column.field}>
-                <Typography sx={{ fontSize: 'lg', fontWeight: 600, color: 'text.primary', mt: 'lg', mb: 'sm' }}>{column.label}</Typography>
+                <Typography sx={{ fontSize: 14, fontWeight: 600, color: 'text.primary', mt: 2, mb: 1 }}>{column.label}</Typography>
                 <FilterField
                   column={column}
                   value={editFilters[column.field]}
@@ -414,17 +414,17 @@ export function ManageViewsDialog({ open, onClose, presets, filterColumns }: Man
             ))}
           </Box>
         ) : (
-          <Stack spacing="xs" sx={{ maxHeight: 380, overflowY: 'auto' }}>
+          <Stack spacing={0.5} sx={{ maxHeight: 380, overflowY: 'auto' }}>
               <SortableList ids={presets.all.map((p) => p.id)} onMove={presets.reorder}>
                   {presets.all.map((p) => (
                     <SortableRow key={p.id} id={p.id} onClick={() => startEdit(p.id)}>
                       <Box sx={{ flex: 1, minWidth: 0 }}>
-                        <Typography noWrap sx={{ fontSize: 'lg', fontWeight: 600, color: 'text.primary' }}>{p.name}</Typography>
-                        <Typography noWrap sx={{ fontSize: 'sm', color: 'text.secondary' }}>
+                        <Typography noWrap sx={{ fontSize: 14, fontWeight: 600, color: 'text.primary' }}>{p.name}</Typography>
+                        <Typography noWrap sx={{ fontSize: 12, color: 'text.secondary' }}>
                           {summarizeFilterValues(p.filters, filterColumns)}
                         </Typography>
                       </Box>
-                      <Stack direction="row" spacing="xs" onClick={(e) => e.stopPropagation()}>
+                      <Stack direction="row" spacing={0.5} onClick={(e) => e.stopPropagation()}>
                         <Tooltip title="Delete">
                           <IconButton size="small" color="error" aria-label={`Delete ${p.name}`} onClick={() => setPendingDelete(p)}>
                             <TrashIcon fontSize="small" />

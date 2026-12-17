@@ -1,5 +1,5 @@
 export declare function useDialogSize(): {
     fullWidth: boolean;
-    maxWidth: false | "xs" | "sm" | "md" | "lg" | "xl";
+    maxWidth: false | import("@kyrobit/kyroui").Breakpoint;
 };
 //# sourceMappingURL=dialogSize.d.ts.map

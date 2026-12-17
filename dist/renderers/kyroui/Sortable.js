@@ -153,10 +153,11 @@ export function SortableRow(t0) {
   let t9;
   if ($[9] !== t5 || $[10] !== t6 || $[11] !== t7) {
     t9 = {
-      gap: "sm",
-      px: "sm",
-      py: "md",
-      borderRadius: "md",
+      alignItems: "center",
+      gap: 1,
+      px: 1,
+      py: 1.5,
+      borderRadius: 1,
       cursor: t5,
       bgcolor: t6,
       boxShadow: t7,
@@ -230,7 +231,6 @@ export function SortableRow(t0) {
   if ($[22] !== children || $[23] !== onClick || $[24] !== t15 || $[25] !== t9) {
     t16 = /*#__PURE__*/_jsxs(Stack, {
       direction: "row",
-      alignItems: "center",
       onClick: onClick,
       sx: t9,
       children: [t15, children]

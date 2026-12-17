@@ -52,23 +52,27 @@ export function DataTableSearchField({ placeholder = 'Search', width, alwaysOpen
         value={api.search}
         onChange={(e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => api.setSearch(e.target.value)}
         onBlur={() => !api.search && setOpen(false)}
-        inputProps={{ onKeyDown: (e: KeyboardEvent<HTMLInputElement>) => e.key === 'Escape' && collapse() }}
         className="search-field"
-        startAdornment={(
-          <InputAdornment position="start">
-            <SearchIcon fontSize="medium" sx={{ color: 'text.secondary' }} />
-          </InputAdornment>
-        )}
-        endAdornment={api.search || endAdornment ? (
-          <InputAdornment position="end">
-            {api.search ? (
-              <IconButton size="small" onClick={collapse} aria-label="Clear search">
-                <CloseIcon fontSize="small" />
-              </IconButton>
-            ) : null}
-            {endAdornment}
-          </InputAdornment>
-        ) : undefined}
+        slotProps={{
+          htmlInput: { onKeyDown: (e: KeyboardEvent<HTMLInputElement>) => e.key === 'Escape' && collapse() },
+          input: {
+            startAdornment: (
+              <InputAdornment position="start">
+                <SearchIcon fontSize="medium" sx={{ color: 'text.secondary' }} />
+              </InputAdornment>
+            ),
+            endAdornment: api.search || endAdornment ? (
+              <InputAdornment position="end">
+                {api.search ? (
+                  <IconButton size="small" onClick={collapse} aria-label="Clear search">
+                    <CloseIcon fontSize="small" />
+                  </IconButton>
+                ) : null}
+                {endAdornment}
+              </InputAdornment>
+            ) : undefined,
+          },
+        }}
       />
     </Box>
   )

@@ -11,7 +11,7 @@ export interface DataTableSettingsDialogProps {
 
 function SectionLabel({ children }: { children: string }) {
   return (
-    <Typography sx={{ fontSize: 'md', fontWeight: 600, color: 'text.secondary', mb: 'sm' }}>
+    <Typography sx={{ fontSize: 13, fontWeight: 600, color: 'text.secondary', mb: 1 }}>
       {children}
     </Typography>
   )
@@ -19,7 +19,7 @@ function SectionLabel({ children }: { children: string }) {
 
 function Group({ children }: { children: React.ReactNode }) {
   return (
-    <Box sx={{ borderRadius: 'popup', overflow: 'hidden', bgcolor: 'grey.50' }}>
+    <Box sx={{ borderRadius: 1.5, overflow: 'hidden', bgcolor: 'grey.50' }}>
       {children}
     </Box>
   )
@@ -39,21 +39,21 @@ function Row({
   return (
     <Stack
       direction="row"
-      alignItems="center"
       onClick={onClick}
       sx={(theme) => ({
-        gap: 'lg',
-        px: 'lg',
-        py: 'md',
+        alignItems: 'center',
+        gap: 2,
+        px: 2,
+        py: 1.5,
         cursor: onClick ? 'pointer' : 'default',
         '& + &': { boxShadow: `inset 0 1px 0 ${theme.vars.palette.divider}` },
         '&:hover': onClick ? { bgcolor: 'action.hover' } : undefined,
       })}
     >
       <Box sx={{ flex: 1, minWidth: 0 }}>
-        <Typography sx={{ fontSize: 'lg' }}>{title}</Typography>
+        <Typography sx={{ fontSize: 14 }}>{title}</Typography>
         {description && (
-          <Typography sx={{ fontSize: 'md', color: 'text.secondary' }}>{description}</Typography>
+          <Typography sx={{ fontSize: 13, color: 'text.secondary' }}>{description}</Typography>
         )}
       </Box>
       {control}
@@ -96,7 +96,7 @@ export function DataTableSettingsDialog({
         </Group>
 
         {onManageViews && (
-          <Box sx={{ mt: 'xl' }}>
+          <Box sx={{ mt: 3 }}>
             <SectionLabel>Views</SectionLabel>
             <Group>
               <Row

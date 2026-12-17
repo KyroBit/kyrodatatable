@@ -9,7 +9,7 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
  * spends its width on the table rather than on an empty box.
  */
 export function DataTableSearchField(t0) {
-  const $ = _c(35);
+  const $ = _c(39);
   const {
     placeholder: t1,
     width,
@@ -161,8 +161,31 @@ export function DataTableSearchField(t0) {
     t10 = $[23];
   }
   let t11;
-  if ($[24] !== api.search || $[25] !== placeholder || $[26] !== t10 || $[27] !== t5 || $[28] !== t6 || $[29] !== t7 || $[30] !== t8) {
-    t11 = /*#__PURE__*/_jsx(TextField, {
+  if ($[24] !== t10) {
+    t11 = {
+      startAdornment: t9,
+      endAdornment: t10
+    };
+    $[24] = t10;
+    $[25] = t11;
+  } else {
+    t11 = $[25];
+  }
+  let t12;
+  if ($[26] !== t11 || $[27] !== t8) {
+    t12 = {
+      htmlInput: t8,
+      input: t11
+    };
+    $[26] = t11;
+    $[27] = t8;
+    $[28] = t12;
+  } else {
+    t12 = $[28];
+  }
+  let t13;
+  if ($[29] !== api.search || $[30] !== placeholder || $[31] !== t12 || $[32] !== t5 || $[33] !== t6 || $[34] !== t7) {
+    t13 = /*#__PURE__*/_jsx(TextField, {
       size: "small",
       fullWidth: true,
       autoFocus: t5,
@@ -170,33 +193,30 @@ export function DataTableSearchField(t0) {
       value: api.search,
       onChange: t6,
       onBlur: t7,
-      inputProps: t8,
       className: "search-field",
-      startAdornment: t9,
-      endAdornment: t10
+      slotProps: t12
     });
-    $[24] = api.search;
-    $[25] = placeholder;
-    $[26] = t10;
-    $[27] = t5;
-    $[28] = t6;
-    $[29] = t7;
-    $[30] = t8;
-    $[31] = t11;
+    $[29] = api.search;
+    $[30] = placeholder;
+    $[31] = t12;
+    $[32] = t5;
+    $[33] = t6;
+    $[34] = t7;
+    $[35] = t13;
   } else {
-    t11 = $[31];
+    t13 = $[35];
   }
-  let t12;
-  if ($[32] !== t11 || $[33] !== t4) {
-    t12 = /*#__PURE__*/_jsx(Box, {
+  let t14;
+  if ($[36] !== t13 || $[37] !== t4) {
+    t14 = /*#__PURE__*/_jsx(Box, {
       sx: t4,
-      children: t11
+      children: t13
     });
-    $[32] = t11;
-    $[33] = t4;
-    $[34] = t12;
+    $[36] = t13;
+    $[37] = t4;
+    $[38] = t14;
   } else {
-    t12 = $[34];
+    t14 = $[38];
   }
-  return t12;
+  return t14;
 }

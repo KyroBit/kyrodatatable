@@ -33,7 +33,7 @@ export function DataTableGroupFields(t0) {
     let t3;
     if ($[6] === Symbol.for("react.memo_cache_sentinel")) {
       t3 = {
-        mt: "sm"
+        mt: 1
       };
       $[6] = t3;
     } else {
@@ -43,10 +43,10 @@ export function DataTableGroupFields(t0) {
     if ($[7] !== draft.length) {
       t4 = draft.length === 0 && /*#__PURE__*/_jsx(Typography, {
         sx: {
-          fontSize: "md",
+          fontSize: 13,
           color: "text.secondary",
-          px: "sm",
-          py: "md"
+          px: 1,
+          py: 1.5
         },
         children: "Not grouped"
       });
@@ -72,7 +72,7 @@ export function DataTableGroupFields(t0) {
           noWrap: true,
           sx: {
             flex: 1,
-            fontSize: "lg",
+            fontSize: 14,
             fontWeight: 500,
             color: "text.primary"
           },
@@ -126,15 +126,15 @@ export function DataTableGroupFields(t0) {
         "aria-label": "Add a level",
         sx: {
           flexWrap: "wrap",
-          gap: "xs",
-          mt: "sm"
+          gap: 0.5,
+          mt: 1
         },
         children: unused.map(c_1 => /*#__PURE__*/_jsx(Chip, {
           label: c_1.label,
           onClick: () => setDraft([...draft, c_1.field]),
           sx: {
-            borderRadius: "sm",
-            fontSize: "md",
+            borderRadius: 0.75,
+            fontSize: 13,
             "&": {
               bgcolor: "action.hover"
             },
@@ -156,7 +156,7 @@ export function DataTableGroupFields(t0) {
 }
 const changedFrom = (draft, levels) => draft.length !== levels.length || draft.some((field, i) => field !== levels[i]);
 export function DataTableGroupPopover(t0) {
-  const $ = _c(35);
+  const $ = _c(37);
   const {
     panel
   } = t0;
@@ -165,35 +165,29 @@ export function DataTableGroupPopover(t0) {
   const t2 = panel.isOpen;
   const t3 = panel.close;
   let t4;
+  let t5;
   if ($[0] === Symbol.for("react.memo_cache_sentinel")) {
     t4 = {
-      px: "lg",
-      pt: "md",
-      pb: "lg"
+      vertical: "bottom",
+      horizontal: "left"
+    };
+    t5 = {
+      vertical: "top",
+      horizontal: "left"
     };
     $[0] = t4;
-  } else {
-    t4 = $[0];
-  }
-  let t5;
-  if ($[1] === Symbol.for("react.memo_cache_sentinel")) {
-    t5 = {
-      mb: "md"
-    };
     $[1] = t5;
   } else {
+    t4 = $[0];
     t5 = $[1];
   }
   let t6;
   if ($[2] === Symbol.for("react.memo_cache_sentinel")) {
-    t6 = /*#__PURE__*/_jsx(Typography, {
-      sx: {
-        fontSize: "h5",
-        fontWeight: 600,
-        color: "text.primary"
-      },
-      children: "Group"
-    });
+    t6 = {
+      px: 2,
+      pt: 1.5,
+      pb: 2
+    };
     $[2] = t6;
   } else {
     t6 = $[2];
@@ -201,7 +195,9 @@ export function DataTableGroupPopover(t0) {
   let t7;
   if ($[3] === Symbol.for("react.memo_cache_sentinel")) {
     t7 = {
-      backgroundColor: "grey.50"
+      alignItems: "center",
+      justifyContent: "space-between",
+      mb: 1.5
     };
     $[3] = t7;
   } else {
@@ -209,170 +205,192 @@ export function DataTableGroupPopover(t0) {
   }
   let t8;
   if ($[4] === Symbol.for("react.memo_cache_sentinel")) {
-    t8 = /*#__PURE__*/_jsx(CloseIcon, {
-      fontSize: "small"
+    t8 = /*#__PURE__*/_jsx(Typography, {
+      sx: {
+        fontSize: 17,
+        fontWeight: 600,
+        color: "text.primary"
+      },
+      children: "Group"
     });
     $[4] = t8;
   } else {
     t8 = $[4];
   }
   let t9;
-  if ($[5] !== panel.close) {
-    t9 = /*#__PURE__*/_jsxs(Stack, {
+  if ($[5] === Symbol.for("react.memo_cache_sentinel")) {
+    t9 = {
+      backgroundColor: "grey.50"
+    };
+    $[5] = t9;
+  } else {
+    t9 = $[5];
+  }
+  let t10;
+  if ($[6] === Symbol.for("react.memo_cache_sentinel")) {
+    t10 = /*#__PURE__*/_jsx(CloseIcon, {
+      fontSize: "small"
+    });
+    $[6] = t10;
+  } else {
+    t10 = $[6];
+  }
+  let t11;
+  if ($[7] !== panel.close) {
+    t11 = /*#__PURE__*/_jsxs(Stack, {
       direction: "row",
-      alignItems: "center",
-      justifyContent: "space-between",
-      sx: t5,
-      children: [t6, /*#__PURE__*/_jsx(IconButton, {
-        sx: t7,
+      sx: t7,
+      children: [t8, /*#__PURE__*/_jsx(IconButton, {
+        sx: t9,
         size: "small",
         onClick: panel.close,
         "aria-label": "Close grouping",
-        children: t8
+        children: t10
       })]
     });
-    $[5] = panel.close;
-    $[6] = t9;
+    $[7] = panel.close;
+    $[8] = t11;
   } else {
-    t9 = $[6];
-  }
-  let t10;
-  if ($[7] === Symbol.for("react.memo_cache_sentinel")) {
-    t10 = /*#__PURE__*/_jsx(Divider, {});
-    $[7] = t10;
-  } else {
-    t10 = $[7];
-  }
-  let t11;
-  if ($[8] !== panel) {
-    t11 = /*#__PURE__*/_jsx(DataTableGroupFields, {
-      panel: panel
-    });
-    $[8] = panel;
-    $[9] = t11;
-  } else {
-    t11 = $[9];
+    t11 = $[8];
   }
   let t12;
-  if ($[10] === Symbol.for("react.memo_cache_sentinel")) {
-    t12 = /*#__PURE__*/_jsx(Divider, {
-      sx: {
-        mt: "md"
-      }
-    });
-    $[10] = t12;
+  if ($[9] === Symbol.for("react.memo_cache_sentinel")) {
+    t12 = /*#__PURE__*/_jsx(Divider, {});
+    $[9] = t12;
   } else {
-    t12 = $[10];
+    t12 = $[9];
   }
   let t13;
-  if ($[11] === Symbol.for("react.memo_cache_sentinel")) {
-    t13 = {
-      mt: "md"
-    };
+  if ($[10] !== panel) {
+    t13 = /*#__PURE__*/_jsx(DataTableGroupFields, {
+      panel: panel
+    });
+    $[10] = panel;
     $[11] = t13;
   } else {
     t13 = $[11];
   }
-  const t14 = panel.draft.length === 0;
+  let t14;
+  if ($[12] === Symbol.for("react.memo_cache_sentinel")) {
+    t14 = /*#__PURE__*/_jsx(Divider, {
+      sx: {
+        mt: 1.5
+      }
+    });
+    $[12] = t14;
+  } else {
+    t14 = $[12];
+  }
   let t15;
-  if ($[12] !== panel) {
-    t15 = () => panel.setDraft([]);
-    $[12] = panel;
+  if ($[13] === Symbol.for("react.memo_cache_sentinel")) {
+    t15 = {
+      alignItems: "center",
+      justifyContent: "space-between",
+      mt: 1.5
+    };
     $[13] = t15;
   } else {
     t15 = $[13];
   }
-  let t16;
-  if ($[14] !== t14 || $[15] !== t15) {
-    t16 = /*#__PURE__*/_jsx(Button, {
+  const t16 = panel.draft.length === 0;
+  let t17;
+  if ($[14] !== panel) {
+    t17 = () => panel.setDraft([]);
+    $[14] = panel;
+    $[15] = t17;
+  } else {
+    t17 = $[15];
+  }
+  let t18;
+  if ($[16] !== t16 || $[17] !== t17) {
+    t18 = /*#__PURE__*/_jsx(Button, {
       variant: "text",
-      disabled: t14,
-      onClick: t15,
+      disabled: t16,
+      onClick: t17,
       children: "Clear"
     });
-    $[14] = t14;
-    $[15] = t15;
     $[16] = t16;
+    $[17] = t17;
+    $[18] = t18;
   } else {
-    t16 = $[16];
+    t18 = $[18];
   }
-  let t17;
-  if ($[17] !== api.groupBy || $[18] !== panel.draft) {
-    t17 = changedFrom(panel.draft, api.groupBy);
-    $[17] = api.groupBy;
-    $[18] = panel.draft;
-    $[19] = t17;
-  } else {
-    t17 = $[19];
-  }
-  const t18 = !t17;
   let t19;
-  if ($[20] !== panel.apply || $[21] !== t18) {
-    t19 = /*#__PURE__*/_jsx(Button, {
+  if ($[19] !== api.groupBy || $[20] !== panel.draft) {
+    t19 = changedFrom(panel.draft, api.groupBy);
+    $[19] = api.groupBy;
+    $[20] = panel.draft;
+    $[21] = t19;
+  } else {
+    t19 = $[21];
+  }
+  const t20 = !t19;
+  let t21;
+  if ($[22] !== panel.apply || $[23] !== t20) {
+    t21 = /*#__PURE__*/_jsx(Button, {
       variant: "contained",
-      disabled: t18,
+      disabled: t20,
       onClick: panel.apply,
       children: "Apply"
     });
-    $[20] = panel.apply;
-    $[21] = t18;
-    $[22] = t19;
+    $[22] = panel.apply;
+    $[23] = t20;
+    $[24] = t21;
   } else {
-    t19 = $[22];
-  }
-  let t20;
-  if ($[23] !== t16 || $[24] !== t19) {
-    t20 = /*#__PURE__*/_jsxs(Stack, {
-      direction: "row",
-      alignItems: "center",
-      justifyContent: "space-between",
-      sx: t13,
-      children: [t16, t19]
-    });
-    $[23] = t16;
-    $[24] = t19;
-    $[25] = t20;
-  } else {
-    t20 = $[25];
-  }
-  let t21;
-  if ($[26] !== t11 || $[27] !== t20 || $[28] !== t9) {
-    t21 = /*#__PURE__*/_jsxs(Box, {
-      sx: t4,
-      children: [t9, t10, t11, t12, t20]
-    });
-    $[26] = t11;
-    $[27] = t20;
-    $[28] = t9;
-    $[29] = t21;
-  } else {
-    t21 = $[29];
+    t21 = $[24];
   }
   let t22;
-  if ($[30] !== panel.anchor || $[31] !== panel.close || $[32] !== panel.isOpen || $[33] !== t21) {
-    t22 = /*#__PURE__*/_jsx(Popover, {
+  if ($[25] !== t18 || $[26] !== t21) {
+    t22 = /*#__PURE__*/_jsxs(Stack, {
+      direction: "row",
+      sx: t15,
+      children: [t18, t21]
+    });
+    $[25] = t18;
+    $[26] = t21;
+    $[27] = t22;
+  } else {
+    t22 = $[27];
+  }
+  let t23;
+  if ($[28] !== t11 || $[29] !== t13 || $[30] !== t22) {
+    t23 = /*#__PURE__*/_jsxs(Box, {
+      sx: t6,
+      children: [t11, t12, t13, t14, t22]
+    });
+    $[28] = t11;
+    $[29] = t13;
+    $[30] = t22;
+    $[31] = t23;
+  } else {
+    t23 = $[31];
+  }
+  let t24;
+  if ($[32] !== panel.anchor || $[33] !== panel.close || $[34] !== panel.isOpen || $[35] !== t23) {
+    t24 = /*#__PURE__*/_jsx(Popover, {
       anchorEl: t1,
       open: t2,
       onClose: t3,
-      placement: "bottom-start",
+      anchorOrigin: t4,
+      transformOrigin: t5,
       "aria-label": "Group rows",
       sx: _temp,
-      children: t21
+      children: t23
     });
-    $[30] = panel.anchor;
-    $[31] = panel.close;
-    $[32] = panel.isOpen;
-    $[33] = t21;
-    $[34] = t22;
+    $[32] = panel.anchor;
+    $[33] = panel.close;
+    $[34] = panel.isOpen;
+    $[35] = t23;
+    $[36] = t24;
   } else {
-    t22 = $[34];
+    t24 = $[36];
   }
-  return t22;
+  return t24;
 }
 function _temp(theme) {
   return {
     width: 320,
-    maxWidth: `calc(100vw - 2 * ${theme.spacing("lg")})`
+    maxWidth: `calc(100vw - 2 * ${theme.spacing(2)})`
   };
 }
 export function DataTableGroupSheet(t0) {
@@ -386,7 +404,7 @@ export function DataTableGroupSheet(t0) {
   let t3;
   if ($[0] === Symbol.for("react.memo_cache_sentinel")) {
     t3 = {
-      px: "lg"
+      px: 2
     };
     $[0] = t3;
   } else {
@@ -395,7 +413,9 @@ export function DataTableGroupSheet(t0) {
   let t4;
   if ($[1] === Symbol.for("react.memo_cache_sentinel")) {
     t4 = {
-      pb: "md"
+      alignItems: "center",
+      justifyContent: "space-between",
+      pb: 1.5
     };
     $[1] = t4;
   } else {
@@ -405,7 +425,7 @@ export function DataTableGroupSheet(t0) {
   if ($[2] === Symbol.for("react.memo_cache_sentinel")) {
     t5 = /*#__PURE__*/_jsx(Typography, {
       sx: {
-        fontSize: "h5",
+        fontSize: 17,
         fontWeight: 600,
         color: "text.primary"
       },
@@ -428,8 +448,6 @@ export function DataTableGroupSheet(t0) {
   if ($[5] !== t6 || $[6] !== t7) {
     t8 = /*#__PURE__*/_jsxs(Stack, {
       direction: "row",
-      alignItems: "center",
-      justifyContent: "space-between",
       sx: t4,
       children: [t5, /*#__PURE__*/_jsx(Button, {
         variant: "text",
@@ -478,9 +496,9 @@ export function DataTableGroupSheet(t0) {
     t12 = {
       position: "sticky",
       bottom: 0,
-      px: "lg",
-      pt: "lg",
-      pb: "lg",
+      px: 2,
+      pt: 2,
+      pb: 2,
       bgcolor: "background.paper"
     };
     $[14] = t12;

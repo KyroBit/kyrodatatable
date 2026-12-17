@@ -2,7 +2,7 @@ import { c as _c } from "react/compiler-runtime";
 import { useTheme } from '@kyrobit/kyroui';
 export function useDialogSize() {
   const $ = _c(3);
-  const defaults = useTheme().components.Dialog?.defaultProps;
+  const defaults = useTheme().components?.MuiDialog?.defaultProps;
   const t0 = defaults?.fullWidth ?? true;
   const t1 = defaults?.maxWidth ?? "xs";
   let t2;
